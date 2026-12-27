@@ -1,0 +1,40 @@
+app:
+  name: TideKit
+  author: TideKit
+  favicon: /tidekit.svg
+  description: 用本地模拟数据，学习潮位采样、极值计算和绘图。
+  keywords: TideKit, 潮汐, 时间序列, JavaScript, DocuPress
+  time: "2026-06-18"
+  operates:
+    - name: 使用指南
+      link: /guide/start
+    - name: SDK 参考
+      link: /api/sdk
+    - name: 曲线示例
+      link: /guide/curve
+    - name: 常见问题
+      link: /faq
+    - name: theme
+  menu:
+    label: 文档目录
+  outline:
+    label: 本页内容
+  sidebar:
+    - name: 入门
+      items:
+        - name: 快速开始
+          link: /guide/start
+        - name: 数据与单位
+          link: /guide/data
+    - name: 实践
+      items:
+        - name: 潮汐曲线
+          link: /guide/curve
+        - name: 对比两个站点
+          link: /guide/compare
+    - name: 参考
+      items:
+        - name: SDK 参考
+          link: /api/sdk
+        - name: 常见问题
+          link: /faq
