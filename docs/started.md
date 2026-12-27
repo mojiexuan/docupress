@@ -3,7 +3,7 @@ title: 快速开始
 description: 用两篇 Markdown 创建 DocuPress 文档站，再构建为可静态部署或离线打开的 HTML。
 ---
 
-用 `npm create docu@latest` 创建 DocuPress 2.2.0 项目，把 Markdown 文件放进 `docs/`，运行 `npm run build` 即可生成静态网站。
+用 `npm create docu@latest` 创建 DocuPress 2.2.1 项目，把 Markdown 文件放进 `docs/`，运行 `npm run build` 即可生成静态网站。
 
 ## 安装
 
@@ -46,7 +46,7 @@ npm run build
 
 写作时可用 `npm run dev` 边改边看。下次在新电脑上安装项目依赖时，请保留完整渲染所需的可选依赖。如果曾设置 `omit=optional`，请在项目里运行 `npm install --include=dev --include=optional`。
 
-已有使用 Nunjucks 模板的站点？请先阅读[迁移到 DocuPress 2.2.0](/guide/migration)，了解如何保留文章、导航和旧链接。
+已有使用 Nunjucks 模板的站点？请先阅读[迁移到 DocuPress 2.2.1](/guide/migration)，了解如何保留文章、导航和旧链接。
 
 ## 目录结构
 

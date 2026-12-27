@@ -10,12 +10,12 @@ This guide uses the lightweight `createMarkdown()` entry point. Use `md.render()
 Install `markdown-it-docu-press` in your application directory. The lightweight engine supports Node.js 20.19.0 or later. The full engine requires Node.js 22.12.0 or later.
 
 ```bash
-npm install markdown-it-docu-press@^2.2.0
+npm install markdown-it-docu-press@^2.2.1
 ```
 
 The package includes ES modules, CommonJS, and TypeScript declarations. The default installation includes `yaml` for [reading front matter with `/frontmatter`](/en/engine/plugins#yaml) and [previewing documents with `/editor`](/en/engine/plugins#editor). For a browser project, follow the [quick start](/en/engine/quick-start).
 
-If you only need the lightweight engine, you can use `npm install markdown-it-docu-press@^2.2.0 --omit=optional` in an isolated environment. This skips optional dependencies for the entire project. Keep the default installation for full rendering, [document export](/en/engine/export), or YAML parsing.
+If you only need the lightweight engine, you can use `npm install markdown-it-docu-press@^2.2.1 --omit=optional` in an isolated environment. This skips optional dependencies for the entire project. Keep the default installation for full rendering, [document export](/en/engine/export), or YAML parsing.
 
 ## Render your first document
 

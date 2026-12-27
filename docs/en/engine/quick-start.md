@@ -19,22 +19,22 @@ In the project root, install the engine and start the development server. Open t
 ::: code-group
 
 ```bash [npm] icon=npm
-npm install markdown-it-docu-press@^2.2.0
+npm install markdown-it-docu-press@^2.2.1
 npm run dev
 ```
 
 ```bash [pnpm] icon=pnpm
-pnpm add markdown-it-docu-press@^2.2.0
+pnpm add markdown-it-docu-press@^2.2.1
 pnpm dev
 ```
 
 ```bash [yarn] icon=yarn
-yarn add markdown-it-docu-press@^2.2.0
+yarn add markdown-it-docu-press@^2.2.1
 yarn dev
 ```
 
 ```bash [bun] icon=bun
-bun add markdown-it-docu-press@^2.2.0
+bun add markdown-it-docu-press@^2.2.1
 bun run dev
 ```
 

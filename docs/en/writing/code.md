@@ -11,6 +11,8 @@ Each pair shows the Markdown source first and the rendered example second. Missi
 
 Write the filename in square brackets after the language. The filename appears at the top left and the language at the top right. Hover over the block or press Tab to reach the copy button. On touchscreens, the button stays visible.
 
+When you copy code, the copy icon changes to a checkmark for 2 seconds and then returns to normal. You can click the checkmark to copy again. Each successful copy restarts the timer. If copying fails, “Copy failed” appears next to the button.
+
 ~~~~markdown
 ```ts [src/main.ts] icon=ts
 const title = "DocuPress";
@@ -30,22 +32,22 @@ Select **npm** or **pnpm** below to switch between installation commands.
 ~~~~markdown
 ::: code-group
 ```bash [npm] icon=npm
-npm install markdown-it-docu-press@^2.2.0
+npm install markdown-it-docu-press@^2.2.1
 ```
 
 ```bash [pnpm] icon=pnpm
-pnpm add markdown-it-docu-press@^2.2.0
+pnpm add markdown-it-docu-press@^2.2.1
 ```
 :::
 ~~~~
 
 ::: code-group
 ```bash [npm] icon=npm
-npm install markdown-it-docu-press@^2.2.0
+npm install markdown-it-docu-press@^2.2.1
 ```
 
 ```bash [pnpm] icon=pnpm
-pnpm add markdown-it-docu-press@^2.2.0
+pnpm add markdown-it-docu-press@^2.2.1
 ```
 :::
 
@@ -93,7 +95,7 @@ This example selects lines 1, 3 and 4.
 ~~~~text
 ```ts {1,3-4}
 const site = "DocuPress"
-const version = "2.2.0"
+const version = "2.2.1"
 const title = site + " " + version
 console.log(title)
 ```
@@ -101,7 +103,7 @@ console.log(title)
 
 ```ts {1,3-4}
 const site = "DocuPress"
-const version = "2.2.0"
+const version = "2.2.1"
 const title = site + " " + version
 console.log(title)
 ```

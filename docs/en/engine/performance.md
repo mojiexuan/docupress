@@ -113,12 +113,12 @@ The last row compares running the plugin on every update with `deferPlugins`, in
 
 ## Check the browser bundle size {#size}
 
-The `markdown-it-docu-press` core includes markdown-it and weighs about 116 KiB minified or 47 KiB gzipped. The table shows standalone browser entries bundled with esbuild targeting ES2020, with minification and gzip level 9.
+The `markdown-it-docu-press` core includes markdown-it and weighs about 116 KiB minified or 47 KiB gzipped. The table shows standalone browser entries for 2.2.1 bundled with esbuild targeting ES2020, with minification and gzip level 9.
 
 | Standalone entry | Minified bytes | Gzipped bytes |
 | --- | ---: | ---: |
 | Core with markdown-it | 118,891 | 48,021 |
-| DOM updater | 6,205 | 2,678 |
+| DOM updater | 6,356 | 2,721 |
 | Character fade-in with DOM updater | 9,313 | 4,140 |
 | Message window | 1,016 | 514 |
 | API documentation | 3,991 | 1,953 |

@@ -181,7 +181,7 @@ When providing these optional fields manually, include file URLs only for resour
 
 ## Reuse the site's Markdown renderer
 
-DocuPress 2.2.0 calls `renderPage()` from [`markdown-it-docu-press/full`](/en/engine/full) to produce the body and outline. For database content, run `npm install markdown-it-docu-press@^2.2.0` and feed both fragments to the theme.
+DocuPress 2.2.1 calls `renderPage()` from [`markdown-it-docu-press/full`](/en/engine/full) to produce the body and outline. For database content, run `npm install markdown-it-docu-press@^2.2.1` and feed both fragments to the theme.
 
 ```js
 import { renderTheme } from "create-docu";
@@ -215,7 +215,7 @@ The default `article` and `home` components wrap Markdown content in `.dp-markdo
 Install the [lightweight engine](/en/engine/basic) alongside `create-docu`. The default installation includes the YAML parser used by `/frontmatter`.
 
 ```bash
-npm install markdown-it-docu-press@^2.2.0
+npm install markdown-it-docu-press@^2.2.1
 ```
 
 ### Style a table on a standalone page

@@ -178,7 +178,7 @@ console.log(html);
 
 ## 复用站点的 Markdown 渲染
 
-DocuPress 2.2.0 调用 [`markdown-it-docu-press/full`](/engine/full) 的 `renderPage()` 生成正文和右侧目录。如果正文来自数据库，又想保留写作扩展，可以在项目中运行 `npm install markdown-it-docu-press@^2.2.0`，再把两个 HTML 片段交给主题。
+DocuPress 2.2.1 调用 [`markdown-it-docu-press/full`](/engine/full) 的 `renderPage()` 生成正文和右侧目录。如果正文来自数据库，又想保留写作扩展，可以在项目中运行 `npm install markdown-it-docu-press@^2.2.1`，再把两个 HTML 片段交给主题。
 
 ```js
 import { renderTheme } from "create-docu";
@@ -211,7 +211,7 @@ console.log(html);
 下面的示例会直接导入[轻量引擎](/engine/basic)和它的 `/frontmatter` 入口。在已有 `create-docu` 的项目中安装渲染引擎，默认安装已包含 YAML 解析器。
 
 ```bash
-npm install markdown-it-docu-press@^2.2.0
+npm install markdown-it-docu-press@^2.2.1
 ```
 
 ### 给独立页面的表格加上样式

@@ -14,7 +14,7 @@ description: 将一篇 Markdown 导出为独立 HTML、PDF、可编辑的 Word �
 使用 Node.js 22.12.0 或更高版本，保留 npm 的可选依赖。
 
 ```bash
-npm install markdown-it-docu-press@^2.2.0
+npm install markdown-it-docu-press@^2.2.1
 ```
 
 生成 HTML 和 Word 无需安装浏览器。生成 PDF 和 PNG 时，引擎会尝试使用本机的 Edge 或 Chrome。没有可用的浏览器时，运行 `npx playwright-core install chromium`，也可以在 `createExporter` 中用 `executablePath` 指定浏览器可执行文件。

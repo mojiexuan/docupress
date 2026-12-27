@@ -25,7 +25,7 @@ Use [full rendering](/en/engine/full) for the entire set of DocuPress authoring 
 In a Vite TypeScript project, install the task list and math plugins. The `katex` package supplies the styles and fonts for equations.
 
 ```sh
-npm install markdown-it-docu-press@^2.2.0 @mdit/plugin-tasklist @mdit/plugin-katex katex
+npm install markdown-it-docu-press@^2.2.1 @mdit/plugin-tasklist @mdit/plugin-katex katex
 ```
 
 Keep `<div id="app"></div>` in the HTML and put the following code in `src/main.ts`.

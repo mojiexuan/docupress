@@ -1,5 +1,10 @@
 # DocuPress 更新日志
 
+## 2.2.1
+
+- 更新渲染引擎至 `markdown-it-docu-press@^2.2.1`。代码块复制成功后原位显示对勾，2 秒后恢复。再次复制成功会重新计时，失败时仍显示文字提示。
+- 更新中英文指南和四种格式的下载样例。已有项目运行 `npm install -D create-docu@^2.2.1 --include=optional` 后重新构建即可。
+
 ## 2.2.0
 
 - `create-docu` 与 `markdown-it-docu-press` 统一到 2.2.0。新项目自动安装 `create-docu@^2.2.0`。已有项目可运行 `npm install -D create-docu@^2.2.0 --include=optional`，保留原有文章和配置。

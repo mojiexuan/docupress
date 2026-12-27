@@ -7,7 +7,7 @@ DocuPress is a search-friendly static site generator for blogs, technical docume
 
 The npm package is [create-docu](https://www.npmjs.com/package/create-docu). Run `npm create docu@latest my-docs`, put your files in `my-docs/docs/`, then run `npm run build` from `my-docs`.
 
-This documentation is a DocuPress 2.2.0 project that uses the [engine’s default styles](/en/engine/styles). Home page settings define the buttons, site settings order the sidebar and headings generate the outline.
+This documentation is a DocuPress 2.2.1 project that uses the [engine’s default styles](/en/engine/styles). Home page settings define the buttons, site settings order the sidebar and headings generate the outline.
 
 > [!tip]
 > Follow the [quick start](/en/started) to write your first DocuPress guide and read it offline.

@@ -11,6 +11,8 @@ description: 通过可复制的代码围栏，学习 Shiki 行号范围、注释
 
 在语言后用方括号写文件名。右上角显示语言，鼠标悬停或按 Tab 键聚焦时可复制代码。触屏会直接显示复制按钮。
 
+复制成功后，按钮上的复制图标会原地变成对勾，2 秒后恢复。对勾显示期间也可以再次点击，每次复制成功都会重新计时。复制失败时，按钮旁会显示“复制失败”。
+
 ~~~~markdown
 ```ts [src/main.ts] icon=ts
 const title = "DocuPress";
@@ -28,22 +30,22 @@ const title = "DocuPress";
 ~~~~markdown
 ::: code-group
 ```bash [npm] icon=npm
-npm install markdown-it-docu-press@^2.2.0
+npm install markdown-it-docu-press@^2.2.1
 ```
 
 ```bash [pnpm] icon=pnpm
-pnpm add markdown-it-docu-press@^2.2.0
+pnpm add markdown-it-docu-press@^2.2.1
 ```
 :::
 ~~~~
 
 ::: code-group
 ```bash [npm] icon=npm
-npm install markdown-it-docu-press@^2.2.0
+npm install markdown-it-docu-press@^2.2.1
 ```
 
 ```bash [pnpm] icon=pnpm
-pnpm add markdown-it-docu-press@^2.2.0
+pnpm add markdown-it-docu-press@^2.2.1
 ```
 :::
 
@@ -91,7 +93,7 @@ export default {
 ~~~~text
 ```ts {1,3-4}
 const site = "DocuPress"
-const version = "2.2.0"
+const version = "2.2.1"
 const title = site + " " + version
 console.log(title)
 ```
@@ -99,7 +101,7 @@ console.log(title)
 
 ```ts {1,3-4}
 const site = "DocuPress"
-const version = "2.2.0"
+const version = "2.2.1"
 const title = site + " " + version
 console.log(title)
 ```

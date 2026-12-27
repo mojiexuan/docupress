@@ -1,5 +1,5 @@
 ---
-title: 从 1.x 迁移到 2.2.0
+title: 从 1.x 迁移到 2.2.1
 description: 对照旧版 API 替换单例、文档头解析和模板调用，保留原有的文章预览效果。
 ---
 
@@ -8,7 +8,7 @@ description: 对照旧版 API 替换单例、文档头解析和模板调用，�
 要保留站点的写作扩展，使用 [`createFullMarkdown()`](/engine/full)。默认安装已包含下方文章预览所需的 YAML 解析器。
 
 ```bash
-npm install markdown-it-docu-press@^2.2.0
+npm install markdown-it-docu-press@^2.2.1
 ```
 
 已有 2.x 项目可以保留现有渲染代码。需要[导出文档](/engine/export)时，从 `markdown-it-docu-press/export` 导入 `createExporter`，传入 `{ engine: md }` 即可复用现有渲染规则。
@@ -31,7 +31,7 @@ docuPress.renderTemplate("{{ content | safe }}", { ...data, content: body });
 
 1.1.1 的第二个参数决定是否添加文章外层结构。只需要正文时可以直接调用 `parseMd(content)`。更早的 1.0.6 将页面配置放在第二个参数，写作 `parseMd(content, data)`。
 
-| 旧调用或行为 | 2.2.0 中的写法 |
+| 旧调用或行为 | 2.2.1 中的写法 |
 | --- | --- |
 | `new DocuPress(config)`、`getInstance(config)`、`setConfig(config)` | 用 `await createFullMarkdown(options)` 创建完整实例，或用 `createMarkdown(options)` 创建轻量实例 |
 | `docuPress.parseYaml(markdown)` | 从 `/frontmatter` 子入口导入 `parseYaml` |

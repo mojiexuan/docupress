@@ -7,7 +7,7 @@ DocuPress 是一款对 SEO 友好的静态站点生成器，适合写博客、�
 
 DocuPress 在 npm 上的包名是 [create-docu](https://www.npmjs.com/package/create-docu)。运行 `npm create docu@latest my-docs` 创建项目，把 Markdown 放进 `my-docs/docs/`，进入 `my-docs` 运行 `npm run build` 即可生成整站。
 
-这套官方文档就是一个完整的 DocuPress 2.2.0 项目，直接使用[引擎的默认样式](/engine/styles)。你看到的首页按钮、左侧章节顺序和本页大纲，分别来自首页配置、全局配置和正文标题。
+这套官方文档就是一个完整的 DocuPress 2.2.1 项目，直接使用[引擎的默认样式](/engine/styles)。你看到的首页按钮、左侧章节顺序和本页大纲，分别来自首页配置、全局配置和正文标题。
 
 > [!tip]
 > 想先跑起来？跟着[快速开始](/started)写一篇 DocuPress 使用说明，再断开网络打开它。

@@ -113,12 +113,12 @@ console.table([measure(false), measure(true)]);
 
 ## 检查前端体积
 
-`markdown-it-docu-press` 的核心入口包含 markdown-it，压缩后约为 116 KiB，经过 gzip 后约为 47 KiB。下表用 esbuild 分别打包各个浏览器入口，目标为 ES2020，开启代码压缩，gzip 压缩级别为 9。
+`markdown-it-docu-press` 的核心入口包含 markdown-it，压缩后约为 116 KiB，经过 gzip 后约为 47 KiB。下表用 esbuild 分别打包 2.2.1 的各个浏览器入口，目标为 ES2020，开启代码压缩，gzip 压缩级别为 9。
 
 | 独立打包的入口 | 压缩后字节数 | gzip 字节数 |
 | --- | ---: | ---: |
 | 核心，含 markdown-it | 118,891 | 48,021 |
-| DOM 更新器 | 6,205 | 2,678 |
+| DOM 更新器 | 6,356 | 2,721 |
 | 逐字淡入，含 DOM 更新器 | 9,313 | 4,140 |
 | 历史消息窗口 | 1,016 | 514 |
 | 接口文档 | 3,991 | 1,953 |

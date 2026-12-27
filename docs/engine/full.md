@@ -3,14 +3,14 @@ title: 完整渲染
 description: 用 createFullMarkdown 在自己的应用中复用 DocuPress 的代码高亮、公式、图表、接口文档和目录，或在流式预览结束后一次渲染全文。
 ---
 
-DocuPress 2.2.0 构建文章时直接使用 `markdown-it-docu-press` 2.2.0 的 `/full` 入口。你也可以在应用中渲染同一篇文章，无需逐个安装、注册写作插件。只需要同步生成基础 HTML 或处理 Token 时，用[轻量入口](/engine/basic)即可。
+DocuPress 2.2.1 构建文章时直接使用 `markdown-it-docu-press` 2.2.1 的 `/full` 入口。你也可以在应用中渲染同一篇文章，无需逐个安装、注册写作插件。只需要同步生成基础 HTML 或处理 Token 时，用[轻量入口](/engine/basic)即可。
 
 ## 在浏览器显示正文 {#browser}
 
 使用 Node.js 22.12.0 或更高版本，在应用目录安装引擎。默认安装会带上完整渲染所需的依赖，请保留 npm 的可选依赖。已有 DocuPress 站点可以直接使用 [Markdown 扩展](/markdown)，跳过安装和接入步骤。
 
 ```bash
-npm install markdown-it-docu-press@^2.2.0
+npm install markdown-it-docu-press@^2.2.1
 ```
 
 在 [Vite 原生 TypeScript 项目](/engine/quick-start)中保留 `<div id="app"></div>`，用下面的代码替换 `src/main.ts`。

@@ -14,7 +14,7 @@ To reproduce the files, save the [Markdown source](/examples/export/en/guide.md)
 Use Node.js 22.12.0 or later and keep npm’s optional dependencies enabled.
 
 ```bash
-npm install markdown-it-docu-press@^2.2.0
+npm install markdown-it-docu-press@^2.2.1
 ```
 
 HTML and Word work without a browser installation. PDF and PNG use a local copy of Edge or Chrome when available. You can install Chromium with `npx playwright-core install chromium` or pass a browser executable path as `executablePath` to `createExporter`.

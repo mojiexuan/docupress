@@ -1,10 +1,10 @@
 # DocuPress
 
-DocuPress 2.2.0 将 Markdown 构建为多页静态网站或可双击打开的 HTML 手册。默认主题使用 TypeScript 组件生成完整的 HTML、元数据和导航，浏览器脚本负责切换主题、展开菜单和跟踪阅读位置。
+DocuPress 2.2.1 将 Markdown 构建为多页静态网站或可双击打开的 HTML 手册。默认主题使用 TypeScript 组件生成完整的 HTML、元数据和导航，浏览器脚本负责切换主题、展开菜单和跟踪阅读位置。
 
-[官方文档](https://doc.chenjiabao.com/) · [快速开始](https://doc.chenjiabao.com/started.html) · [更新日志](https://github.com/mojiexuan/docupress/blob/main/CHANGELOG.md) · [迁移到 DocuPress 2.2.0](https://doc.chenjiabao.com/guide/migration.html)
+[官方文档](https://doc.chenjiabao.com/) · [快速开始](https://doc.chenjiabao.com/started.html) · [更新日志](https://github.com/mojiexuan/docupress/blob/main/CHANGELOG.md) · [迁移到 DocuPress 2.2.1](https://doc.chenjiabao.com/guide/migration.html)
 
-DocuPress 直接使用 [markdown-it-docu-press 2.2.0 的完整渲染引擎](https://doc.chenjiabao.com/engine/full.html)生成正文和目录。内置 Shiki 代码高亮、Highlight.js 接口示例、ECharts 双尺寸 SVG、KaTeX 公式、PlantUML、提示容器和脚注等扩展。站点允许原始 HTML，请只构建可信内容。
+DocuPress 直接使用 [markdown-it-docu-press 2.2.1 的完整渲染引擎](https://doc.chenjiabao.com/engine/full.html)生成正文和目录。内置 Shiki 代码高亮、Highlight.js 接口示例、ECharts 双尺寸 SVG、KaTeX 公式、PlantUML、提示容器和脚注等扩展。站点允许原始 HTML，请只构建可信内容。
 
 ## 快速开始
 
@@ -107,7 +107,9 @@ app:
 
 将相同路径的译文放在语言目录下，例如 `docs/started.md` 和 `docs/en/started.md`。在 [站点配置](https://doc.chenjiabao.com/yaml.html) 的 `app.locales` 中声明语言、名称和目录，右上角就能切换到同一篇文章。缺少译文时，菜单链接到目标语言首页。普通导航项也可用 `list` 添加子菜单。
 
-完整渲染支持[代码组、图标与文件名](https://doc.chenjiabao.com/writing/code.html)。[前端接入](https://doc.chenjiabao.com/engine/frontend.html)把 TypeScript、Vue 3 和 React 放在同一页展示。
+完整渲染支持[代码组、图标与文件名](https://doc.chenjiabao.com/writing/code.html)。复制代码后，按钮原位显示对勾，2 秒后恢复。期间可再次点击复制。
+
+[前端接入](https://doc.chenjiabao.com/engine/frontend.html)把 TypeScript、Vue 3 和 React 放在同一页展示。
 
 ### SEO 与 GEO
 
@@ -121,7 +123,7 @@ app:
 
 ## 从旧版升级
 
-使用 2.0 的项目可以在项目根目录运行 `npm install -D create-docu@^2.2.0 --include=optional`，再用 `npm run build` 重新构建。原有的 Markdown 和站点配置可以继续使用。
+使用 2.0 或 2.2.0 的项目可以在项目根目录运行 `npm install -D create-docu@^2.2.1 --include=optional`，再用 `npm run build` 重新构建。原有的 Markdown 和站点配置可以继续使用。
 
 用 `create-docu@0.0.4` 创建的工程可先在新目录初始化项目，将原 `src/docs/` 中的 Markdown 复制到 `docs/`，迁移站点配置与公共资源后再构建。
 
@@ -131,7 +133,7 @@ app:
 
 ## 在自己的应用中渲染文章
 
-如果应用已有页面布局，在项目中运行 `npm install markdown-it-docu-press@^2.2.0` 即可复用站点的写作扩展。无需逐个安装插件。直接用 DocuPress 建站时可跳过这一步。
+如果应用已有页面布局，在项目中运行 `npm install markdown-it-docu-press@^2.2.1` 即可复用站点的写作扩展。无需逐个安装插件。直接用 DocuPress 建站时可跳过这一步。
 
 ```js
 import { createFullMarkdown } from "markdown-it-docu-press/full";

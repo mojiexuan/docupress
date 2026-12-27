@@ -25,7 +25,7 @@ description: 按需导入 YAML、编辑器、接口文档和图表插件，处�
 在 Vite 的 TypeScript 项目中，先安装任务列表和数学公式插件。`katex` 提供公式所需的样式和字体。
 
 ```sh
-npm install markdown-it-docu-press@^2.2.0 @mdit/plugin-tasklist @mdit/plugin-katex katex
+npm install markdown-it-docu-press@^2.2.1 @mdit/plugin-tasklist @mdit/plugin-katex katex
 ```
 
 保留页面里的 `<div id="app"></div>`，将下面的代码放入 `src/main.ts`。

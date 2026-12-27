@@ -14,10 +14,10 @@ description: 用 TypeScript 渲染 Markdown 文章、显示 AI 流式回复、�
 
 ## 安装与使用 {#使用方式}
 
-在应用目录安装引擎。DocuPress 2.2.0 建站时直接使用完整引擎，写文章可以跳过安装，直接看[建站快速开始](/started)和 [Markdown 扩展](/markdown)。
+在应用目录安装引擎。DocuPress 2.2.1 建站时直接使用完整引擎，写文章可以跳过安装，直接看[建站快速开始](/started)和 [Markdown 扩展](/markdown)。
 
 ```bash
-npm install markdown-it-docu-press@^2.2.0
+npm install markdown-it-docu-press@^2.2.1
 ```
 
 | 选择入口 | 适用场景 | 调用示例 |
