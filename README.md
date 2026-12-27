@@ -1,10 +1,10 @@
 # DocuPress
 
-DocuPress 2.0 将 Markdown 构建为多页静态网站或可双击打开的 HTML 手册。默认主题使用 TypeScript 组件生成完整的 HTML、元数据和导航，浏览器脚本负责切换主题、展开菜单和跟踪阅读位置。
+DocuPress 2.2.0 将 Markdown 构建为多页静态网站或可双击打开的 HTML 手册。默认主题使用 TypeScript 组件生成完整的 HTML、元数据和导航，浏览器脚本负责切换主题、展开菜单和跟踪阅读位置。
 
-[官方文档](https://doc.chenjiabao.com/) · [快速开始](https://doc.chenjiabao.com/started.html) · [更新日志](CHANGELOG.md) · [迁移到 DocuPress 2.0](https://doc.chenjiabao.com/guide/migration.html)
+[官方文档](https://doc.chenjiabao.com/) · [快速开始](https://doc.chenjiabao.com/started.html) · [更新日志](https://github.com/mojiexuan/docupress/blob/main/CHANGELOG.md) · [迁移到 DocuPress 2.2.0](https://doc.chenjiabao.com/guide/migration.html)
 
-DocuPress 直接使用 [markdown-it-docu-press 的完整渲染引擎](https://doc.chenjiabao.com/engine/full.html)生成正文和目录。内置 Shiki 代码高亮、Highlight.js 接口示例、ECharts 双尺寸 SVG、KaTeX 公式、PlantUML、提示容器和脚注等扩展。站点允许原始 HTML，请只构建可信内容。
+DocuPress 直接使用 [markdown-it-docu-press 2.2.0 的完整渲染引擎](https://doc.chenjiabao.com/engine/full.html)生成正文和目录。内置 Shiki 代码高亮、Highlight.js 接口示例、ECharts 双尺寸 SVG、KaTeX 公式、PlantUML、提示容器和脚注等扩展。站点允许原始 HTML，请只构建可信内容。
 
 ## 快速开始
 
@@ -105,9 +105,9 @@ app:
 
 ### 多语言与子菜单
 
-将相同路径的译文放在语言目录下，例如 `docs/started.md` 和 `docs/en/started.md`。在 [站点配置](docs/yaml.md) 的 `app.locales` 中声明语言、名称和目录，右上角就能切换到同一篇文章。缺少译文时，菜单链接到目标语言首页。普通导航项也可用 `list` 添加子菜单。
+将相同路径的译文放在语言目录下，例如 `docs/started.md` 和 `docs/en/started.md`。在 [站点配置](https://doc.chenjiabao.com/yaml.html) 的 `app.locales` 中声明语言、名称和目录，右上角就能切换到同一篇文章。缺少译文时，菜单链接到目标语言首页。普通导航项也可用 `list` 添加子菜单。
 
-完整渲染支持[代码组、图标与文件名](docs/writing/code.md)。[前端接入](docs/engine/frontend.md)把 TypeScript、Vue 3 和 React 放在同一页展示。
+完整渲染支持[代码组、图标与文件名](https://doc.chenjiabao.com/writing/code.html)。[前端接入](https://doc.chenjiabao.com/engine/frontend.html)把 TypeScript、Vue 3 和 React 放在同一页展示。
 
 ### SEO 与 GEO
 
@@ -117,9 +117,11 @@ app:
 - 静态构建默认还会生成 `llms.txt` 和各页的 Markdown 文件，供阅读工具和 AI 助手使用。设置 `app.geo: false` 可以关闭这些文件及相关链接，仍可复制文章。
 - 在页面 Front Matter 中写 `noindex: true` 可从站点地图和 `llms.txt` 中排除该页，并跳过该页的 `.md` 文件。HTML 仍可访问，请勿用它保护私密内容。
 
-更多示例见 [SEO 与 GEO 指南](docs/guide/seo.md)。
+更多示例见 [SEO 与 GEO 指南](https://doc.chenjiabao.com/guide/seo.html)。
 
 ## 从旧版升级
+
+使用 2.0 的项目可以在项目根目录运行 `npm install -D create-docu@^2.2.0 --include=optional`，再用 `npm run build` 重新构建。原有的 Markdown 和站点配置可以继续使用。
 
 用 `create-docu@0.0.4` 创建的工程可先在新目录初始化项目，将原 `src/docs/` 中的 Markdown 复制到 `docs/`，迁移站点配置与公共资源后再构建。
 
@@ -140,7 +142,7 @@ const { content, outline } = await md.renderPage(source);
 console.log(content, outline);
 ```
 
-只需正文时用 `await md.render(source)`。在前端入口中导入 `import "markdown-it-docu-press/full.css"`，给正文容器添加 `dp-markdown` 类。独立使用时原始 HTML 默认关闭。站点构建时显式启用 `markdown: { html: true }`，并负责处理 Front Matter、站内链接和页面布局。更多示例见[完整渲染与流式预览](docs/engine/full.md)。
+只需正文时用 `await md.render(source)`。在前端入口中导入 `import "markdown-it-docu-press/full.css"`，给正文容器添加 `dp-markdown` 类。独立使用时原始 HTML 默认关闭。站点构建时显式启用 `markdown: { html: true }`，并负责处理 Front Matter、站内链接和页面布局。更多示例见[完整渲染与流式预览](https://doc.chenjiabao.com/engine/full.html)。
 
 需要把单篇 Markdown 或 AI 回复交给读者下载时，从 `markdown-it-docu-press/export` 导入 `createExporter`。参阅[导出文档](https://doc.chenjiabao.com/engine/export.html)，查看独立 HTML、PDF、可编辑 Word 和 PNG 长图的完整示例。
 
@@ -150,7 +152,7 @@ console.log(content, outline);
 
 ### 覆盖样式
 
-需要定制时，创建 `docs/.docupress/theme.css`，构建时会在默认样式之后加载。用 `--jxt-*` 调整站点界面，用 `.dp-markdown` 上的 `--dp-*` 调整正文。下面的例子将站点主色和正文链接都改为绿色。更多示例见[主题定制](docs/guide/theme.md)。
+需要定制时，创建 `docs/.docupress/theme.css`，构建时会在默认样式之后加载。用 `--jxt-*` 调整站点界面，用 `.dp-markdown` 上的 `--dp-*` 调整正文。下面的例子将站点主色和正文链接都改为绿色。更多示例见[主题定制](https://doc.chenjiabao.com/guide/theme.html)。
 
 ```css
 html[data-theme="Light"] {
@@ -218,8 +220,8 @@ pnpm test
 
 ### 构建官方文档
 
-官网源码位于 [docs/](docs/)，包括[快速开始](docs/started.md)和 [Markdown 扩展](docs/markdown.md)等页面。
+官网源码位于 [docs/](https://github.com/mojiexuan/docupress/tree/main/docs)，包括[快速开始](https://doc.chenjiabao.com/started.html)和 [Markdown 扩展](https://doc.chenjiabao.com/markdown.html)等页面。
 
-在仓库根目录先执行 `pnpm build` 构建 CLI。用 `pnpm docs:build` 生成静态网站，或用 `pnpm docs:portable` 生成可以直接打开的 `docs/.docupress/dist/index.html`。这两个仓库脚本都会先用 Rollup 将[交互体验](docs/.docupress/playground.js)、[多轮对话示例](docs/engine/chat.md)和渲染核心打包到 `docs/public/playground.js`。这两个演示页面共享该文件，普通 DocuPress 项目无需此步骤。
+在仓库根目录先执行 `pnpm build` 构建 CLI。用 `pnpm docs:build` 生成静态网站，或用 `pnpm docs:portable` 生成可以直接打开的 `docs/.docupress/dist/index.html`。这两个仓库脚本都会先用 Rollup 将[交互体验](https://github.com/mojiexuan/docupress/blob/main/docs/.docupress/playground.js)、[多轮对话示例](https://doc.chenjiabao.com/engine/chat.html)和渲染核心打包到 `docs/public/playground.js`。这两个演示页面共享该文件，普通 DocuPress 项目无需此步骤。
 
-[中英文导出示例](docs/engine/export.md)存放在 `docs/public/examples/export/`。更新示例时，在已安装 `markdown-it-docu-press` 2.2 或更高版本的仓库根目录运行 `node docs/.docupress/export-examples.mjs`。脚本从引擎安装包复制两份 Markdown 和可运行脚本，重新生成 HTML、PDF、Word 和 PNG，并更新对应下载文件。生成 PDF 和 PNG 需要 Chrome、Edge 或 Chromium。日常构建官网直接复制已生成的文件，无需安装浏览器。
+[中英文导出示例](https://doc.chenjiabao.com/engine/export.html)存放在 `docs/public/examples/export/`。更新示例时，在已安装 `markdown-it-docu-press` 2.2 或更高版本的仓库根目录运行 `node docs/.docupress/export-examples.mjs`。脚本从引擎安装包复制两份 Markdown 和可运行脚本，重新生成 HTML、PDF、Word 和 PNG，并更新对应下载文件。生成 PDF 和 PNG 需要 Chrome、Edge 或 Chromium。日常构建官网直接复制已生成的文件，无需安装浏览器。

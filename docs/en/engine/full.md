@@ -3,7 +3,7 @@ title: Full rendering
 description: Use createFullMarkdown for highlighted code, math, charts, API documentation, and an outline. Render once at the end of a streaming preview.
 ---
 
-DocuPress 2.0 builds articles with the `/full` entry point of `markdown-it-docu-press` 2.2.0. Use it in your application to render the same articles without installing and registering each writing plugin separately. For synchronous basic HTML or token processing, use [the lightweight engine](/en/engine/basic).
+DocuPress 2.2.0 builds articles with the `/full` entry point of `markdown-it-docu-press` 2.2.0. Use it in your application to render the same articles without installing and registering each writing plugin separately. For synchronous basic HTML or token processing, use [the lightweight engine](/en/engine/basic).
 
 ## Render in a browser {#browser}
 

@@ -1,5 +1,14 @@
 # DocuPress 更新日志
 
+## 2.2.0
+
+- `create-docu` 与 `markdown-it-docu-press` 统一到 2.2.0。新项目自动安装 `create-docu@^2.2.0`。已有项目可运行 `npm install -D create-docu@^2.2.0 --include=optional`，保留原有文章和配置。
+- 文章标题旁新增“复制 MD”，可以复制含标题的 Markdown 正文，自动省略 YAML 配置。
+- 站点支持[多语言导航与子菜单](https://doc.chenjiabao.com/yaml.html)，页面间可以切换到对应译文。首页和文章页统一了响应式布局。
+- 正文采用引擎默认主题，支持带图标的代码组、文件名、悬停复制和已完成任务的删除线。可继续通过 `.docupress/theme.css` 覆盖默认样式。
+- 静态构建生成搜索及分享元数据、`llms.txt` 和各页 Markdown。配置 `app.siteUrl` 后还会生成规范网址与站点地图。详见 [SEO 与 GEO 指南](https://doc.chenjiabao.com/guide/seo.html)。
+- 新增[中英文文档导出示例](https://doc.chenjiabao.com/engine/export.html)，演示如何通过引擎将单篇 Markdown 导出为 HTML、PDF、Word 和 PNG。普通站点构建不启动浏览器，也不会为每篇文章额外生成四种文件。
+
 ## 2.0.0
 
 DocuPress 通过 `create-docu` 提供项目初始化、构建命令和主题 API。运行 `npm create docu@latest my-docs`，进入 `my-docs`，添加 `docs/*.md`，再运行 `npm run build`。新模板按目录与文件名自动生成导航，已有侧栏配置优先。需要双击阅读时运行 `npm run build:portable`。
@@ -33,7 +42,6 @@ DocuPress 通过 `create-docu` 提供项目初始化、构建命令和主题 API
 
 ### 渲染与主题
 
-- 新增[中英文文档导出示例](https://doc.chenjiabao.com/engine/export.html)，演示如何通过引擎将单篇 Markdown 导出为 HTML、PDF、Word 和 PNG。普通站点构建不启动浏览器，也不会为每篇文章额外生成四种文件。
 - 站点直接使用 [`markdown-it-docu-press/full`](https://doc.chenjiabao.com/engine/full.html) 的 `renderPage()` 生成正文和目录。独立应用也可用 `createFullMarkdown()` 复用代码高亮、提示容器、脚注、公式、图表和接口文档等扩展，无需逐个安装插件。
 - 独立引擎默认关闭原始 HTML。站点构建时为可信文档启用原始 HTML，并按部署方式转换站内链接。
 - 新增 `defineTheme`、`defaultTheme`、`renderTheme` 和 `escapeHtml`。主题可单独覆盖页头、首页、文章、侧栏、目录、分页等组件，复用其他默认实现。

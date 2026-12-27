@@ -3,7 +3,7 @@ title: 完整渲染
 description: 用 createFullMarkdown 在自己的应用中复用 DocuPress 的代码高亮、公式、图表、接口文档和目录，或在流式预览结束后一次渲染全文。
 ---
 
-DocuPress 2.0 构建文章时直接使用 `markdown-it-docu-press` 2.2.0 的 `/full` 入口。你也可以在应用中渲染同一篇文章，无需逐个安装、注册写作插件。只需要同步生成基础 HTML 或处理 Token 时，用[轻量入口](/engine/basic)即可。
+DocuPress 2.2.0 构建文章时直接使用 `markdown-it-docu-press` 2.2.0 的 `/full` 入口。你也可以在应用中渲染同一篇文章，无需逐个安装、注册写作插件。只需要同步生成基础 HTML 或处理 Token 时，用[轻量入口](/engine/basic)即可。
 
 ## 在浏览器显示正文 {#browser}
 

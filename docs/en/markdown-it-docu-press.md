@@ -14,7 +14,7 @@ Use one engine to publish articles, preview edits, or stream AI replies. The cor
 
 ## Installation and usage {#install}
 
-Install the engine in your application directory. DocuPress 2.0 already uses the full engine. If you are writing for a DocuPress site, skip installation and go to [Getting started](/en/started) or [Markdown extensions](/en/markdown).
+Install the engine in your application directory. DocuPress 2.2.0 already uses the full engine. If you are writing for a DocuPress site, skip installation and go to [Getting started](/en/started) or [Markdown extensions](/en/markdown).
 
 ```bash
 npm install markdown-it-docu-press@^2.2.0

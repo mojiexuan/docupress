@@ -1,9 +1,20 @@
 ---
-title: Migrate to DocuPress 2.0
+title: Migrate to DocuPress 2.2.0
 description: Move from Nunjucks templates while preserving existing Markdown, routes and site assets.
 ---
 
-DocuPress 2.0 renders complete HTML pages with TypeScript components at build time. Keep your Markdown and routes, move navigation and layout into site settings and the theme, then generate a static or portable edition.
+DocuPress 2.2.0 renders complete HTML pages with TypeScript components at build time. Keep your Markdown and routes, move navigation and layout into site settings and the theme, then generate a static or portable edition.
+
+## Upgrade from 2.0.0 {#from-2}
+
+Projects created with `create-docu@2.0.0` can keep their articles, site settings and build commands. Run these commands in the project root.
+
+```bash
+npm install -D create-docu@^2.2.0 --include=optional
+npm run build
+```
+
+If you customized article styles, review the selectors in `docs/.docupress/theme.css`. Version 2.2.0 uses the [engine theme](/en/engine/styles) by default and loads site overrides last. Static builds now generate Markdown for public pages and a `llms.txt` index. See [SEO and GEO](/en/guide/seo) for configuration options.
 
 ## Identify your old project
 

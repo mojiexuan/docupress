@@ -91,7 +91,7 @@ export default {
 ~~~~text
 ```ts {1,3-4}
 const site = "DocuPress"
-const version = "2.0"
+const version = "2.2.0"
 const title = site + " " + version
 console.log(title)
 ```
@@ -99,7 +99,7 @@ console.log(title)
 
 ```ts {1,3-4}
 const site = "DocuPress"
-const version = "2.0"
+const version = "2.2.0"
 const title = site + " " + version
 console.log(title)
 ```

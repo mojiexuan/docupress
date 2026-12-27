@@ -1,7 +1,7 @@
 app:
   name: DocuPress
   favicon: /favicon.ico
-  description: DocuPress 2.0 官方文档，学习静态站点构建、离线分发、Markdown 扩展、TypeScript 主题和流式渲染。
+  description: DocuPress 2.2.0 官方文档，学习静态站点构建、离线分发、Markdown 扩展、TypeScript 主题和流式渲染。
   keywords: DocuPress, markdown-it-docu-press, Markdown, 静态站点, API 文档, 流式渲染
   author: DocuPress
   lang: zh-CN
@@ -65,7 +65,7 @@ app:
           link: /guide/theme
         - name: DocuPress API
           link: /guide/api
-        - name: 迁移到 DocuPress 2.0
+        - name: 迁移到 DocuPress 2.2.0
           link: /guide/migration
     - name: 渲染引擎
       items:
@@ -120,7 +120,7 @@ app:
     - lang: en
       label: English
       path: /en/
-      description: Build a documentation site, distribute an offline manual, and render streaming Markdown with DocuPress.
+      description: Build a documentation site, distribute an offline manual, and render streaming Markdown with DocuPress 2.2.0.
       keywords: DocuPress, Markdown, documentation, static site, TypeScript, streaming
       operates:
         - name: Guide
@@ -175,7 +175,7 @@ app:
               link: /guide/theme
             - name: DocuPress API
               link: /guide/api
-            - name: Migrating to DocuPress 2.0
+            - name: Migrating to DocuPress 2.2.0
               link: /guide/migration
         - name: Markdown engine
           items:

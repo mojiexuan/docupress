@@ -1,15 +1,26 @@
 ---
-title: 迁移到 DocuPress 2.0
+title: 迁移到 DocuPress 2.2.0
 description: 从带 Nunjucks 模板的旧 DocuPress 工程迁移，保留页面地址、Markdown 示例和站点资源。
 ---
 
-DocuPress 2.0 在构建时用 TypeScript 组件生成完整的 HTML 页面。升级时可以保留 Markdown 文件和页面地址，把原有 Nunjucks 模板中的导航、布局和样式迁移到站点配置与主题中。构建完成后即可静态部署，也可以生成便携版。
+DocuPress 2.2.0 在构建时用 TypeScript 组件生成完整的 HTML 页面。升级时可以保留 Markdown 文件和页面地址，把原有 Nunjucks 模板中的导航、布局和样式迁移到站点配置与主题中。构建完成后即可静态部署，也可以生成便携版。
+
+## 从 2.0.0 升级 {#from-2}
+
+使用 `create-docu@2.0.0` 创建的项目可以保留原有文章、站点配置和构建命令。在项目根目录运行以下命令。
+
+```bash
+npm install -D create-docu@^2.2.0 --include=optional
+npm run build
+```
+
+如果定制过正文样式，请检查 `docs/.docupress/theme.css` 中的选择器。2.2.0 默认使用[渲染引擎主题](/engine/styles)，现有覆盖样式仍会最后加载。静态构建会为公开页面生成 Markdown 和 `llms.txt`，有关配置见 [SEO 与 GEO](/guide/seo)。
 
 ## 识别旧工程
 
 如果使用 `create-docu@0.0.4` 创建过项目，旧工程会带有自己的服务、模板与渲染源码。先运行 `npm create docu@latest my-docs` 创建新项目，将 `src/docs/` 下的文章复制到 `my-docs/docs/`，把 `src/public/` 复制到 `my-docs/docs/public/`，再将 `src/.config.yaml` 中的站点字段迁入 `my-docs/docs/.docupress/.config.yaml`。保留新项目的 `package.json`，进入 `my-docs` 执行 `npm run build` 验证迁移。旧项目中的模板可按下表逐项迁移。
 
-如果项目用 `index.js` 启动服务，并在 `views/` 中维护 `.njk` 模板，请先备份文章、配置、模板和静态资源。按[快速开始](/started)安装 2.0 命令行工具，在新目录中完成迁移，确认页面和链接正常后再切换站点。
+如果项目用 `index.js` 启动服务，并在 `views/` 中维护 `.njk` 模板，请先备份文章、配置、模板和静态资源。按[快速开始](/started)安装 2.2.0 命令行工具，在新目录中完成迁移，确认页面和链接正常后再切换站点。
 
 | 旧项目内容 | 在新站中如何处理 |
 | --- | --- |

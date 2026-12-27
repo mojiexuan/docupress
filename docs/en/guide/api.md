@@ -181,7 +181,7 @@ When providing these optional fields manually, include file URLs only for resour
 
 ## Reuse the site's Markdown renderer
 
-DocuPress calls `renderPage()` from [`markdown-it-docu-press/full`](/en/engine/full) to produce the body and outline. For database content, run `npm install markdown-it-docu-press@^2.2.0` and feed both fragments to the theme.
+DocuPress 2.2.0 calls `renderPage()` from [`markdown-it-docu-press/full`](/en/engine/full) to produce the body and outline. For database content, run `npm install markdown-it-docu-press@^2.2.0` and feed both fragments to the theme.
 
 ```js
 import { renderTheme } from "create-docu";

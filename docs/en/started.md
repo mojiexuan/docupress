@@ -3,7 +3,7 @@ title: Quick start
 description: Build a two-page DocuPress site from Markdown and publish it on a static host or open it offline.
 ---
 
-Create a DocuPress 2.0 project with `npm create docu@latest`, put Markdown files in `docs/` and run `npm run build` to generate the site.
+Create a DocuPress 2.2.0 project with `npm create docu@latest`, put Markdown files in `docs/` and run `npm run build` to generate the site.
 
 ## Installation
 
