@@ -5,6 +5,7 @@ import { dirname, join, resolve } from "node:path";
 import { loadConfig } from "./config/index.js";
 import { parse, render } from "./services/index.js";
 import { writeAssets, writeMathAssets } from "./services/assets.js";
+import { createDiscovery } from "./services/discovery.js";
 import { createOfflineImages } from "./services/offline.js";
 import { createRoutes, normalizeBase } from "./services/urls.js";
 import type { Theme } from "./theme/index.js";
@@ -47,6 +48,7 @@ export async function buildSite(root: string, options: BuildOptions, live: boole
   const base = mode === "portable" ? "/" : normalizeBase(options.base ?? config.app.base);
   const cleanUrls = options.cleanUrls ?? config.app.cleanUrls ?? false;
   const publicDir = publicPath(root, config.app.public);
+  const discovery = mode === "static" ? createDiscovery(config.app, base, publicDir) : undefined;
   const { pages, media } = await scanSite(root, publicDir);
   if (!pages.length) throw new Error(`No Markdown pages found in ${root}`);
   if (config.app.autoSidebar && config.app.sidebar === undefined) {
@@ -63,7 +65,8 @@ export async function buildSite(root: string, options: BuildOptions, live: boole
     let math: string | undefined;
     async function writePage(page: PageFile, directory = output) {
       const resolveUrl = resolver(page);
-      const data = await parse(page.input, page.link, config, resolveUrl);
+      const data = await parse(page.input, page.link, config, resolveUrl, mode === "static" && config.app.geo !== false);
+      discovery?.prepare(page, data, resolveUrl);
       const styles = [assets.base, page.link === "/" ? assets.home : assets.article];
       if (data.content?.includes('class="katex"')) {
         math ??= writeMathAssets(directory, mode);
@@ -77,6 +80,7 @@ export async function buildSite(root: string, options: BuildOptions, live: boole
       const file = join(directory, page.file);
       mkdirSync(dirname(file), { recursive: true });
       writeFileSync(file, live ? html.replace("</body>", reloadScript + "</body>") : html, "utf8");
+      discovery?.save(page, data, directory);
       console.log(`${live ? "[dev] " : ""}${page.link}: ${page.input} -> ${join(output, page.file)}`);
     }
 
@@ -88,9 +92,10 @@ export async function buildSite(root: string, options: BuildOptions, live: boole
       if (failures.length === 1) throw failures[0].reason;
       if (failures.length) throw new Error(failures.map(item => String(item.reason)).join("\n"));
     }
+    discovery?.write(stage);
     if (existsSync(output)) rmSync(output, { recursive: true });
     renameSync(stage, output);
-    return { config, base, publicDir, output, pages, writePage };
+    return { config, base, publicDir, output, pages, writePage, updateIndexes: () => discovery?.write(output) };
   } finally {
     rmSync(stage, { recursive: true, force: true });
   }

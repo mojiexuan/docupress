@@ -28,7 +28,13 @@ function sitePath(url: string, base: string) {
 
 function siteServer(output: string, base: () => string, live: boolean) {
   // sirv 建立预览索引时会把 C++.html 中的 +. 当作隐藏文件前缀，改为按路径段过滤。
-  const serve = sirv(output, { dev: live, dotfiles: true });
+  const serve = sirv(output, {
+    dev: live, dotfiles: true,
+    setHeaders(res, path) {
+      if (path.endsWith(".md")) res.setHeader("Content-Type", "text/markdown; charset=utf-8");
+      if (path.endsWith(".txt")) res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    },
+  });
   return createServer((req, res) => {
     let path = sitePath(req.url ?? "/", base());
     if (!path) return res.writeHead(400).end();
@@ -79,6 +85,7 @@ export async function dev(path = "", options: BuildOptions = {}) {
         site = await buildSite(root, options, true);
       } else {
         for (const page of changed) await site.writePage(page);
+        site.updateIndexes();
       }
       const file = !full && changed.length === 1 ? changed[0].link : undefined;
       const message = JSON.stringify({ type: "reload", file });

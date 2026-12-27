@@ -76,7 +76,7 @@ test("CLI 预览直接提供已构建的便携站点", async t => {
 for (const command of ["preview", "dev"]) {
   test(command + " 支持中文部署前缀和编码路径，找不到页面时返回 404", async t => {
     const base = "/手册/";
-    await withServer(t, command, async ({ get }) => {
+    await withServer(t, command, async ({ get, origin }) => {
       assert.match(await get(base), /首页/);
       assert.match(await get(base + "guide.html"), /修改前的正文/);
       assert.match(await get(base + "guide"), /修改前的正文/);
@@ -84,6 +84,10 @@ for (const command of ["preview", "dev"]) {
       assert.match(await get(base + "C%2B%2B.html?tab=1"), /加号文章/);
       assert.match(await get(base + "C++"), /加号文章/);
       assert.match(await get(base + "C%23.html"), /井号文章/);
+      const doc = await fetch(origin + base + "C%23.md");
+      assert.match(doc.headers.get("content-type"), /text\/markdown; charset=utf-8/i);
+      assert.match(await doc.text(), /井号文章/);
+      assert.ok((await get(base + "llms.txt")).includes("C%23.md"));
       assert.match(await get(base + "guide/中文%20示例"), /中文和空格/);
       assert.equal(await get(base + "a%26b.txt?v=2"), "公共资源");
       assert.equal(await get(base + "%2520.txt"), "字面百分号");
@@ -123,6 +127,8 @@ test("开发服务按需刷新文章，支持配置、主题和公共资源热�
       assert.equal(JSON.parse(message.toString()).type, "reload");
       assert.ok((await get("/guide.html")).includes("修改后的正文"));
       assert.equal((await stat(home)).mtimeMs, before.mtimeMs);
+      assert.ok((await get("/guide.md")).includes("修改后的正文"));
+      assert.ok((await get("/llms.txt")).includes("修改后的正文"));
 
       async function update(path, text) {
         const next = once(socket, "message", { signal: AbortSignal.timeout(10000) });
@@ -130,6 +136,10 @@ test("开发服务按需刷新文章，支持配置、主题和公共资源热�
         const [event] = await next;
         assert.equal(JSON.parse(event.toString()).type, "reload");
       }
+      await update("guide.md", "---\nnoindex: true\n---\n仅可浏览");
+      await get("/guide.md", 404);
+      assert.doesNotMatch(await get("/llms.txt"), /guide\.md/);
+      assert.match(await get("/guide.html"), /name="robots" content="noindex"/);
       await update(".docupress/.config.yaml", "app:\n  name: 更新站点\n");
       assert.ok((await get("/")).includes("<title>更新站点</title>"));
       await update(".docupress/theme.css", "body { color: teal; }");
