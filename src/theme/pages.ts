@@ -77,14 +77,28 @@ export function article(context: ThemeContext, theme: Theme): string {
       <span class="article-container-menu-item-text">${outlineLabel}</span>
       <span class="article-container-menu-item-icon right">${arrowIcon}</span>
     </button>` : "";
+  const content = page.content ?? "";
+  const title = page.title && !/^\s*<h1(?:\s|>)/i.test(content) ? `<h1>${escapeHtml(page.title)}</h1>` : "";
+  const copyMarkdown = page.markdown?.trim() ?
+    `<div class="article-heading" hidden>
+      <button type="button" class="article-copy-md" title="复制本文的 Markdown 源码" aria-live="polite">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <rect x="8" y="8" width="13" height="13" rx="2.5"></rect>
+          <path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"></path>
+        </svg>
+        <span>复制 MD</span>
+      </button>
+      <template data-dp-markdown>${escapeHtml(page.markdown).replaceAll("\r", "&#13;")}</template>
+    </div>` : "";
   return `<div class="article-container">
     ${sidebar.html}
     ${menuButton || outlineButton ? `<menu class="article-container-menu">${menuButton}${outlineButton}</menu>` : ""}
     <article class="article-content">
-      ${page.title ? `<h1>${escapeHtml(page.title)}</h1>` : ""}
-      ${page.content ?? ""}
+      ${title}
+      ${content}
       <footer class="article-footer"><div class="article-info"></div><nav></nav></footer>
     </article>
+    ${copyMarkdown}
     ${outline.html}
     <footer class="article-container-footer">
       <div class="article-container-footer-info">

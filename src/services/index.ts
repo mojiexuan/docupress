@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { parseYaml } from "markdown-it-docu-press/frontmatter";
 import { renderMarkdown } from "./markdown.js";
+import { describePage, type ParsedPage } from "./document.js";
 import { renderTheme, type Theme, type ThemeContext } from "../theme/index.js";
 import type { Config, PageData } from "../types/site.js";
 import type { ResolveUrl } from "./urls.js";
@@ -13,16 +14,23 @@ export async function parse(
   link: string,
   config: Config,
   resolveUrl: ResolveUrl = identity,
-): Promise<PageData> {
+  publishMarkdown = false,
+): Promise<ParsedPage> {
   const { data, content } = parseYaml(await readFile(input, "utf8"));
   const page: PageData = { ...config.app, ...data, url: link };
   if (link === "/" && config.app.autoSidebar && page.actions === undefined) {
     const first = page.sidebar?.find(group => group.items?.length)?.items?.[0];
     if (first?.link) page.actions = [{ name: "开始阅读", link: first.link }];
   }
-  if (link === "/" && !content.trim()) return page;
+  if (config.app.noindex) page.noindex = true;
+  if (link === "/" && !content.trim()) {
+    describePage(page, data, content, []);
+    return page;
+  }
 
-  const article = await renderMarkdown(content, resolveUrl);
+  const publish = publishMarkdown && !page.noindex;
+  const article = await renderMarkdown(content, resolveUrl, tokens =>
+    describePage(page, data, content, tokens, publish ? resolveUrl : undefined));
   page.content = article.content;
   page.outlineHtml = article.outline;
   const items = page.sidebar?.flatMap(group => group.items ?? []) ?? [];

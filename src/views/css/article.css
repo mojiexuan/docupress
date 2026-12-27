@@ -231,6 +231,65 @@
   font-size: 28px;
 }
 
+.article-heading:not([hidden]) {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.article-heading h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(23px, 6.6vw, 28px);
+}
+
+.article-heading h1 .header-anchor {
+  color: inherit;
+  word-break: normal;
+}
+
+.article-copy-md {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 3px 0 0 auto;
+  min-width: 7.5em;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--jxt-border-divider-color);
+  background-color: var(--jxt-feature-card-bg);
+  color: var(--jxt-text-color-2);
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.article-copy-md svg {
+  color: var(--jxt-main-color);
+}
+
+.article-copy-md:hover,
+.article-copy-md:focus-visible {
+  color: var(--jxt-text-color-1);
+  border-color: var(--jxt-main-color);
+}
+
+.article-copy-md:focus-visible {
+  outline: 2px solid var(--jxt-main-color);
+  outline-offset: 3px;
+}
+
+@media print {
+  .article-copy-md {
+    display: none;
+  }
+}
+
 .article-content h2 {
   margin: 48px 0 16px;
   border-top: 1px solid var(--jxt-border-card-color);

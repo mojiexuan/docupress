@@ -89,6 +89,97 @@ test("保留同名正文锚点，所有按钮和主题开关都指向各自唯�
   assert.ok(custom.includes(content));
 });
 
+test("复制 MD 沿用正文标题和锚点，模板中的原文不会生成标签或改写链接", async () => {
+  const markdown = [
+    "# **指南** {#intro}", "", "[继续](next.md?x=1&y=2)", "",
+    "`</template><img id='intro' src=\"https://example.org/sample.svg\">`", "",
+  ].join("\r\n");
+  const { content, outline } = await renderMarkdown(markdown, url => "/docs/" + url);
+  for (const title of [undefined, "指南"]) {
+    const html = renderTheme(context({ ...navigation, title, content, outlineHtml: outline, markdown }));
+    assert.ok(html.includes(content));
+    assert.equal(html.match(/<h1\b/g).length, 1);
+    assert.match(html, /class="article-outline-link" href="#intro"/);
+    assert.match(html, /href="\/docs\/next\.md\?x=1&amp;y=2"/);
+    assert.match(html, /<div class="article-heading" hidden>\s*<button type="button" class="article-copy-md"/);
+    assert.match(html, /<span>复制 MD<\/span>/);
+
+    // 逐字核对浏览器解码实体后的纯文本，包括行尾、反引号与关闭标签。
+    const template = html.match(/<template data-dp-markdown>([^<]*)<\/template>/);
+    assert.ok(template);
+    let text = "";
+    const parser = new SAXParser();
+    parser.on("text", token => { text += token.text; });
+    parser.end(template[0]);
+    assert.equal(text, markdown);
+  }
+  for (const page of [{ url: "/", markdown }, { title: "无源码" }, { markdown: "  \n" }]) {
+    assert.doesNotMatch(renderTheme(context(page)), /article-copy-md|data-dp-markdown/);
+  }
+});
+
+test("无目录时可复制 Markdown，剪贴板受限时回退到只读选区并恢复焦点", async () => {
+  const script = await readFile(new URL("../dist/theme/client.js", import.meta.url), "utf8");
+  const text = "# 标题\n\n**正文**\n";
+  const label = { textContent: "复制 MD" };
+  let click, reset, copied, selected, field;
+  class HTMLElement {
+    focus() { document.activeElement = this; }
+  }
+  const button = Object.assign(new HTMLElement(), {
+    querySelector: () => label,
+    addEventListener(name, listener) { if (name === "click") click = listener; },
+  });
+  const title = { matches: tag => tag === "h1" };
+  const heading = {
+    hidden: true,
+    querySelector: selector => selector.includes("template") ? { content: { textContent: text } } : button,
+    prepend(node) { this.title = node; },
+    removeAttribute(name) { delete this[name]; },
+  };
+  const article = {
+    firstElementChild: title, nextElementSibling: heading,
+    prepend(node) { this.firstElementChild = node; },
+  };
+  const document = {
+    documentElement: { dataset: {} }, activeElement: button,
+    querySelectorAll: () => [], querySelector: selector => selector === ".article-content" ? article : null,
+    getElementById: () => null, addEventListener() {},
+    createElement: () => Object.assign(new HTMLElement(), {
+      style: {}, select() { selected = this.value; }, remove() { field = undefined; },
+    }),
+    body: { append(node) { field = node; } },
+    execCommand(name) { return name === "copy" && field.readOnly && selected === text; },
+  };
+  const navigator = { clipboard: { async writeText(value) { copied = value; } } };
+  const window = { clearTimeout() {}, setTimeout(fn) { reset = fn; } };
+  runInNewContext(script, { document, window, navigator, HTMLElement, matchMedia: () => ({ matches: true }) });
+  assert.equal(article.firstElementChild, heading);
+  assert.equal(heading.title, title);
+  assert.ok(!heading.hidden);
+  await click();
+  assert.equal(copied, text);
+  assert.equal(selected, undefined);
+  assert.equal(label.textContent, "已复制");
+  reset();
+  assert.equal(label.textContent, "复制 MD");
+
+  navigator.clipboard.writeText = async () => { throw new Error("拒绝访问"); };
+  await click();
+  assert.equal(selected, text);
+  assert.equal(field, undefined);
+  assert.equal(document.activeElement, button);
+  assert.equal(label.textContent, "已复制");
+  delete navigator.clipboard;
+  document.execCommand = () => { throw new Error("禁止复制"); };
+  await click();
+  assert.equal(field, undefined);
+  assert.equal(document.activeElement, button);
+  assert.equal(label.textContent, "复制失败");
+  reset();
+  assert.equal(label.textContent, "复制 MD");
+});
+
 test("目录指示条跟随阅读位置，支持面板重名、编码标题、隐藏层级和页尾锚点", async () => {
   // 运行实际交付的经典脚本，只模拟视口、标题与目录行的几何信息。
   const script = await readFile(new URL("../dist/theme/client.js", import.meta.url), "utf8");

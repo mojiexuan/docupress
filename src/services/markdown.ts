@@ -42,11 +42,12 @@ function rewriteUrls(tokens: Token[], resolveUrl: ResolveUrl) {
   }
 }
 
-export async function renderMarkdown(source: string, resolveUrl?: ResolveUrl) {
+export async function renderMarkdown(source: string, resolveUrl?: ResolveUrl, inspect?: (tokens: Token[]) => void) {
   // 站点由可信文档构建，允许在正文中直接嵌入 HTML。
   const md = await (engine ??= loadEngine());
   return md.renderPage(source, {
     transformTokens(tokens) {
+      inspect?.(tokens);
       // 在高亮和图表渲染前，仅改写源文档中的本地 URL。
       if (!resolveUrl) return;
       rewriteUrls(tokens, url => {

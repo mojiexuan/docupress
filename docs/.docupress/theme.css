@@ -205,7 +205,9 @@ html[data-theme="Dark"] .index-heading-title {
 .article-content, .article-container-footer { max-width: 780px; margin-inline: auto; }
 .article-content { color: var(--body); line-height: 1.9; }
 .article-content h1, .article-content strong, .article-content h2, .article-content h3 { color: var(--ink); }
-.article-content h1 { font-size: 36px; line-height: 1.35; letter-spacing: -.035em; margin-bottom: 20px; overflow-wrap: anywhere; }
+.article-content h1 { font-size: 36px; line-height: 1.35; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.article-content > h1, .article-content > .article-heading { margin-bottom: 20px; }
+.article-copy-md { margin-top: 7px; }
 .article-content h2 { font-size: 23px; margin: 38px 0 16px; }
 .article-content h3 { margin-top: 24px; font-size: 19px; }
 .article-content p { line-height: 1.9; overflow-wrap: anywhere; }
@@ -363,6 +365,8 @@ html[data-theme="Dark"] .index-heading-title {
   .article-container-menu { padding-inline: 5vw; }
   .article-content { font-size: 15px; }
   .article-content h1 { font-size: 28px; }
+  .article-content .article-heading h1 { font-size: clamp(23px, 6.6vw, 28px); }
+  .article-copy-md { margin-top: 2px; }
   .article-content h2 { font-size: 21px; }
   .article-content .chart { padding: 7px; }
   .article-content pre .line { padding-inline: 16px; }

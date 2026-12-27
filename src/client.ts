@@ -56,11 +56,59 @@
     }
   });
 
+  async function copyMarkdown(text: string) {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // file: 和部分浏览器可能只允许在用户点击时复制选区。
+    }
+    const focused = document.activeElement;
+    const field = document.createElement("textarea");
+    field.readOnly = true;
+    field.value = text;
+    field.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+    document.body.append(field);
+    try {
+      field.focus({ preventScroll: true });
+      field.select();
+      return document.activeElement === field && document.execCommand("copy");
+    } finally {
+      field.remove();
+      if (focused instanceof HTMLElement) focused.focus({ preventScroll: true });
+    }
+  }
+
+  // 在目录首次测量前复用原始标题，保留 Markdown 生成的锚点与行内格式。
+  const article = document.querySelector(".article-content");
+  const heading = article?.nextElementSibling;
+  const source = heading?.querySelector<HTMLTemplateElement>(":scope > template[data-dp-markdown]");
+  const button = heading?.querySelector<HTMLButtonElement>(":scope > button.article-copy-md");
+  const label = button?.querySelector("span");
+  if (article && heading && source && button && label) {
+    let timer: number | undefined;
+    let copying = false;
+    button.addEventListener("click", async () => {
+      if (copying) return;
+      copying = true;
+      const copied = await copyMarkdown(source.content.textContent ?? "").catch(() => false);
+      copying = false;
+      window.clearTimeout(timer);
+      label.textContent = copied ? "已复制" : "复制失败";
+      timer = window.setTimeout(() => { label.textContent = "复制 MD"; }, 1800);
+    });
+    const title = article.firstElementChild;
+    if (title?.matches("h1")) heading.prepend(title);
+    article.prepend(heading);
+    heading.removeAttribute("hidden");
+  }
+
   // 正文中的 [toc] 也使用相同的类名，只更新右侧目录。
   const outlineButton = document.querySelector(".article-container-menu-item:not(.menu)");
   const panel = document.getElementById(outlineButton?.getAttribute("aria-controls") ?? "dp-outline");
   const nav = panel?.querySelector<HTMLElement>(".article-outline-of-contents");
-  const article = document.querySelector(".article-content");
   if (!panel || !nav || !article || article.contains(panel)) return;
   const entries = Array.from(nav.querySelectorAll<HTMLAnchorElement>('.article-outline-link[href^="#"]'))
     .flatMap(link => {
