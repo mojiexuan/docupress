@@ -2,6 +2,7 @@ dist/
 *.tgz
 /.release/
 docs/public/playground.js
+docs/public/licenses/markdown-it.txt
 docs/.docupress/preview/
 **/.docupress/cache/
 **/.docupress/.build-*/

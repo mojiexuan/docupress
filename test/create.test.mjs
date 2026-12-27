@@ -82,6 +82,23 @@ test("模板和新增的普通 Markdown 可直接构建，侧栏、首页、分�
   assert.doesNotMatch(await page("开始写作"), /第10篇/);
 });
 
+test("静态站与便携站保留默认主题、渲染引擎和公式字体的许可文件", async t => {
+  const root = await sandbox(t);
+  const docs = join(scaffold(join(root, "site")), "docs");
+  const licenses = [
+    ["licenses/create-docu.txt", "../LICENSE"],
+    ["licenses/markdown-it-docu-press.txt", "../node_modules/markdown-it-docu-press/LICENSE"],
+    ["assets/katex/LICENSE", "../node_modules/katex/LICENSE"],
+  ];
+  for (const mode of ["static", "portable"]) {
+    await build(docs, { mode });
+    for (const [file, original] of licenses) {
+      const output = await readFile(join(docs, ".docupress/dist", file));
+      assert.deepEqual(output, await readFile(new URL(original, import.meta.url)), mode + " " + file);
+    }
+  }
+});
+
 test("安装失败保留模板，命令显示可重试的安装方式", async t => {
   const root = await sandbox(t);
   const entry = join(root, "npm-cli.js");

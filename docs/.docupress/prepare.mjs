@@ -1,6 +1,6 @@
 // 只为官网体验页生成浏览器脚本。普通站点和 DocuPress 发布包不携带这份引擎。
 import { fileURLToPath } from "node:url";
-import { readFileSync } from "node:fs";
+import { cpSync, readFileSync } from "node:fs";
 import { createMarkdown } from "markdown-it-docu-press";
 import { rollup } from "rollup";
 import terser from "@rollup/plugin-terser";
@@ -45,6 +45,7 @@ const bundle = await rollup({
 });
 try {
   await bundle.write({ format: "iife", file: file("../public/playground.js") });
+  cpSync(file("../../node_modules/markdown-it/LICENSE"), file("../public/licenses/markdown-it.txt"));
 } finally {
   await bundle.close();
 }

@@ -26,6 +26,7 @@ function buildTheme(client) {
   writeFileSync(dir + "/article.css", css("article", 640, 960, 1200));
   writeFileSync(dir + "/client.js", client.replace(/^\/\/# sourceMappingURL=.*$/m, ""));
   cpSync("src/public", dir + "/public", { recursive: true });
+  cpSync("LICENSE", dir + "/public/licenses/create-docu.txt");
   cpSync("node_modules/markdown-it-docu-press/LICENSE", dir + "/public/licenses/markdown-it-docu-press.txt");
   // 只打包当前浏览器使用的 WOFF2 字体，同时保留 KaTeX 的许可文件。
   mkdirSync(dir + "/katex/fonts", { recursive: true });
