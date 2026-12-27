@@ -11,42 +11,29 @@ description: 从覆盖明暗配色到替换 TypeScript 组件，学习如何复�
 
 ## 用一份 CSS 调整全站
 
-下面的示例用 `--jxt-*` 调整站点主色，用 `--dp-accent` 调整正文里的链接和普通提示。行内代码、段落行高和二级标题间距只在文章页调整。在 `docs/.docupress/theme.css` 中按需加入这些规则。
+默认主题的橙色来自 DocuPress 标志。想换成绿色并加宽正文，在 `docs/.docupress/theme.css` 中加入下面的规则。`--jxt-*` 控制站点布局与导航，`--dp-*` 控制引擎生成的正文。
 
 ```css
 html[data-theme="Light"] {
-  --jxt-main-color: #bc421b;
-  --jxt-main-hover-color: #992e0d;
+  --jxt-main-color: #087155;
+  --jxt-main-hover-color: #02553e;
 }
 
 html[data-theme="Dark"] {
-  --jxt-main-color: #f6997a;
-  --jxt-main-hover-color: #ffcca1;
+  --jxt-main-color: #79deb7;
+  --jxt-main-hover-color: #9dedc5;
 }
 
-.dp-markdown[data-theme="light"] {
-  --dp-accent: #bc421b;
+:root {
+  --jxt-brand: #129d76;
+  --jxt-brand-end: #7eba2a;
+  --jxt-article-width: 48rem;
 }
 
-.dp-markdown[data-theme="dark"] {
-  --dp-accent: #f6997a;
-}
-
-.article-content.dp-markdown :not(pre) > code {
-  color: var(--dp-accent);
-}
-
-.index-actions-container-action:first-child .index-actions-container-action-link {
-  background: #ce4821;
-  color: #fff;
-}
-
-html[data-theme="Dark"] .index-actions-container-action:first-child .index-actions-container-action-link:hover {
-  color: #3b210d;
-}
-
-.article-content p {
-  line-height: 1.85;
+.dp-markdown {
+  --dp-accent: var(--jxt-main-color);
+  --dp-line-height: 1.85;
+  --dp-radius: 0.75rem;
 }
 
 .article-content h2 {
@@ -66,6 +53,8 @@ html[data-theme="Dark"] .index-actions-container-action:first-child .index-actio
 
 | 想改的部分 | 对应变量或选择器 |
 | --- | --- |
+| 首页标题渐变 | `--jxt-brand`、`--jxt-brand-end` |
+| 页头布局、首页内容和正文的最大宽度 | `--jxt-layout-width`、`--jxt-home-width`、`--jxt-article-width` |
 | 站点主色与悬停色 | `--jxt-main-color`、`--jxt-main-hover-color` |
 | 页面背景、卡片背景 | `--jxt-bg-color-card`、`--jxt-feature-card-bg` |
 | 导航与首页标语文字 | `--jxt-text-color-1`、`--jxt-text-color-2`、`--jxt-tagline-color` |
@@ -77,6 +66,12 @@ html[data-theme="Dark"] .index-actions-container-action:first-child .index-actio
 | 侧栏当前项 | `.article-container-aside [aria-current="page"]` |
 | 文章右上角的“复制 MD”按钮 | `.article-copy-md` |
 | 文章标题目录 | `.article-outline-content`、`.article-outline-link`，当前章节可用 `.article-outline-link[aria-current="location"]` 选中 |
+
+### 不同屏幕上的阅读布局
+
+默认页头高 64px，首页的标题和功能卡片对齐，内容最宽 72rem。文章正文最宽 45rem，长代码和宽表格在各自区域内横向滚动。
+
+手机上可从页头下方打开文档目录和本页大纲。宽度达到 960px，左侧章节固定显示。达到 1200px，右侧显示本页大纲。没有配置导航的页面会自动让出相应的空间。
 
 ### 加载顺序与图片路径
 

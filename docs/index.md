@@ -1,33 +1,41 @@
 ---
 title: DocuPress
-description: 用 Markdown 构建文档站
-slogan: 用 DocuPress 2.0 将同一套 Markdown 发布为静态网站，或打包成双击就能打开的离线手册。
+description: 一个 SEO 友好的博客、文档及知识库管理工具
+slogan: 代码笔墨　心若星河　创意通灵
 actions:
-  - name: 快速开始
-    link: /started
   - name: 什么是 DocuPress？
     link: /what
+  - name: 快速开始
+    link: /started
+  - name: 渲染引擎
+    link: /markdown-it-docu-press
 features:
-  - name: Markdown 扩展
-    details: 对照源码和渲染结果，试试提示容器、代码高亮、脚注和任务列表。
-    link: /markdown
-  - name: 图表与公式
-    details: 用 ECharts 绘制数据图表，在正文中插入 KaTeX 公式和 PlantUML 时序图。
-    link: /writing/diagrams
-  - name: 接口文档
-    details: 在 Markdown 里描述一个请求，自动生成参数表、返回字段和响应示例。
-    link: /writing/apidoc
-  - name: 静态与便携构建
-    details: 部署到域名或子目录，也可以把页面和图片打包带走，双击首页即可阅读。
+  - icon: 🌐
+    name: 多场景适配
+    details: 用 Markdown 写个人博客、技术文档、产品手册或团队知识库，按目录组织文章。
+    link: /guide/structure
+  - icon: 📈
+    name: SEO 与 GEO
+    details: 为搜索引擎生成页面摘要和站点地图，为 AI 助手提供 Markdown 原文和文档索引。
+    link: /guide/seo
+  - icon: ⚡
+    name: 静态加载
+    details: 正文和代码高亮在构建时生成。部署到静态空间，或把便携版交给读者离线打开。
     link: /guide/deploy
-  - name: TypeScript 主题
-    details: 用 CSS 变量调整配色，或单独替换页眉、侧栏和分页等主题组件。
-    link: /guide/theme
-  - name: 流式渲染体验
-    details: 在浏览器中编辑 Markdown，逐段回放 AI 输出，观察引擎如何复用已渲染的内容。
+  - icon: 🛠️
+    name: 新手友好
+    details: 用 create-docu 创建项目，放入 Markdown 文件，一条命令生成整站。
+    link: /started
+  - icon: 🔄
+    name: 实时预览
+    details: 在本地编辑文章，保存后预览页面自动更新。也可以在线体验 AI 逐字输出。
     link: /engine/playground
+  - icon: 📚
+    name: 多模态创作
+    details: 在文章中插入公式、图表、时序图和接口示例，配合提示框、折叠块和代码高亮。
+    link: /markdown
 footer:
-  - name: © 2024–2026 DocuPress
+  - name: © 2024–2026 DocuPress 版权所有
   - name: 蜀ICP备2023002805号-4
     link: https://beian.miit.gov.cn/
   - name: 川公网安备51190002000176号

@@ -3,7 +3,7 @@ title: 样式与主题
 description: 启用默认正文样式，用 CSS 变量更换颜色和字体，或者沿用项目自己的 CSS 类名。
 ---
 
-给正文外层加上 `dp-markdown`，再按引擎入口选一份样式。已有设计系统时，跳到[使用自己的 CSS 类名](#使用自己的-css-类名)。
+DocuPress 默认使用引擎自带的样式，创建项目后直接写 Markdown 即可。独立使用渲染引擎时，给正文外层加上 `dp-markdown`，再按引擎入口选一份样式。已有设计系统时，跳到[使用自己的 CSS 类名](#使用自己的-css-类名)。
 
 | 引擎 | 前端入口中的样式导入 |
 | --- | --- |
@@ -29,18 +29,21 @@ const target = document.querySelector<HTMLElement>("#answer")!;
 target.innerHTML = md.render("::: tip 保存草稿\n按 **Ctrl + S** 保存。\n:::");
 ```
 
-样式只作用于 `.dp-markdown` 范围。默认跟随系统明暗设置。在容器上添加 `data-theme="dark"` 或 `data-theme="light"` 可以固定主题，删除该属性可恢复跟随系统。Node.js 渲染时只生成 HTML，CSS 由展示页面加载。
+样式只作用于 `.dp-markdown` 范围。代码块和宽表格可横向滚动，图片会随容器缩放。默认跟随系统明暗设置。在容器上添加 `data-theme="dark"` 或 `data-theme="light"` 可以固定主题，删除该属性可恢复跟随系统。Node.js 渲染时只生成 HTML，CSS 由展示页面加载。
 
 ```css
 .chat.dp-markdown {
-  --dp-accent: #bc421b;
+  --dp-accent: #087155;
+  --dp-font-size: 1rem;
+  --dp-line-height: 1.85;
+  --dp-spacing: 1.15em;
   --dp-radius: 12px;
   --dp-font: system-ui, sans-serif;
   --dp-mono: ui-monospace, monospace;
 }
 
 .chat.dp-markdown[data-theme="dark"] {
-  --dp-accent: #f6997a;
+  --dp-accent: #79deb7;
 }
 
 .chat .dp-container[data-type="tip"] {
@@ -53,7 +56,10 @@ target.innerHTML = md.render("::: tip 保存草稿\n按 **Ctrl + S** 保存。\n
 | `--dp-bg`、`--dp-surface` | 正文背景、代码块与表头等区域的背景 |
 | `--dp-text`、`--dp-heading`、`--dp-muted` | 正文、标题、引用等次要文字 |
 | `--dp-accent`、`--dp-border` | 链接、普通提示的强调色和分隔线 |
-| `--dp-tip`、`--dp-warning`、`--dp-danger` | 各类提示的标题和色条 |
+| `--dp-font-size`、`--dp-line-height` | 正文字号与行高 |
+| `--dp-spacing`、`--dp-inset` | 段落等块元素的上下间距、代码块和提示框的左右内边距 |
+| `--dp-code`、`--dp-code-bg` | 行内代码颜色和代码背景，默认跟随强调色与表面背景色 |
+| `--dp-tip`、`--dp-warning`、`--dp-danger`、`--dp-important` | 各类提示的标题和色条 |
 | `--dp-radius`、`--dp-font`、`--dp-mono` | 圆角、正文字体和等宽字体 |
 
 DocuPress 的 Markdown 正文也使用这套默认样式，以上变量同样适用。要调整网站顶栏、侧栏或页面布局，请看[站点主题](/guide/theme)。

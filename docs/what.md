@@ -3,11 +3,11 @@ title: 什么是 DocuPress？
 description: 了解 DocuPress 的构建过程、默认主题和适用场景，以及独立 Markdown 渲染引擎的用法。
 ---
 
-DocuPress 2.0 是一个用 TypeScript 编写的静态站点生成器。它把 Markdown 文件构建成带导航、目录和代码高亮的 HTML 页面。你可以部署到静态托管服务，也可以把便携版发给读者，双击首页就能阅读。
+DocuPress 是一款对 SEO 友好的静态站点生成器，适合写博客、维护技术文档和整理知识库。写好 Markdown，DocuPress 就能生成带导航、目录和代码高亮的 HTML 页面。你可以部署到静态托管服务，也可以把便携版发给读者，双击首页就能阅读。
 
 DocuPress 在 npm 上的包名是 [create-docu](https://www.npmjs.com/package/create-docu)。运行 `npm create docu@latest my-docs` 创建项目，把 Markdown 放进 `my-docs/docs/`，进入 `my-docs` 运行 `npm run build` 即可生成整站。
 
-这套官方文档就是一个完整的 DocuPress 项目。你看到的首页按钮、左侧章节顺序和本页大纲，分别来自首页配置、全局配置和正文标题。
+这套官方文档就是一个完整的 DocuPress 2.0 项目，直接使用[引擎的默认样式](/engine/styles)。你看到的首页按钮、左侧章节顺序和本页大纲，分别来自首页配置、全局配置和正文标题。
 
 > [!tip]
 > 想先跑起来？跟着[快速开始](/started)写一篇 DocuPress 使用说明，再断开网络打开它。
@@ -16,7 +16,7 @@ DocuPress 在 npm 上的包名是 [create-docu](https://www.npmjs.com/package/cr
 
 1. **找到文章。** DocuPress 扫描文档目录，为每个 Markdown 文件建立路由。根目录的 `index.md` 使用首页布局。
 2. **生成正文。** DocuPress 分离 Front Matter，调用 [`markdown-it-docu-press/full`](/engine/full) 的 `renderPage()` 生成带代码高亮、公式和图表的正文以及标题目录。站内链接按部署方式转换。
-3. **套用主题。** TypeScript 组件把正文、导航和页面信息组合成 HTML。默认主题的阅读布局借鉴了 [VitePress](https://vitepress.dev/zh/){target="_blank"}。
+3. **套用主题。** DocuPress 用 TypeScript 编写的主题组件把正文、导航和页面信息组合成 HTML。默认主题的阅读布局借鉴了 [VitePress](https://vitepress.dev/zh/){target="_blank"}。
 4. **写入文件。** 构建器把页面、共享样式、交互脚本和公开资源写入 `docs/.docupress/dist/`，供静态托管或本地浏览。
 
 ::: details 查看本页的来源

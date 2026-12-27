@@ -113,7 +113,7 @@ console.table([measure(false), measure(true)]);
 
 ## 检查前端体积
 
-`markdown-it-docu-press` 2.1.0 的核心入口包含 markdown-it，压缩后约为 116 KiB，经过 gzip 后约为 47 KiB。下表用 esbuild 分别打包各个浏览器入口，目标为 ES2020，开启代码压缩，gzip 压缩级别为 9。
+`markdown-it-docu-press` 的核心入口包含 markdown-it，压缩后约为 116 KiB，经过 gzip 后约为 47 KiB。下表用 esbuild 分别打包各个浏览器入口，目标为 ES2020，开启代码压缩，gzip 压缩级别为 9。
 
 | 独立打包的入口 | 压缩后字节数 | gzip 字节数 |
 | --- | ---: | ---: |
@@ -125,7 +125,7 @@ console.table([measure(false), measure(true)]);
 | 图表，含 JSON5 | 33,843 | 10,838 |
 | 文档头，含 YAML | 98,212 | 30,738 |
 | 编辑器，含核心和 YAML | 232,860 | 84,671 |
-| 默认 CSS | 3,690 | 1,090 |
+| 默认 CSS（`theme.css`） | 6,632 | 1,795 |
 | 完整模式初始化 JS，开启代码分割 | 673,369 | 225,837 |
 
 完整模式一行统计的是从导入 `/full` 到 `await createFullMarkdown()` 完成所需的 JS，已包含轻量核心。CSS、字体和按内容加载的 Shiki、语法、ECharts、接口示例高亮会产生额外开销。只在 Node.js 构建站点时使用完整模式，读者浏览器无需加载这些渲染器。

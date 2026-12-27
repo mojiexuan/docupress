@@ -138,7 +138,7 @@ console.log(content, outline);
 
 ## 定制主题
 
-新项目和官网使用同一套默认主题。DocuPress 自动为文章和首页的 Markdown 正文应用 `markdown-it-docu-press/full.css` 中的样式，按需加载 KaTeX。站点布局、导航、“复制 MD”按钮和首页主视觉由 DocuPress 提供。切换明暗模式时，站点和正文同步切换，标志保留原色。
+新项目和官网使用同一套默认主题。窄屏收起侧栏和大纲，宽屏限制正文行长。DocuPress 自动为文章和首页的 Markdown 正文应用 `markdown-it-docu-press/full.css` 中的样式，按需加载 KaTeX。站点布局、导航、“复制 MD”按钮和首页主视觉由 DocuPress 提供。切换明暗模式时，站点和正文同步切换，标志保留原色。
 
 ### 覆盖样式
 
