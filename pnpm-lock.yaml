@@ -219,8 +219,8 @@ importers:
         specifier: ^6.0.1
         version: 6.0.1
       markdown-it-docu-press:
-        specifier: ^2.2.0
-        version: 2.2.0
+        specifier: ^2.2.1
+        version: 2.2.1
       parse5-sax-parser:
         specifier: ^8.0.1
         version: 8.0.1
@@ -1153,8 +1153,8 @@ packages:
   markdown-it-deflist@4.0.0:
     resolution: {integrity: sha512-06186ZWDwNLg638THD70MxBeFrDMF0+nL7IWU/qwCGHGOcUIm4MTYXbfjpv0ooWnVjkSnAjW8msKaOQmNRfY6Q==}
 
-  markdown-it-docu-press@2.2.0:
-    resolution: {integrity: sha512-j1LcK6PnHt0K59bKH7r1AHRkwQkQ9gv1qUgiDU2oriSWZjUExz8Odwsk/f6CF0YDt1ycYTw/j2b8SLTHuq+fNQ==}
+  markdown-it-docu-press@2.2.1:
+    resolution: {integrity: sha512-sK2d9oj1RB3OuzdJC/+fVAkCPuXbAtN0lt+rmAQoZ2SkwatXr0C0PC/XCluAX1Hi4crwQ0piyiQYHWH6Pdolpw==}
     engines: {node: '>=20.19.0'}
     peerDependencies:
       sharp: ^0.35.6
@@ -2426,7 +2426,7 @@ snapshots:
   markdown-it-deflist@4.0.0:
     optional: true
 
-  markdown-it-docu-press@2.2.0:
+  markdown-it-docu-press@2.2.1:
     dependencies:
       json5: 2.2.3
       markdown-it: 15.2.2

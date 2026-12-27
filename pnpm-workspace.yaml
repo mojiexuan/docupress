@@ -3,7 +3,7 @@ packages:
 
 # 仅以下锁定版本允许当日安装。
 minimumReleaseAgeExclude:
-  - markdown-it-docu-press@2.2.0
+  - markdown-it-docu-press@2.2.1
   - katex@0.19.3
   - markdown-it@15.2.2
   - markdown-it-anchor@10.1.1
