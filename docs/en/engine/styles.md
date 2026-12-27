@@ -54,8 +54,8 @@ The rules are scoped to `.dp-markdown`. Wide tables and code blocks scroll horiz
 | Variables | Scope |
 | --- | --- |
 | `--dp-bg`, `--dp-surface` | Backgrounds for the document and surfaces such as code blocks and table headers |
-| `--dp-text`, `--dp-heading`, `--dp-muted` | Body text, headings, and secondary text such as quotations |
-| `--dp-accent`, `--dp-border` | Accent color for links and callouts, and the color of separators |
+| `--dp-text`, `--dp-heading`, `--dp-muted` | Body text, headings, and secondary text such as quotations and completed tasks |
+| `--dp-accent`, `--dp-border` | Accent color for links, callouts and checked boxes, and the color of separators |
 | `--dp-font-size`, `--dp-line-height` | Body font size and line height |
 | `--dp-spacing`, `--dp-inset` | Vertical spacing between blocks and horizontal padding inside code blocks and callouts |
 | `--dp-code`, `--dp-code-bg` | Inline code color and code backgrounds. They default to the accent and surface colors |

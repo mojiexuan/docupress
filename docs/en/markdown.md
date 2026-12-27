@@ -361,15 +361,15 @@ Water is H~2~O. You can abbreviate nineteenth as 19^th^.
 
 ## Task lists
 
-Begin an unordered list item with `[ ]` or `[x]`. The checkboxes reflect the source file. Edit the Markdown to record progress.
+Start a list item with `[ ]` for a pending task or `[x]` for a completed one. Completed tasks use the theme accent for the checkbox and gray text with a strikethrough. The checkboxes are read-only. Edit the Markdown to update progress.
 
 ```markdown
-- [ ] Plan A
-- [x] Plan B
+- [x] Write the quick start
+- [ ] Check the code examples
 ```
 
-- [ ] Plan A
-- [x] Plan B
+- [x] Write the quick start
+- [ ] Check the code examples
 
 ## Emoji 🎉
 

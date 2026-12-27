@@ -54,8 +54,8 @@ target.innerHTML = md.render("::: tip 保存草稿\n按 **Ctrl + S** 保存。\n
 | 变量 | 控制范围 |
 | --- | --- |
 | `--dp-bg`、`--dp-surface` | 正文背景、代码块与表头等区域的背景 |
-| `--dp-text`、`--dp-heading`、`--dp-muted` | 正文、标题、引用等次要文字 |
-| `--dp-accent`、`--dp-border` | 链接、普通提示的强调色和分隔线 |
+| `--dp-text`、`--dp-heading`、`--dp-muted` | 正文、标题、引用和已完成的任务文字 |
+| `--dp-accent`、`--dp-border` | 链接、普通提示和勾选框的强调色，以及分隔线颜色 |
 | `--dp-font-size`、`--dp-line-height` | 正文字号与行高 |
 | `--dp-spacing`、`--dp-inset` | 段落等块元素的上下间距、代码块和提示框的左右内边距 |
 | `--dp-code`、`--dp-code-bg` | 行内代码颜色和代码背景，默认跟随强调色与表面背景色 |
