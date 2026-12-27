@@ -13,7 +13,7 @@ DocuPress 通过 `create-docu` 提供项目初始化、构建命令和主题 API
 
 ### 从 1.x 升级
 
-- 构建环境需要 Node.js 22.12 或更高版本。DocuPress 自带 `markdown-it-docu-press` 2.1，已有 Markdown 和 YAML 配置可以继续使用。
+- 构建环境需要 Node.js 22.12 或更高版本。DocuPress 自带 `markdown-it-docu-press`，已有 Markdown 和 YAML 配置可以继续使用。
 - 移除 Nunjucks。自定义 `.njk` 布局请迁移到 TypeScript 主题组件。只需修改配色和排版时，可直接使用 `docs/.docupress/theme.css`。
 - 静态模式默认生成带 `.html` 后缀的文章链接。若要保留无扩展名的地址，请确认托管服务能映射到对应 HTML 文件，再启用 `app.cleanUrls`。子目录部署使用 `app.base`。
 - 脚本调用 `build` 时请使用 `await build("docs")`。命令行构建失败时返回非零退出码，便于自动部署流程中止后续步骤。
@@ -33,6 +33,7 @@ DocuPress 通过 `create-docu` 提供项目初始化、构建命令和主题 API
 
 ### 渲染与主题
 
+- 新增[中英文文档导出示例](https://doc.chenjiabao.com/engine/export.html)，演示如何通过引擎将单篇 Markdown 导出为 HTML、PDF、Word 和 PNG。普通站点构建不启动浏览器，也不会为每篇文章额外生成四种文件。
 - 站点直接使用 [`markdown-it-docu-press/full`](https://doc.chenjiabao.com/engine/full.html) 的 `renderPage()` 生成正文和目录。独立应用也可用 `createFullMarkdown()` 复用代码高亮、提示容器、脚注、公式、图表和接口文档等扩展，无需逐个安装插件。
 - 独立引擎默认关闭原始 HTML。站点构建时为可信文档启用原始 HTML，并按部署方式转换站内链接。
 - 新增 `defineTheme`、`defaultTheme`、`renderTheme` 和 `escapeHtml`。主题可单独覆盖页头、首页、文章、侧栏、目录、分页等组件，复用其他默认实现。

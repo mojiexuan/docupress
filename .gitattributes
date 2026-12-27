@@ -1,0 +1,2 @@
+# 保留可下载示例的原始字节和换行符。
+docs/public/examples/export/** -text
