@@ -3,30 +3,46 @@ title: 主题定制
 description: 从覆盖明暗配色到替换 TypeScript 组件，学习如何复用 DocuPress 的布局、导航、资源地址和移动端交互。
 ---
 
-调整配色、间距和字体时，先在 `docs/.docupress/theme.css` 中写样式。需要改变页面结构时，再把自定义组件传给 `build` 或 `dev`。两种方式可以一起使用。
+新项目和本站使用同一套默认主题。文章和首页的 Markdown 正文直接采用 `markdown-it-docu-press/full.css` 中的样式。这份样式包含引擎的 `theme.css` 和 KaTeX 样式。DocuPress 只在含公式的页面加载 KaTeX 样式和字体。你可以直接写 Markdown，无需导入 CSS。
+
+站点布局、导航、“复制 MD”按钮和首页的标题、按钮、特性卡片由 DocuPress 控制。切换明暗模式时，站点和正文同步切换，标志保留原色。
+
+需要调整配色或间距时，可以自行创建 `docs/.docupress/theme.css`。需要改变页面结构时，把自定义组件传给 `build` 或 `dev`。两种方式可以一起使用。
 
 ## 用一份 CSS 调整全站
 
-本站从 DocuPress 原标志中取了四种颜色。橙红 `#f15a29` 和金橙 `#f7941e` 用于首页标题，叶绿 `#4f9a00` 和浅绿 `#8dc63f` 用于提示和图标。为了让链接在两种背景下都清晰，浅色模式采用较深的橙红，深色模式则将橙红调亮。
-
-在新项目的 `docs/.docupress/theme.css` 中加入下面的简化示例。先在默认主题里调整主按钮、链接和行内代码，再按需要修改文字间距。
+下面的示例用 `--jxt-*` 调整站点主色，用 `--dp-accent` 调整正文里的链接和普通提示。行内代码、段落行高和二级标题间距只在文章页调整。在 `docs/.docupress/theme.css` 中按需加入这些规则。
 
 ```css
 html[data-theme="Light"] {
   --jxt-main-color: #bc421b;
   --jxt-main-hover-color: #992e0d;
-  --jxt-code-color: #bc421b;
 }
 
 html[data-theme="Dark"] {
   --jxt-main-color: #f6997a;
   --jxt-main-hover-color: #ffcca1;
-  --jxt-code-color: #ffb868;
+}
+
+.dp-markdown[data-theme="light"] {
+  --dp-accent: #bc421b;
+}
+
+.dp-markdown[data-theme="dark"] {
+  --dp-accent: #f6997a;
+}
+
+.article-content.dp-markdown :not(pre) > code {
+  color: var(--dp-accent);
 }
 
 .index-actions-container-action:first-child .index-actions-container-action-link {
   background: #ce4821;
   color: #fff;
+}
+
+html[data-theme="Dark"] .index-actions-container-action:first-child .index-actions-container-action-link:hover {
+  color: #3b210d;
 }
 
 .article-content p {
@@ -46,23 +62,25 @@ html[data-theme="Dark"] {
 
 ### 常用变量与选择器
 
-默认主题在 `html` 上设置 `data-theme="Light"` 或 `data-theme="Dark"`。两个值区分大小写。覆盖变量时沿用同样的选择器，避免被优先级更高的默认规则覆盖。
+明暗模式的属性值区分大小写。站点用 `html[data-theme="Light"]` 和 `html[data-theme="Dark"]`，正文用 `.dp-markdown[data-theme="light"]` 和 `.dp-markdown[data-theme="dark"]`。将 `--dp-*` 变量写在正文容器上，可以同时调整文章和首页的 Markdown。更多变量见[正文样式与主题](/engine/styles)。
 
 | 想改的部分 | 对应变量或选择器 |
 | --- | --- |
-| 强调色与悬停色 | `--jxt-main-color`、`--jxt-main-hover-color` |
+| 站点主色与悬停色 | `--jxt-main-color`、`--jxt-main-hover-color` |
 | 页面背景、卡片背景 | `--jxt-bg-color-card`、`--jxt-feature-card-bg` |
-| 正文与辅助文字 | `--jxt-text-color-1`、`--jxt-text-color-2`、`--jxt-tagline-color` |
+| 导航与首页标语文字 | `--jxt-text-color-1`、`--jxt-text-color-2`、`--jxt-tagline-color` |
 | 分隔线与卡片边框 | `--jxt-border-divider-color`、`--jxt-border-card-color` |
-| 行内代码 | `--jxt-code-color`、`--jxt-code-bg`、`--jxt-code-font-size` |
+| 正文、标题和链接颜色 | `--dp-text`、`--dp-heading`、`--dp-accent` |
+| 正文背景、代码背景和等宽字体 | `--dp-bg`、`--dp-surface`、`--dp-mono` |
+| 文章正文和首页 Markdown | `article.article-content.dp-markdown`、`.index-content-container.dp-markdown` |
 | 页头和首页标语 | `.mjx-header`、`.index-tagline` |
-| 阅读区和侧栏当前项 | `.article-content`、`.article-container-aside [aria-current="page"]` |
+| 侧栏当前项 | `.article-container-aside [aria-current="page"]` |
 | 文章右上角的“复制 MD”按钮 | `.article-copy-md` |
 | 文章标题目录 | `.article-outline-content`、`.article-outline-link`，当前章节可用 `.article-outline-link[aria-current="location"]` 选中 |
 
 ### 加载顺序与图片路径
 
-DocuPress 先加载基础样式，再加载首页或文章样式。包含公式的页面还会加载 KaTeX 样式。最后加载自定义样式，其中站点的 `theme.css` 排在 `build` 的 `css` 字符串之前。选择器优先级相同时，后面的声明覆盖前面的声明。
+DocuPress 先加载页面所需的默认样式，再加载自定义样式。自定义样式中，站点的 `.docupress/theme.css` 排在 `build` 或 `dev` 的 `css` 字符串之前。选择器优先级相同时，后面的声明覆盖前面的声明。
 
 构建会把自定义样式写到 `dist/assets/`。CSS 中的相对路径以这个目录为起点。假设背景图位于 `docs/public/pattern.svg`，可以在 `theme.css` 中使用下面的写法。
 
@@ -135,6 +153,8 @@ await build("docs", {
 | `footer` | 根据 `page.footer` 生成站点页脚 | 版权信息和反馈入口 |
 
 第二个参数 `components` 包含当前主题的所有组件。在 `article` 中调用 `components.sidebar(context, components)` 会用到你覆盖的侧栏。在 `article` 内调用 `components.article` 会递归调用自己。要保留原文章布局，应调用 `defaultTheme.article(context, components)`。
+
+自行实现 `article` 或 `home` 时，保留[正文容器的类名](#常用变量与选择器)，并在布局中加载 `context.scripts` 来同步明暗模式。只把正文放进 `.dp-markdown`，把导航、按钮等站点组件放在容器外，避免它们套用正文排版。
 
 ### 只改一个组件
 

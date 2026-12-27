@@ -71,7 +71,7 @@ build("docs", { mode: "static" }).catch(error => {
 
 ### BuildOptions
 
-`build` 和 `dev` 接受相同的选项。可以从包入口导入 `BuildOptions` 和 `BuildMode` 类型。
+`build` 和 `dev` 接受相同的选项。省略 `theme` 和 `css` 即可使用默认主题。整站构建自动包含 `markdown-it-docu-press/full.css` 的正文样式，按需加载 KaTeX。下面的 `css` 只调整文章段落的行高。可以从包入口导入 `BuildOptions` 和 `BuildMode` 类型。
 
 ```ts
 import { build, type BuildOptions } from "create-docu";
@@ -92,7 +92,7 @@ await build("docs", options);
 | `base` | `string` | 静态部署前缀，默认 `/`。上例中 `/started` 生成 `/manual/started.html` |
 | `cleanUrls` | `boolean` | 静态站点是否在页面链接中省略 `.html`，默认 `false` |
 | `theme` | `Partial<Theme>` | 替换一个或多个主题组件，也可传入 `defineTheme` 的结果 |
-| `css` | `string` | CSS 源码，追加到 `.docupress/theme.css` 的内容之后 |
+| `css` | `string` | 默认样式之后加载的 CSS 源码。如果另有 `.docupress/theme.css`，则追加在该文件内容之后 |
 
 `mode`、`base` 和 `cleanUrls` 优先采用传入的选项，其次读取[站点配置](/yaml)。便携模式忽略 `base` 与 `cleanUrls`。图片下载失败时保留原外链并继续生成站点，构建日志会显示受影响的页面。
 
@@ -202,7 +202,9 @@ const html = renderTheme({
 console.log(html);
 ```
 
-独立引擎默认关闭原始 HTML。站点构建时为可信文档显式启用 `markdown: { html: true }`，并通过 [`transformTokens`](/engine/full#tokens) 转换站内链接。手动调用 `renderTheme` 时，请自行提供页面样式和脚本。
+独立引擎默认关闭原始 HTML。站点构建时为可信文档显式启用 `markdown: { html: true }`，并通过 [`transformTokens`](/engine/full#tokens) 转换站内链接。
+
+手动调用 `renderTheme` 时，默认的 `article` 和 `home` 组件已为 `page.content` 添加 `.dp-markdown` 容器。若要使用相同的正文样式，可以在应用的前端入口导入 `markdown-it-docu-press/full.css`。页面布局、导航等站点样式和交互脚本仍需由应用提供。
 
 ## 为 Markdown 添加插件
 

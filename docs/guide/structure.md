@@ -13,9 +13,9 @@ description: 以 DocuPress 官方文档为例，了解页面路由、相对链�
 docs/
 ├── .docupress/
 │   ├── .config.yaml
-│   └── theme.css
+│   └── playground.js
 ├── public/
-│   ├── orbit.svg
+│   ├── engine-guide.js
 │   └── playground.js
 ├── index.md
 ├── started.md
@@ -31,6 +31,7 @@ docs/
 - 根目录的 `index.md` 使用首页布局。`guide/index.md` 仍是文章，生成 `guide/index.html`。
 - 源目录内以 `.md` 结尾的普通文件会生成页面。隐藏目录、隐藏文件、`node_modules` 和公共目录不参与文章扫描。
 - `.docupress/.config.yaml` 负责全站配置。页面顶部的 Front Matter 覆盖同名字段。配置数组会整体替换，详见 [YAML 配置](/yaml)。
+- 新项目和本站直接使用默认主题。要[覆盖样式](/guide/theme)，可自行创建 `.docupress/theme.css`。示例中的 `playground.js` 和 `engine-guide.js` 用于本站的引擎演示和指南，新项目无需添加。
 - 新项目的 `app.autoSidebar` 默认开启，按相对目录分组，以文件名作为链接文字。手写 `app.sidebar` 后只显示指定条目。未列入侧栏的文章仍会生成页面。
 
 ## 链接写法 {#links}
@@ -63,7 +64,7 @@ docs/
 
 ## 公共资源
 
-要在所有页面使用同一张图，把它放在 `docs/public/` 下。该目录里的文件直接复制到输出根目录，源地址里省略 `public`。例如本站的首页装饰来自 `docs/public/orbit.svg`，浏览器标签、导航和首页上显示的标志则共用 DocuPress 内置的 `/favicon.ico`。
+要在所有页面使用同一张图，把它放在 `docs/public/` 下。该目录里的文件直接复制到输出根目录，源地址里省略 `public`。例如 `docs/public/logo.svg` 的源地址是 `/logo.svg`。本站的浏览器标签、导航和首页共用 DocuPress 内置的 `/favicon.ico`。
 
 ~~~md
 ![DocuPress 标志 =68x68](/favicon.ico)
@@ -76,7 +77,7 @@ docs/
 - 图片 `avif`、`bmp`、`gif`、`ico`、`jpg`、`jpeg`、`png`、`svg`、`webp`、`apng`。
 - 音视频 `mp3`、`mp4`、`ogg`、`wav`、`webm`，以及 PDF。
 
-可下载的示例源码、字体或其他格式请放进 `public/`。自定义样式会输出在 `assets/`，所以从 `theme.css` 引用首页装饰时应写 `url("../orbit.svg")`。
+可下载的示例源码、字体或其他格式请放进 `public/`。自定义样式会输出在 `assets/`，所以从 `.docupress/theme.css` 引用上面的标志时应写 `url("../logo.svg")`。
 
 ::: warning 发布范围
 公共目录中的文件会原样交给读者。请把私有资料、环境变量文件、令牌和构建脚本放在公共目录之外。也要避免公开资源和文章输出文件同名。

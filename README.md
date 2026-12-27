@@ -68,8 +68,7 @@ docupress build docs --mode portable
 ```text
 docs/
 ├── .docupress/
-│   ├── .config.yaml
-│   └── theme.css
+│   └── .config.yaml
 ├── public/
 │   └── logo.svg
 ├── index.md
@@ -98,7 +97,7 @@ app:
 ```
 
 - 部署在域名根目录时将 `base` 设为 `/`。部署到子目录时设置对应前缀，如 `/manual/`。仅在托管服务能把 `/guide/start` 映射到 `/guide/start.html` 时开启 `cleanUrls`。便携模式忽略这两项。
-- `index.md` 使用首页布局，可以在 Front Matter 里设置 `actions`、`features` 和 `footer`。文章可覆盖 `title`、`description`、`sidebar` 等字段。侧栏顺序决定上一篇和下一篇。
+- `index.md` 使用首页布局，可以在 Front Matter 里设置 `actions`、`features` 和 `footer`。给 `features` 的卡片加上 `link` 即可跳转，设为 `blank: true` 可在新标签页打开。文章可覆盖 `title`、`description`、`sidebar` 等字段。侧栏顺序决定上一篇和下一篇。
 - 脚手架启用 `app.autoSidebar`，首页未设置 `actions` 时自动提供“开始阅读”入口。手写 `app.sidebar` 可自定义分组与顺序，`sidebar: []` 隐藏侧栏。
 - 导航和 Markdown 链接可写源路由 `/guide/start` 或文档路径 `./guide/start.md#install`。构建时会解析页面路径，保留查询参数和锚点。站内图片可使用同目录的相对路径或公共资源路径。
 - `public` 目录下的文件会复制到输出根目录，可覆盖内置图标。与 Markdown 放在一起的常见图片、音视频和 PDF 也会复制。请勿把私有文件放进公开目录。
@@ -139,9 +138,11 @@ console.log(content, outline);
 
 ## 定制主题
 
+新项目和官网使用同一套默认主题。DocuPress 自动为文章和首页的 Markdown 正文应用 `markdown-it-docu-press/full.css` 中的样式，按需加载 KaTeX。站点布局、导航、“复制 MD”按钮和首页主视觉由 DocuPress 提供。切换明暗模式时，站点和正文同步切换，标志保留原色。
+
 ### 覆盖样式
 
-在 `docs/.docupress/theme.css` 里重设变量或覆盖选择器，构建时会在默认样式之后加载。自定义样式输出到 `assets/`，例如可用 `url("../logo.svg")` 引用公共资源。
+需要定制时，创建 `docs/.docupress/theme.css`，构建时会在默认样式之后加载。用 `--jxt-*` 调整站点界面，用 `.dp-markdown` 上的 `--dp-*` 调整正文。下面的例子将站点主色和正文链接都改为绿色。更多示例见[主题定制](docs/guide/theme.md)。
 
 ```css
 html[data-theme="Light"] {
@@ -151,7 +152,13 @@ html[data-theme="Light"] {
 html[data-theme="Dark"] {
   --jxt-main-color: #6fe7c1;
 }
+
+.dp-markdown {
+  --dp-accent: var(--jxt-main-color);
+}
 ```
+
+自定义样式输出到 `assets/`，例如可用 `url("../logo.svg")` 引用公共资源。
 
 ### 使用 TypeScript 替换组件
 

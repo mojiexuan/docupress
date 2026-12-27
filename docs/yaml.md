@@ -234,9 +234,12 @@ features:
   - icon: "📖"
     name: 编写文档
     details: 用侧栏组织章节，用标题生成页内目录。
+    link: /yaml
   - icon: "📦"
     name: 携带文档
     details: 把便携构建的整个输出目录复制到本地。
+    link: /guide/deploy#portable
+    blank: true
 footer:
   - name: DocuPress
     link: /
@@ -253,10 +256,12 @@ footer:
 | 字段 | 每项的字段与用途 |
 | --- | --- |
 | `actions` | `name` 是按钮文字，`link` 是目标地址，`blank` 控制是否新开标签页。第一个按钮使用主色 |
-| `features` | `name` 是卡片标题，`details` 是说明，`icon` 是文字或表情符号 |
+| `features` | `name` 是卡片标题，`details` 是说明，`icon` 是文字或表情符号。可选的 `link` 让卡片成为链接，`blank: true` 让链接在新标签页打开 |
 | `footer` | `name` 是页脚文字，`link` 可省略。`icon` 是图片路径，也兼容 `image`。同时提供时优先使用 `icon` |
 
-默认主题在首页使用 `actions` 和 `features`。文章页也可以配置 `footer`，它会显示在文章导航之后。页脚链接默认在新标签页打开。
+本站首页的入口卡片使用默认主题的 `features`。省略 `link` 时，卡片只展示内容。首页按钮和卡片下方的 Markdown 与文章正文使用同一套默认样式。
+
+文章页也可以配置 `footer`，它会显示在文章导航之后。页脚链接默认在新标签页打开。
 
 ## 从旧配置迁移
 

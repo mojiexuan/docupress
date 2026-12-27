@@ -12,6 +12,7 @@ description: 用 ECharts 生成桌面和移动端 SVG 图表，用 KaTeX 排版�
 ```markdown
 @chartStart
 {
+  backgroundColor: '#fff',
   title: {
     text: 'Referer of a Website',
     subtext: 'Fake Data',
@@ -45,6 +46,7 @@ description: 用 ECharts 生成桌面和移动端 SVG 图表，用 KaTeX 排版�
 
 @chartStart
 {
+  backgroundColor: '#fff',
   title: {
     text: 'Referer of a Website',
     subtext: 'Fake Data',
@@ -75,7 +77,7 @@ description: 用 ECharts 生成桌面和移动端 SVG 图表，用 KaTeX 排版�
 }
 @chartEnd
 
-DocuPress 在构建时为每张图生成两份 SVG，尺寸分别是 800 × 500 和 500 × 800。主题按可用布局切换显示。这里保留了 `tooltip` 和 `emphasis` 配置，方便对照 ECharts 示例。生成的页面没有运行 ECharts 实例，悬停时不会弹出提示框。重要信息应直接写进图表标签或正文。
+DocuPress 在构建时为每张图生成两份 SVG，尺寸分别是 800 × 500 和 500 × 800。默认样式根据屏幕宽度切换显示。示例指定了白色背景，方便在深色模式下阅读图中的深色文字。这里保留了 `tooltip` 和 `emphasis` 配置，方便对照 ECharts 示例。生成的页面没有运行 ECharts 实例，悬停时不会弹出提示框。重要信息应直接写进图表标签或正文。
 
 ### 在图中标出数值 {#labels}
 
@@ -84,6 +86,7 @@ DocuPress 在构建时为每张图生成两份 SVG，尺寸分别是 800 × 500 
 ```markdown
 @chartStart
 {
+  backgroundColor: '#fff',
   title: { text: '访问量前三的来源', left: 'center' },
   color: ['#087F86'],
   grid: { left: 64, right: 28, top: 78, bottom: 48 },
@@ -101,6 +104,7 @@ DocuPress 在构建时为每张图生成两份 SVG，尺寸分别是 800 × 500 
 
 @chartStart
 {
+  backgroundColor: '#fff',
   title: { text: '访问量前三的来源', left: 'center' },
   color: ['#087F86'],
   grid: { left: 64, right: 28, top: 78, bottom: 48 },

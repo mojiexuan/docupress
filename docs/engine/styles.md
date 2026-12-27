@@ -56,7 +56,7 @@ target.innerHTML = md.render("::: tip 保存草稿\n按 **Ctrl + S** 保存。\n
 | `--dp-tip`、`--dp-warning`、`--dp-danger` | 各类提示的标题和色条 |
 | `--dp-radius`、`--dp-font`、`--dp-mono` | 圆角、正文字体和等宽字体 |
 
-以上变量用于独立引擎附带的样式。要调整 DocuPress 网站的顶栏、侧栏、页面布局或站点配色，请看[站点主题](/guide/theme)。
+DocuPress 的 Markdown 正文也使用这套默认样式，以上变量同样适用。要调整网站顶栏、侧栏或页面布局，请看[站点主题](/guide/theme)。
 
 ## 使用自己的 CSS 类名
 

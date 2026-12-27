@@ -50,7 +50,9 @@ npm run build
 
 ## 目录结构
 
-项目根目录的 `package.json` 定义构建命令。`docs/.docupress/.config.yaml` 保存站点配置，`docs/.docupress/theme.css` 用来改样式。下面用一个两页的小站说明如何替换模板内容。保留配置文件，将示例文章换成自己的文件即可。
+项目根目录的 `package.json` 定义构建命令，`docs/.docupress/.config.yaml` 保存站点配置。新项目与本站使用同一套默认主题，文章和首页的 Markdown 会自动排版。需要[自定义样式](/guide/theme)时，再创建 `docs/.docupress/theme.css`。
+
+下面用一个两页的小站说明如何替换模板内容。保留配置文件，将示例文章换成自己的文件即可。
 
 ~~~text
 docs/
