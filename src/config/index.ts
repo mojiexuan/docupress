@@ -7,6 +7,7 @@ import { getNowDate } from "../utils/time.utils.js";
 const defaultConfig: Config = {
   app: {
     name: "DocuPress",
+    lang: "zh-CN",
     favicon: "/favicon.ico",
     description: "一个SEO友好的博客、文档及知识库管理工具",
     slogan: "代码󠇗笔󠆐墨󠅱 心若󠇗星󠆅河󠅼 创意󠇘通󠆭灵󠆙",

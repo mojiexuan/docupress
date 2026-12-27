@@ -191,7 +191,7 @@ test("页面变量与链接属性经过转义，正文和大纲保留已渲染�
     outline: { label: "目录" },
     outlineHtml: '<nav><a href="#a">第一节</a></nav>',
   }));
-  assert.match(html, /<title>A &amp; B<\/title>/);
+  assert.match(html, /<title>&lt;图文&gt; · A &amp; B<\/title>/);
   assert.match(html, /<h1>&lt;图文&gt;<\/h1>/);
   assert.ok(html.includes('content="&quot; onload=&quot;bad"'));
   assert.ok(html.includes('href="/docs/a?b=1&amp;c=2"'));

@@ -1,5 +1,6 @@
 import type { BuildMode, PageData } from "../types/site.js";
 import { escapeHtml, href, urlAttribute } from "./html.js";
+import { metadata, pageLanguage } from "./metadata.js";
 import { header, pagination, sidebar } from "./navigation.js";
 import { article, footer, home, outline } from "./pages.js";
 
@@ -47,7 +48,7 @@ function head(context: ThemeContext): string {
     <meta name="author" content="${escapeHtml(page.author)}">
     <meta name="revised" content="${escapeHtml(page.time)}">
     <meta name="application-name" content="${escapeHtml(page.name)}">
-    <title>${escapeHtml(page.name ?? page.title)}</title>
+    ${metadata(context)}
     ${icon ? `<link rel="shortcut icon"${icon}>` : ""}
     ${links.join("\n    ")}`;
 }
@@ -59,7 +60,7 @@ function layout(context: ThemeContext, theme: Theme): string {
     return attr ? `<script defer${attr}></script>` : "";
   });
   return `<!DOCTYPE html>
-<html lang="zh-CN" dir="ltr" data-theme="Light">
+<html lang="${escapeHtml(pageLanguage(context.page))}" dir="ltr" data-theme="Light">
   <head>
     ${theme.head(context, theme)}
   </head>

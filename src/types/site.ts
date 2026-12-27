@@ -4,6 +4,10 @@ export type BuildMode = "static" | "portable";
  * 通用配置
  */
 export interface YamlBase {
+  /** 页面主要语言，例如 zh-CN。 */
+  lang?: string;
+  /** 保留 HTML 和复制功能，要求搜索引擎不要索引，跳过自动生成的公开索引和 Markdown。 */
+  noindex?: boolean;
   // 标题
   name?: string;
   // 图标
@@ -24,6 +28,10 @@ export interface YamlBase {
  * 应用级配置
  */
 export interface YamlApp extends YamlBase {
+  /** 公开站点的源地址，例如 https://docs.example.com。部署子目录使用 base。 */
+  siteUrl?: string;
+  /** 静态模式默认生成面向阅读工具的 llms.txt 和每页 Markdown。 */
+  geo?: boolean;
   // 主机
   host?: string;
   // 端口
@@ -180,6 +188,15 @@ export interface YamlData extends YamlApp, YamlIndex, YamlArticle {}
 export interface PageData extends YamlData {
   /** 统一使用源页面路由，首页为 /，不带部署前缀。 */
   url: string;
+  /** 包含标题的正文 Markdown，不含 YAML。文本插入 HTML 前必须转义。 */
+  markdown?: string;
+  /** 本页标题，尚未拼接站点名。 */
+  documentTitle?: string;
+  /** 仅来自文章显式声明的有效更新时间。 */
+  modified?: string;
+  canonicalUrl?: string;
+  markdownUrl?: string;
+  llmsUrl?: string;
   content?: string;
   outlineHtml?: string;
   pagination?: {
