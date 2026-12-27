@@ -47,7 +47,7 @@ The rules are scoped to `.dp-markdown`. Wide tables and code blocks scroll horiz
 }
 
 .chat .dp-container[data-type="tip"] {
-  border-inline-start-width: 5px;
+  --dp-radius: 16px;
 }
 ```
 
@@ -59,14 +59,14 @@ The rules are scoped to `.dp-markdown`. Wide tables and code blocks scroll horiz
 | `--dp-font-size`, `--dp-line-height` | Body font size and line height |
 | `--dp-spacing`, `--dp-inset` | Vertical spacing between blocks and horizontal padding inside code blocks and callouts |
 | `--dp-code`, `--dp-code-bg` | Inline code color and code backgrounds. They default to the accent and surface colors |
-| `--dp-tip`, `--dp-warning`, `--dp-danger`, `--dp-important` | Callout titles and accent bars |
+| `--dp-tip`, `--dp-warning`, `--dp-danger`, `--dp-important` | Callout titles, backgrounds and borders |
 | `--dp-radius`, `--dp-font`, `--dp-mono` | Corner radius, body font, and monospace font |
 
 DocuPress uses these same variables for Markdown content. See [site themes](/en/guide/theme) to style the top bar, sidebar, or overall layout.
 
 ## Alerts and collapsible blocks {#admonitions}
 
-[GitHub-style alerts](/en/markdown#github-style-alerts) and containers share the engine's default styles. The title and leading border use the same color. Each nested container keeps its own color.
+[GitHub-style alerts](/en/markdown#github-style-alerts) and containers share the engine's default styles. The background and thin border use tints of the title color. Each nested container keeps its own color.
 
 | Alert | Container | Default color | CSS variable |
 | --- | --- | --- | --- |

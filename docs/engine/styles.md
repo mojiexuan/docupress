@@ -47,7 +47,7 @@ target.innerHTML = md.render("::: tip 保存草稿\n按 **Ctrl + S** 保存。\n
 }
 
 .chat .dp-container[data-type="tip"] {
-  border-inline-start-width: 5px;
+  --dp-radius: 16px;
 }
 ```
 
@@ -59,14 +59,14 @@ target.innerHTML = md.render("::: tip 保存草稿\n按 **Ctrl + S** 保存。\n
 | `--dp-font-size`、`--dp-line-height` | 正文字号与行高 |
 | `--dp-spacing`、`--dp-inset` | 段落等块元素的上下间距、代码块和提示框的左右内边距 |
 | `--dp-code`、`--dp-code-bg` | 行内代码颜色和代码背景，默认跟随强调色与表面背景色 |
-| `--dp-tip`、`--dp-warning`、`--dp-danger`、`--dp-important` | 各类提示的标题和色条 |
+| `--dp-tip`、`--dp-warning`、`--dp-danger`、`--dp-important` | 各类提示的标题、背景和边框配色 |
 | `--dp-radius`、`--dp-font`、`--dp-mono` | 圆角、正文字体和等宽字体 |
 
 DocuPress 的 Markdown 正文也使用这套默认样式，以上变量同样适用。要调整网站顶栏、侧栏或页面布局，请看[站点主题](/guide/theme)。
 
 ## 提示框与折叠块 {#admonitions}
 
-[五种提示框](/markdown#gfm)和自定义容器共用引擎默认样式。标题和左侧竖线使用同一种颜色，背景取该颜色的浅色调。嵌套时，每个容器保留自己的颜色。
+[五种提示框](/markdown#gfm)和自定义容器共用引擎默认样式。背景和四周的细边框取自标题颜色，嵌套时每个容器保留自己的配色。
 
 | 提示标记 | 容器 | 默认配色 | CSS 变量 |
 | --- | --- | --- | --- |
