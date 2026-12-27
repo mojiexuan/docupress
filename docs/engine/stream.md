@@ -167,5 +167,3 @@ console.log(html === md.render("Hi\n\n**A**")); // true
 ## 在自己的环境测量性能
 
 把同一份分片分别传给全文和增量模式，比较两次的解析总量、耗时和最终 HTML。可以直接运行[性能对比脚本](/engine/performance#用自己的回复对比)。
-
-<script defer src="/engine-guide.js"></script>

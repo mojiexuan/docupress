@@ -161,5 +161,3 @@ export async function* readEvents(response: Response) {
 | JSON 解析失败 | 检查服务是否把每个完整事件用空行分开。多行 `data` 合并后需要组成合法 JSON |
 
 `[DONE]`、`event: done` 和 `delta` 是这里选用的接口约定。实际接入时按服务端协议调整 `readEvents`，其余[逐字淡入](/engine/typewriter)逻辑可以复用。要在一个页面上连续提问，参阅 [AI 多轮对话](/engine/chat)。
-
-<script defer src="/engine-guide.js"></script>

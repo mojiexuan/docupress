@@ -131,5 +131,3 @@ console.table([measure(false), measure(true)]);
 完整模式一行统计的是从导入 `/full` 到 `await createFullMarkdown()` 完成所需的 JS，已包含轻量核心。CSS、字体和按内容加载的 Shiki、语法、ECharts、接口示例高亮会产生额外开销。只在 Node.js 构建站点时使用完整模式，读者浏览器无需加载这些渲染器。
 
 这些是各入口单独打包的结果。实际项目的依赖版本、共享模块、压缩配置和所选图表库都会影响最终体积。如果只在构建时读取 YAML，可以在 Node.js 中完成这一步，浏览器只接收页面需要的数据。
-
-<script defer src="/engine-guide.js"></script>

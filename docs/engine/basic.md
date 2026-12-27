@@ -116,5 +116,3 @@ console.log(renderArticle("## 安装\n\n## 使用"));
 `env` 是当前文档的解析环境。插件可以在解析时写入信息，并在渲染时读取。对同一份文档，把同一个 `env` 传给 `parse` 和 `renderTokens`。处理下一份文档时新建一个对象，避免引用定义或插件数据串到另一篇文章中。
 
 需要为特定语法更换 HTML 结构时，可以[注册组件和代码围栏](/engine/components)。
-
-<script defer src="/engine-guide.js"></script>

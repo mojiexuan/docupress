@@ -152,24 +152,48 @@ docupress build docs --mode portable
 | `name` | 普通文字直接显示。`theme` 生成明暗切换控件，`github` 和 `lang` 分别生成对应图标 |
 | `link` | 站内路径或外部地址。给 `github` 指定项目地址，给 `theme` 留空 |
 | `blank` | 布尔值，默认在当前标签页打开。设为 `true` 时链接使用新标签页 |
-| `list` | 可选列表，每项可包含字符串 `name`、`value` 和 `path`，供自定义主题使用 |
+| `list` | 子菜单数组。每项用 `name` 指定文字、`link` 指定地址，`blank: true` 在新标签页打开。也兼容 `path` 和语言代码 `value` |
 
-下面的配置把语言图标链接到一个页面，同时把两种语言的信息交给主题。默认主题显示图标和 `link`，不会根据 `list` 自动生成语言菜单或翻译页面。
+下面的“写作”菜单有两个入口。电脑上点击或用键盘展开，手机上先打开右上角菜单。按 Esc 关闭。
 
 ```yaml
 app:
   operates:
-    - name: lang
-      link: /started
+    - name: 写作
       list:
-        - name: 中文
-          value: zh-CN
-          path: /
-        - name: English
-          value: en-US
-          path: /en/
+        - name: Markdown 扩展
+          link: /markdown
+        - name: 代码高亮与分组
+          link: /writing/code
+    - name: lang
     - name: theme
 ```
+
+## 多语言站点 {#locales}
+
+先写好每种语言的 Markdown。比如 `docs/index.md` 和 `docs/en/index.md` 是两种语言的首页，`docs/started.md` 和 `docs/en/started.md` 是同一篇文章。把以下配置放进 `docs/.docupress/.config.yaml`，运行原有的构建命令即可。
+
+```yaml
+app:
+  name: DocuPress
+  lang: zh-CN
+  autoSidebar: true
+  locales:
+    - lang: zh-CN
+      label: 简体中文
+      path: /
+    - lang: en
+      label: English
+      path: /en/
+      description: Documentation in English
+  operates:
+    - name: lang
+    - name: theme
+```
+
+`path` 是语言目录，独立于部署前缀 `base`。语言菜单优先切换到同一篇文章，缺少译文时回到对应语言首页。请在正文中明确写出目标语言路径，例如 `[Quick start](/en/started)`。静态站点会为同一文章的各语种生成 `hreflang`，便携版用相对路径切换页面。
+
+每个语言项还能覆盖 `name`、`sidebar`、`operates`、`outline` 和 `menu`。内置界面文案支持简体中文和英语，其他语言默认采用英语。需要单独链接到其他站点时，也可以只配置 `name: lang` 和 `list`，每项写 `name`、`value`（例如 `en`）和 `path`。
 
 ## 文章侧栏与页面导航
 

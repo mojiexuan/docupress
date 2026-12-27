@@ -103,6 +103,12 @@ app:
 - `public` 目录下的文件会复制到输出根目录，可覆盖内置图标。与 Markdown 放在一起的常见图片、音视频和 PDF 也会复制。请勿把私有文件放进公开目录。
 - `dev` 对普通文章修改只重建变更页。增删文章、修改配置、样式或静态资源时会重新构建站点。修改监听地址或端口后需要重启开发进程。
 
+### 多语言与子菜单
+
+将相同路径的译文放在语言目录下，例如 `docs/started.md` 和 `docs/en/started.md`。在 [站点配置](docs/yaml.md) 的 `app.locales` 中声明语言、名称和目录，右上角就能切换到同一篇文章。缺少译文时，菜单链接到目标语言首页。普通导航项也可用 `list` 添加子菜单。
+
+完整渲染支持[代码组、图标与文件名](docs/writing/code.md)。[前端接入](docs/engine/frontend.md)把 TypeScript、Vue 3 和 React 放在同一页展示。
+
 ### SEO 与 GEO
 
 默认主题在首页标签页显示站点名，文章页显示“文章标题 · 站点名”。没有写 Front Matter 时，文章标题取自正文一级标题或文件名，摘要取自首段。每页包含 Open Graph、Twitter Card 和 JSON-LD 元数据。

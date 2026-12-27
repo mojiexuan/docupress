@@ -126,4 +126,21 @@ try {
 
 PlantUML 生成的图片地址包含编码后的图表源码。加载图片时会向图表服务发送这些内容。敏感图表请改用本地图片，详见 [PlantUML 图片说明](/writing/diagrams#uml)。
 
-<script defer src="/engine-guide.js"></script>
+## 代码组与复制 {#code-blocks}
+
+完整模式默认支持[文件名和代码分组](/writing/code#groups)，DocuPress 自动启用交互。独立前端项目在插入 HTML 之后调用一次 `mountCodeBlocks`。组件卸载或替换正文前调用返回的清理函数。静态 HTML 未运行脚本时仍显示全部示例。
+
+```ts [src/example.ts] icon=ts
+import { createFullMarkdown } from "markdown-it-docu-press/full";
+import { mountCodeBlocks } from "markdown-it-docu-press/dom";
+import "markdown-it-docu-press/full.css";
+
+const md = await createFullMarkdown();
+const article = document.querySelector<HTMLElement>("article")!;
+article.classList.add("dp-markdown");
+article.innerHTML = await md.render("~~~ts [main.ts] icon=ts\nconst n = 1;\n~~~");
+const dispose = mountCodeBlocks(article);
+// 组件卸载时调用 dispose()
+```
+
+`shiki: false` 只关闭语法高亮，仍保留代码组和标题。设置 `codeBlocks: false` 可使用无装饰的围栏输出。自定义围栏渲染器优先。流式输出期间使用轻量预览，调用 `end()` 完成最终渲染后再挂载代码控件。

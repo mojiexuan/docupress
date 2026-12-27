@@ -17,7 +17,7 @@ description: 按入口查找方法、参数、TypeScript 类型、流式事件�
 | `md.renderInline(source)` | `string` | 同步处理行内语法 |
 | `md.createStream(options?)` | `FullMarkdownStream` | 轻量预览，结束时异步渲染一次全文 |
 
-- `FullMarkdownOptions` 支持 `markdown`、`classes`、`components`、`defaultComponents`、`fences` 和 `setup`。原始 HTML 默认关闭。设为 `shiki: false` 可关闭默认代码围栏高亮，自定义围栏优先。
+- `FullMarkdownOptions` 支持 `markdown`、`classes`、`components`、`defaultComponents`、`fences` 和 `setup`。原始 HTML 默认关闭。设为 `shiki: false` 可关闭默认代码围栏高亮，自定义围栏优先。`codeBlocks: false` 可独立关闭代码标题、语言标签和代码组。`language: "en"` 将内置提示和接口文档标签切换为英文，默认语言为中文。
 - `RenderPageOptions.transformTokens(tokens)` 在解析后、高亮前同步执行，可以[修改文章中的链接](/engine/full#tokens)。
 - `FullStreamOptions` 接受 `debounceMs`、`maxWaitMs`、`onUpdate` 和 `onError`。`push(delta)`、`flush()` 和 `dispose()` 都是同步调用，`end(delta?)` 返回 `Promise<string>`。用 `await` 等待最终 HTML 并捕获渲染异常。
 - `onUpdate` 接收下方的 `StreamUpdate`。完整渲染可能替换整段预览。若在完整渲染完成前调用 `dispose()`，本次 `end()` 会返回空字符串，视图不会收到最终更新。
@@ -66,6 +66,7 @@ stream.end("**DocuPress**");
 | 创建方式 | 返回值和常用操作 |
 | --- | --- |
 | 轻量引擎的 `md.createStream(options?)` | `push(delta)` 接收新内容，`flush()` 立即刷新，`end(delta?)` 同步返回最终 HTML |
+| `mountCodeBlocks(root, options?)` | 从 `/dom` 导入。给渲染后的 `Document` 或 `HTMLElement` 添加复制按钮和标签切换，替换内容前调用返回的清理函数。见[代码组与复制](/engine/full#code-blocks) |
 | `createDomSink(target)` | 从 `/dom` 导入。传入 `Element`，返回可直接交给 `onUpdate` 的函数 |
 | `createTypewriter(md, target, options?)` | 从 `/typewriter` 导入。`push(delta)` 后用 `await end(delta?)` 等待动画完成，`finish()` 立即显示已收到的内容 |
 | `createHistoryRenderer(md)` | 从 `/history` 导入。`render(messages, start, end)` 返回只读数组，`clear()` 清空缓存 |
@@ -124,5 +125,3 @@ stream.end("第二段");
 - 流已结束后，新一条回复需要创建新的流。参见[提交与结束](/engine/stream#提交与结束)和[逐字淡入](/engine/typewriter)。
 
 YAML、编辑器、接口文档和图表的独立导入路径见[插件扩展](/engine/plugins)。
-
-<script defer src="/engine-guide.js"></script>

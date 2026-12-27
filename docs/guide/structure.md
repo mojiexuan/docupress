@@ -15,7 +15,6 @@ docs/
 │   ├── .config.yaml
 │   └── playground.js
 ├── public/
-│   ├── engine-guide.js
 │   └── playground.js
 ├── index.md
 ├── started.md
@@ -31,7 +30,7 @@ docs/
 - 根目录的 `index.md` 使用首页布局。`guide/index.md` 仍是文章，生成 `guide/index.html`。
 - 源目录内以 `.md` 结尾的普通文件会生成页面。隐藏目录、隐藏文件、`node_modules` 和公共目录不参与文章扫描。
 - `.docupress/.config.yaml` 负责全站配置。页面顶部的 Front Matter 覆盖同名字段。配置数组会整体替换，详见 [YAML 配置](/yaml)。
-- 新项目和本站直接使用默认主题。要[覆盖样式](/guide/theme)，可自行创建 `.docupress/theme.css`。示例中的 `playground.js` 和 `engine-guide.js` 用于本站的引擎演示和指南，新项目无需添加。
+- 新项目和本站直接使用默认主题。要[覆盖样式](/guide/theme)，可自行创建 `.docupress/theme.css`。示例中的 `playground.js` 用于本站的交互演示，新项目无需添加。
 - 新项目的 `app.autoSidebar` 默认开启，按相对目录分组，以文件名作为链接文字。手写 `app.sidebar` 后只显示指定条目。未列入侧栏的文章仍会生成页面。
 
 ## 链接写法 {#links}

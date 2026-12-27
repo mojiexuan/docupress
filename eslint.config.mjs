@@ -18,7 +18,7 @@ export default defineConfig([
   { files: ["**/*.md"], plugins: { markdown }, language: "markdown/gfm", extends: ["markdown/recommended"] },
   {
     // 这些教程直接渲染扩展语法。GFM 检查器会把 [!tip]、[TOC]、接口参数和图表数组当成链接。
-    files: ["docs/{markdown,what,writing/apidoc,writing/diagrams}.md"],
+    files: ["docs/{markdown,what,writing/apidoc,writing/diagrams}.md", "docs/en/{markdown,what,writing/apidoc,writing/diagrams}.md"],
     rules: { "markdown/no-missing-label-refs": "off" },
   },
   {

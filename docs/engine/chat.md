@@ -5,9 +5,9 @@ description: 用 TypeScript 搭建一个可连续追问、随时停止的 Markdo
 
 先点“我要便携版”，等回复完成后再点“用什么命令？”。试试换成“我要静态部署”，再追问一次。这个示例用本地规则模拟模型分片，无需后端或密钥。
 
-<div class="chat-demo" id="demo">
+<div class="dp-chat" id="demo">
   <div id="app"></div>
-  <div class="chat-prompts" aria-label="试试这些问题">
+  <div class="dp-prompts" aria-label="试试这些问题">
     <button type="button">我要便携版</button>
     <button type="button">用什么命令？</button>
     <button type="button">我要静态部署</button>
@@ -31,7 +31,7 @@ const md = createMarkdown();
 const context: Message[] = [];
 
 document.querySelector("#app")!.innerHTML = `
-  <h1>DocuPress 部署助手</h1>
+  <h2>DocuPress 部署助手</h2>
   <section id="messages"></section>
   <form>
     <input id="question" aria-label="问题" placeholder="我要便携版" required>
@@ -129,5 +129,3 @@ document.querySelector("form")!.onsubmit = async event => {
 
 - **页面历史**决定读者能看到什么。本例保留每次提问和回复。长会话可以用[历史消息窗口](/engine/history)只挂载可见部分。
 - **模型上下文**决定下一次请求带上什么。本例只保留最近 6 轮完整问答，再加上本次提问。保存助手输出的 Markdown 原文，保留格式，也避免把页面标签发给模型。
-
-<script defer src="/engine-guide.js"></script>

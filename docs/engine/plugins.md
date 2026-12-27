@@ -213,5 +213,3 @@ DocuPress 站点和独立的[完整引擎](/engine/full)都使用 ECharts 生成
 ## 检查前端体积
 
 浏览器可单独引入需要的功能。各个入口的压缩体积见[前端体积对照表](/engine/performance#检查前端体积)。
-
-<script defer src="/engine-guide.js"></script>

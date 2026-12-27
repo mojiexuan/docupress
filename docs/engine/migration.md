@@ -93,5 +93,3 @@ document.body.append(preview("---\ntitle: 安装\n---\n准备好 **Node.js**。"
 ## 检查升级结果
 
 用同一篇包含链接、单换行、提示框和代码围栏的文档对比新旧页面。正文格式看[实例配置](/engine/basic#config)，外观差异看[样式与主题](/engine/styles)，自定义语法看[组件与规则](/engine/components)。升级整个文档站请看 [DocuPress 迁移指南](/guide/migration)。
-
-<script defer src="/engine-guide.js"></script>

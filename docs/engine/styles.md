@@ -64,6 +64,23 @@ target.innerHTML = md.render("::: tip 保存草稿\n按 **Ctrl + S** 保存。\n
 
 DocuPress 的 Markdown 正文也使用这套默认样式，以上变量同样适用。要调整网站顶栏、侧栏或页面布局，请看[站点主题](/guide/theme)。
 
+## 提示框与折叠块 {#admonitions}
+
+[五种提示框](/markdown#gfm)和自定义容器共用引擎默认样式。标题和左侧竖线使用同一种颜色，背景取该颜色的浅色调。嵌套时，每个容器保留自己的颜色。
+
+| 提示标记 | 容器 | 默认配色 | CSS 变量 |
+| --- | --- | --- | --- |
+| `[!NOTE]` 注 | `::: info` 信息 | 橙红 | `--dp-accent` |
+| `[!IMPORTANT]` 重要 | — | 紫 | `--dp-important` |
+| `[!TIP]` 提示 | `::: tip` 提示 | 绿 | `--dp-tip` |
+| `[!WARNING]` 警告 | `::: warning` 警告 | 琥珀 | `--dp-warning` |
+| `[!CAUTION]` 危险 | `::: danger` 危险 | 红 | `--dp-danger` |
+| — | `::: details` 折叠块 | 灰 | `--dp-muted` |
+
+轻量入口支持右侧的五种容器。完整入口还支持左侧的 GitHub 风格标记。只想修改“注”的颜色时，可以在默认样式之后覆盖 `.dp-markdown .markdown-alert-note { --dp-marker: #2563eb; }`。
+
+[流式体验](/engine/playground)和[多轮对话](/engine/chat)也使用 `full.css`。交互示例可用 `.dp-example` 包裹 `.dp-toolbar`、`.dp-panes` 和 `.dp-stats`。聊天容器用 `.dp-chat`，消息区用 `.dp-history`，快捷提问区用 `.dp-prompts`。这些类只负责排版，交互逻辑见示例源码。
+
 ## 使用自己的 CSS 类名
 
 已经有一套样式时，可以省略 `theme.css`，通过 `classes` 将标准元素映射到自己的类名。引擎会追加类名，保留已有的语言标识等属性。
@@ -87,5 +104,3 @@ console.log(md.render("## 例子\n\n~~~js\nlet n = 1;\n~~~"));
 `classes` 的键由 `ElementName` 约束，覆盖 `h1` 到 `h6`、`p`、`blockquote`、`hr`、`ul`、`ol`、`li`、表格元素、`a`、`img`、`em`、`strong`、`s`、`pre` 和 `code`。自定义组件或高亮器直接返回的 HTML 需要自行添加类名。
 
 需要修改输出结构时，可以[注册组件](/engine/components)或[接管代码围栏](/engine/components#接管代码围栏)。
-
-<script defer src="/engine-guide.js"></script>

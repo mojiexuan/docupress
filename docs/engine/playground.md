@@ -5,20 +5,20 @@ description: 在浏览器中编辑 Markdown，体验 AI 回复的逐字淡入效
 
 点击“开始回放”，看看一段 AI 回复如何逐字浮现。试着在回放中展开折叠块，观察后面的文字到达时它是否保持展开。也可以直接编辑 Markdown，换成自己的内容。
 
-<div class="lab" id="demo">
-  <div class="lab-tools">
-    <button type="button" id="play" disabled>开始回放</button>
+<div class="dp-example" id="demo">
+  <div class="dp-toolbar">
+    <button type="button" class="dp-primary" id="play" disabled>开始回放</button>
     <button type="button" id="reset" disabled>恢复示例</button>
     <label><input type="checkbox" id="fade" checked disabled> 逐字淡入</label>
     <label><input type="checkbox" id="batch" checked disabled> 合并更新</label>
   </div>
-  <div class="lab-panes">
+  <div class="dp-panes">
     <label for="source"><span>Markdown</span>
       <textarea id="source" maxlength="4000" spellcheck="false" rows="12">## DocuPress&#10;&#10;用 **Markdown** 写好一份项目文档，读者就能在线浏览，也能带着它离线阅读。&#10;&#10;::: details 打开我&#10;我会在后续更新中保持展开。&#10;:::&#10;&#10;- 生成静态网站&#10;- 打包便携版&#10;&#10;::: tip 下一步&#10;试着修改标题，或者加一段代码。&#10;:::</textarea>
     </label>
-    <section><span>实时预览</span><div id="preview"></div></section>
+    <section><span>实时预览</span><div class="dp-preview" id="preview"></div></section>
   </div>
-  <div class="lab-stats">
+  <div class="dp-stats">
     <span id="status" role="status">正在准备本地渲染器…</span>
     <span>收到分片 <b id="chunks">0</b></span>
     <span>渲染通知 <b id="updates">0</b></span>
@@ -101,5 +101,3 @@ stream.dispose();
 接入真实的 AI 响应时，请参阅[流式增量渲染](/engine/stream)，了解如何解码网络数据、取消请求和处理错误。
 
 要把示例接到自己的页面上，可以从[逐字淡入](/engine/typewriter)开始。需要本地模拟服务和聊天界面时，选择 [Fetch 正文流](/engine/fetch)、[SSE 事件流](/engine/sse)或[多轮对话](/engine/chat)。
-
-<script defer src="/engine-guide.js"></script>

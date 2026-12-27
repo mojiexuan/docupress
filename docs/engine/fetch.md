@@ -148,5 +148,3 @@ createServer(async (req, res) => {
 | 点击停止 | `abort()` 中止网络读取，`dispose()` 清除尚未播放的文字。接收完毕后想立即显示剩余正文，可用 [`finish()`](/engine/typewriter) |
 
 需要直接按分片更新页面，参阅[流式增量渲染](/engine/stream)。需要保留每一轮的问答，继续阅读 [AI 多轮对话](/engine/chat)。
-
-<script defer src="/engine-guide.js"></script>

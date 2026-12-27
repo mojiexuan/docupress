@@ -61,7 +61,7 @@ await writer.end();
 
 | 我要做什么 | 直接看这里 |
 | --- | --- |
-| 在现有页面或组件中显示回复 | [原生 TypeScript](/engine/native) · [Vue 3](/engine/vue) · [React](/engine/react) |
+| 在现有页面或组件中显示回复 | [前端接入（原生 TypeScript、Vue 3、React）](/engine/frontend) |
 | 从接口接收流式回复 | [Fetch 正文流](/engine/fetch) · [SSE 事件流](/engine/sse) |
 | 让用户连续追问、停止生成或翻阅旧消息 | [多轮对话](/engine/chat) · [历史消息](/engine/history) |
 | 配置主题、折叠卡片或代码预览 | [样式与主题](/engine/styles) · [自定义组件](/engine/components) |
@@ -94,5 +94,3 @@ await writer.end();
 | `md.createStream(options?)` | `MarkdownStream` | 逐段接收文本，获取完整 HTML 或增量补丁 |
 
 常用入口、回调参数和返回类型可在 [API 参考](/engine/api)中查询。
-
-<script defer src="/engine-guide.js"></script>

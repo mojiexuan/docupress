@@ -7,6 +7,48 @@ description: 通过可复制的代码围栏，学习 Shiki 行号范围、注释
 
 下文每组的第一个框是可以粘贴到 Markdown 文件中的源码，第二个框展示实际效果。没有指定语言或语言无法识别时，代码按纯文本显示。
 
+## 文件名与复制 {#name}
+
+在语言后用方括号写文件名。右上角显示语言，鼠标悬停或按 Tab 键聚焦时可复制代码。触屏会直接显示复制按钮。
+
+~~~~markdown
+```ts [src/main.ts] icon=ts
+const title = "DocuPress";
+```
+~~~~
+
+```ts [src/main.ts] icon=ts
+const title = "DocuPress";
+```
+
+## 带图标的代码组 {#groups}
+
+用 `::: code-group` 包住多个围栏。方括号内写标签，`icon=` 可选。需要同时显示文件名时，另写 `file=src/main.ts`，有空格可加双引号。下方示例可以在两个标签间切换。
+
+~~~~markdown
+::: code-group
+```bash [npm] icon=npm
+npm install markdown-it-docu-press
+```
+
+```bash [pnpm] icon=pnpm
+pnpm add markdown-it-docu-press
+```
+:::
+~~~~
+
+::: code-group
+```bash [npm] icon=npm
+npm install markdown-it-docu-press
+```
+
+```bash [pnpm] icon=pnpm
+pnpm add markdown-it-docu-press
+```
+:::
+
+可以用左右方向键、Home 和 End 切换标签。图标可用 `ts`、`js`、`vue`、`react`、`npm`、`pnpm`、`yarn`、`bun`，也可以写 Emoji。参见[前端接入](/engine/frontend)中的完整示例。
+
 ## 在代码块中实现行高亮 {#lines}
 
 ### 用行号选择重点

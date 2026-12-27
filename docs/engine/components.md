@@ -112,5 +112,3 @@ console.log(md.renderInline("[示例](https://example.org)"));
 ## 使用自己的 CSS 类名
 
 `classes` 可为标题、段落、链接和代码等元素追加类名。详见[类名映射示例](/engine/styles#使用自己的-css-类名)。
-
-<script defer src="/engine-guide.js"></script>

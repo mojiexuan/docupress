@@ -80,6 +80,4 @@ await showSmoothReply(app, parts());
 
 要同时处理“立即显示”、再次播放和组件卸载，选用对应的完整示例即可。
 
-[原生 TypeScript](/engine/native) · [Vue 3](/engine/vue) · [React](/engine/react) · [AI 多轮对话](/engine/chat)
-
-<script defer src="/engine-guide.js"></script>
+[前端接入（原生 TypeScript、Vue 3、React）](/engine/frontend#playback) · [AI 多轮对话](/engine/chat)
