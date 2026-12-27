@@ -3,6 +3,7 @@ import { escapeHtml, href, urlAttribute } from "./html.js";
 import { metadata, pageLanguage } from "./metadata.js";
 import { header, pagination, sidebar } from "./navigation.js";
 import { article, footer, home, outline } from "./pages.js";
+import { direction, isHome } from "./i18n.js";
 
 export { escapeHtml };
 
@@ -54,13 +55,13 @@ function head(context: ThemeContext): string {
 }
 
 function layout(context: ThemeContext, theme: Theme): string {
-  const content = context.page.url === "/" ? theme.home : theme.article;
+  const content = isHome(context.page) ? theme.home : theme.article;
   const scripts = context.scripts.map(url => {
     const attr = urlAttribute("src", url);
     return attr ? `<script defer${attr}></script>` : "";
   });
   return `<!DOCTYPE html>
-<html lang="${escapeHtml(pageLanguage(context.page))}" dir="ltr" data-theme="Light">
+<html lang="${escapeHtml(pageLanguage(context.page))}" dir="${direction(context.page)}" data-theme="Light">
   <head>
     ${theme.head(context, theme)}
   </head>

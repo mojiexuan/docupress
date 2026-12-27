@@ -2,6 +2,7 @@ import { posix } from "node:path";
 import type { Token } from "markdown-it-docu-press";
 import type { PageData } from "../types/site.js";
 import { rewriteHtmlUrls, type ResolveUrl } from "./urls.js";
+import { isHome } from "../theme/i18n.js";
 
 export interface ParsedPage extends PageData {
   /** 面向阅读工具的版本使用发布地址。复制按钮始终使用原文中的链接。 */
@@ -55,7 +56,7 @@ function rewriteInline(text: string, inline: Token, resolveUrl: ResolveUrl) {
 export function describePage(
   page: ParsedPage, data: Record<string, unknown>, source: string, tokens: Token[], resolveUrl?: ResolveUrl,
 ) {
-  const home = page.url === "/";
+  const home = isHome(page);
   let heading = "";
   let summary = "";
   let lines: string[] | undefined;

@@ -1,6 +1,7 @@
 import type { Theme, ThemeContext } from "./index.js";
 import { controlIds, escapeHtml, href, image, menuPanel } from "./html.js";
 import { arrowIcon, menuIcon } from "./icons.js";
+import { ui } from "./i18n.js";
 
 export function home(context: ThemeContext): string {
   const { page } = context;
@@ -64,6 +65,7 @@ export function outline({ page }: ThemeContext): string {
 
 export function article(context: ThemeContext, theme: Theme): string {
   const { page } = context;
+  const labels = ui(page);
   const controlId = controlIds(context);
   const sidebar = menuPanel(theme.sidebar(context, theme), "dp-sidebar", controlId);
   const outline = menuPanel(theme.outline(context, theme), "dp-outline", controlId);
@@ -82,13 +84,14 @@ export function article(context: ThemeContext, theme: Theme): string {
   const content = page.content ?? "";
   const title = page.title && !/^\s*<h1(?:\s|>)/i.test(content) ? `<h1>${escapeHtml(page.title)}</h1>` : "";
   const copyMarkdown = page.markdown?.trim() ?
-    `<div class="article-heading" hidden>
-      <button type="button" class="article-copy-md" title="复制本文的 Markdown 源码" aria-live="polite">
+    `<div class="article-heading dp-heading" hidden>
+      <button type="button" class="article-copy-md" title="${labels.copyTitle}" aria-live="polite"
+        data-copied="${labels.copied}" data-failed="${labels.failed}">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
           <rect x="8" y="8" width="13" height="13" rx="2.5"></rect>
           <path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"></path>
         </svg>
-        <span>复制 MD</span>
+        <span>${labels.copy}</span>
       </button>
       <template data-dp-markdown>${escapeHtml(page.markdown).replaceAll("\r", "&#13;")}</template>
     </div>` : "";
@@ -104,7 +107,7 @@ export function article(context: ThemeContext, theme: Theme): string {
     <footer class="article-container-footer">
       <div class="article-container-footer-info">
         <p></p>
-        ${page.time ? `<p class="article-container-footer-info-time">最后更新于 <time>${escapeHtml(page.time)}</time></p>` : ""}
+        ${page.time ? `<p class="article-container-footer-info-time">${labels.lastUpdated} <time>${escapeHtml(page.time)}</time></p>` : ""}
       </div>
       ${theme.pagination(context, theme)}
     </footer>

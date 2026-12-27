@@ -1,6 +1,7 @@
 import { readdir } from "node:fs/promises";
 import { isAbsolute, join, posix, relative, resolve, sep } from "node:path";
 import type { YamlArticleSidebarItem } from "../types/site.js";
+import { ui } from "../theme/i18n.js";
 
 export interface PageFile {
   input: string;
@@ -10,20 +11,20 @@ export interface PageFile {
 }
 
 /** 文件变更时复用路由表，不需要为提取菜单再次读取整站正文。 */
-export function fileSidebar(pages: PageFile[]) {
+export function fileSidebar(pages: PageFile[], root = "/", lang = "zh-CN") {
   const groups = new Map<string, YamlArticleSidebarItem[]>();
-  const compare = new Intl.Collator("zh-CN", { numeric: true }).compare;
-  const articles = pages.filter(page => page.link !== "/");
+  const compare = new Intl.Collator(lang, { numeric: true }).compare;
+  const articles = pages.filter(page => page.link !== root);
   articles.sort((a, b) => compare(posix.dirname(a.link), posix.dirname(b.link))
     || compare(a.link, b.link));
   for (const { link } of articles) {
-    const dir = posix.dirname(link);
+    const dir = posix.dirname("/" + link.slice(root.length));
     const items = groups.get(dir) ?? [];
     items.push({ name: posix.basename(link), link: link.split("/").map(encodeURIComponent).join("/") });
     groups.set(dir, items);
   }
   return Array.from(groups, ([dir, items]) => ({
-    name: dir === "/" ? "文档" : dir.slice(1).split("/").join(" / "), items,
+    name: dir === "/" ? ui({ lang }).docs : dir.slice(1).split("/").join(" / "), items,
   }));
 }
 

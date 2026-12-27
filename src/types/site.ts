@@ -6,6 +6,8 @@ export type BuildMode = "static" | "portable";
 export interface YamlBase {
   /** 页面主要语言，例如 zh-CN。 */
   lang?: string;
+  /** 未设置时按语言判断文字方向。 */
+  dir?: "ltr" | "rtl";
   /** 保留 HTML 和复制功能，要求搜索引擎不要索引，跳过自动生成的公开索引和 Markdown。 */
   noindex?: boolean;
   // 标题
@@ -28,6 +30,8 @@ export interface YamlBase {
  * 应用级配置
  */
 export interface YamlApp extends YamlBase {
+  /** 各语言版本的文档根目录。目录相同、文件名相同的文章相互对应。 */
+  locales?: YamlLocale[];
   /** 公开站点的源地址，例如 https://docs.example.com。部署子目录使用 base。 */
   siteUrl?: string;
   /** 静态模式默认生成面向阅读工具的 llms.txt 和每页 Markdown。 */
@@ -60,6 +64,28 @@ export interface Config {
   app: YamlApp;
 }
 
+/** 可按语言覆盖站点文案和导航。path 不包含部署前缀。 */
+export interface YamlLocale extends YamlBase {
+  lang: string;
+  label: string;
+  path: string;
+  operates?: YamlAppOperations[];
+  menu?: YamlAppMenu;
+  outline?: YamlAppOutline;
+  sidebar?: YamlArticleSidebar[];
+  autoSidebar?: boolean;
+}
+
+export interface PageLanguage {
+  lang: string;
+  label: string;
+  /** 源页面链接，由主题的 resolveUrl 解析为发布地址。 */
+  link: string;
+  current: boolean;
+  /** 当前语言缺少对应译文，切换后访问该语言首页。 */
+  fallback?: boolean;
+}
+
 /**
  * 右上角操作
  */
@@ -83,6 +109,8 @@ export interface YamlAppOperationItem {
   // 值
   value?: string;
   path?: string;
+  link?: string;
+  blank?: boolean;
 }
 
 /**
@@ -191,6 +219,9 @@ export interface YamlData extends YamlApp, YamlIndex, YamlArticle {}
 export interface PageData extends YamlData {
   /** 统一使用源页面路由，首页为 /，不带部署前缀。 */
   url: string;
+  /** 所属语言的文档根路径，例如 /en/。 */
+  localeRoot?: string;
+  languages?: PageLanguage[];
   /** 包含标题的正文 Markdown，不含 YAML。文本插入 HTML 前必须转义。 */
   markdown?: string;
   /** 本页标题，尚未拼接站点名。 */

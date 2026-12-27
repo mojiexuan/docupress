@@ -43,11 +43,21 @@ export function writeAssets(
   const bundled = (file: string) => readFileSync(join(themeDir, file), "utf8");
   const overrides = join(root, ".docupress", "theme.css");
   const custom = [existsSync(overrides) ? readFileSync(overrides, "utf8") : "", css].join("\n").trim();
+  // 新版引擎同时提供浏览器经典脚本，旧项目仍可继续使用原来的围栏输出。
+  const require = createRequire(import.meta.url);
+  let codeControls: string | undefined;
+  try {
+    const path = require.resolve("markdown-it-docu-press/code-controls.js");
+    codeControls = emit("code-controls", "js", readFileSync(path, "utf8"));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ERR_PACKAGE_PATH_NOT_EXPORTED") throw error;
+  }
   return {
     base: emit("base", "css", bundled("base.css")),
     home: emit("home", "css", bundled("home.css")),
     article: emit("article", "css", bundled("article.css")),
     markdown: emit("markdown", "css", markdownStyles()),
+    codeControls,
     client: emit("theme", "js", bundled("client.js")),
     custom: custom ? emit("custom", "css", custom) : undefined,
   };

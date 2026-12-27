@@ -4,6 +4,8 @@ import { renderMarkdown } from "./markdown.js";
 import { describePage, type ParsedPage } from "./document.js";
 import { renderTheme, type Theme, type ThemeContext } from "../theme/index.js";
 import type { Config, PageData } from "../types/site.js";
+import { isHome, ui } from "../theme/i18n.js";
+import type { LocalizePage } from "./locales.js";
 import type { ResolveUrl } from "./urls.js";
 
 const identity: ResolveUrl = url => url;
@@ -15,22 +17,24 @@ export async function parse(
   config: Config,
   resolveUrl: ResolveUrl = identity,
   publishMarkdown = false,
+  localize?: LocalizePage,
 ): Promise<ParsedPage> {
   const { data, content } = parseYaml(await readFile(input, "utf8"));
-  const page: PageData = { ...config.app, ...data, url: link };
-  if (link === "/" && config.app.autoSidebar && page.actions === undefined) {
+  const page: PageData = localize ? localize(link, data) :
+    { ...config.app, ...data, url: link, localeRoot: undefined, languages: undefined };
+  if (isHome(page) && page.autoSidebar && page.actions === undefined) {
     const first = page.sidebar?.find(group => group.items?.length)?.items?.[0];
-    if (first?.link) page.actions = [{ name: "开始阅读", link: first.link }];
+    if (first?.link) page.actions = [{ name: ui(page).start, link: first.link }];
   }
   if (config.app.noindex) page.noindex = true;
-  if (link === "/" && !content.trim()) {
+  if (isHome(page) && !content.trim()) {
     describePage(page, data, content, []);
     return page;
   }
 
   const publish = publishMarkdown && !page.noindex;
   const article = await renderMarkdown(content, resolveUrl, tokens =>
-    describePage(page, data, content, tokens, publish ? resolveUrl : undefined));
+    describePage(page, data, content, tokens, publish ? resolveUrl : undefined), page.lang);
   page.content = article.content;
   page.outlineHtml = article.outline;
   const items = page.sidebar?.flatMap(group => group.items ?? []) ?? [];

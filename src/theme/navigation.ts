@@ -1,10 +1,11 @@
 import type { ThemeContext } from "./index.js";
 import { controlIds, escapeHtml, href, image, resolve, urlAttribute } from "./html.js";
 import { cloudIcon, githubIcon, langIcon, moreIcons } from "./icons.js";
+import { ui } from "./i18n.js";
 
-function themeSwitch(id: string) {
+function themeSwitch(id: string, label: string) {
   return `<label class="mjx-theme-switch" for="${id}">
-    <input checked id="${id}" type="checkbox" aria-label="浅色模式">
+    <input checked id="${id}" type="checkbox" aria-label="${label}">
     <span class="mjx-theme-slider">
       <span class="mjx-theme-star mjx-theme-star_1"></span>
       <span class="mjx-theme-star mjx-theme-star_2"></span>
@@ -16,25 +17,59 @@ function themeSwitch(id: string) {
 
 export function header(context: ThemeContext): string {
   const { page } = context;
+  const labels = ui(page);
   const operations = (page.operates ?? []).filter(item => String(item.name ?? "").trim());
+  if (page.languages && page.languages.length > 1 && !operations.some(item => item.name === "lang")) {
+    operations.push({ name: "lang" });
+  }
   const controlId = controlIds(context);
   const moreId = controlId("dp-more");
   const firstSwitch = operations.findIndex(item => item.name === "theme");
   function actions(mobile: boolean) {
     return operations.map((item, index) => {
       let classes = mobile ? "mjx-header-operate-more-menu-container-item" : "mjx-header-operate";
+      const language = item.name === "lang";
+      const entries = language && page.languages?.length
+        ? page.languages.map(entry => ({
+          name: entry.label, value: entry.lang, link: entry.link, current: entry.current, blank: false,
+        }))
+        : (item.list ?? []).map(entry => ({
+          name: entry.name, value: entry.value, link: entry.link || entry.path, blank: entry.blank,
+          current: language ? Boolean(entry.value && entry.value === page.lang) :
+            Boolean(entry.link || entry.path) && resolve(context, entry.link || entry.path) === resolve(context, page.url),
+        }));
+      const children = entries.map(entry => {
+        const target = href(context, entry.link, entry.blank);
+        if (!target || !entry.name?.trim()) return "";
+        const lang = language && entry.value ? ` lang="${escapeHtml(entry.value)}" hreflang="${escapeHtml(entry.value)}"` : "";
+        return `<a${target}${lang}${entry.current ? ' aria-current="page"' : ""}>${escapeHtml(entry.name)}</a>`;
+      }).join("");
+      if (children) {
+        const title = language ? langIcon + (mobile ? labels.language : "") : escapeHtml(item.name);
+        const name = language ? labels.language : escapeHtml(item.name);
+        const id = controlId("dp-nav-" + index);
+        const links = `<div class="mjx-submenu" id="${id}">${children}</div>`;
+        if (mobile) {
+          return `<details class="mjx-subnav mjx-header-operate-more-menu-container-group">
+            <summary class="${classes}">${title}</summary>${links}
+          </details>`;
+        }
+        return `<div class="mjx-subnav">
+          <button class="${classes}" type="button" aria-label="${name}" aria-expanded="false" aria-controls="${id}" data-dp-toggle>${title}</button>${links}
+        </div>`;
+      }
       let label = escapeHtml(item.name);
       let aria = "";
       switch (item.name) {
         case "theme": {
           const id = "theme-switch" + (mobile ? "-mobile" : "") + (index === firstSwitch ? "" : "-" + index);
           if (mobile) classes += " theme";
-          label = (mobile ? "主题" : "") + themeSwitch(controlId(id));
+          label = (mobile ? labels.light : "") + themeSwitch(controlId(id), labels.light);
           break;
         }
         case "lang":
           label = langIcon;
-          aria = ' aria-label="语言"';
+          aria = ' aria-label="' + labels.language + '"';
           break;
         case "github":
           label = githubIcon;
@@ -47,14 +82,14 @@ export function header(context: ThemeContext): string {
   }
 
   return `<header class="mjx-header">
-    <a class="mjx-header-left"${href(context, "/")}>
+    <a class="mjx-header-left"${href(context, page.localeRoot ?? "/")}>
       <img${image(context, page.favicon)} alt="logo" width="27" height="27">
       <span>${escapeHtml(page.name)}</span>
     </a>
     ${operations.length ? `<div class="mjx-header-right">
-      <span class="mjx-header-operate-container">${actions(false)}</span>
+      <div class="mjx-header-operate-container">${actions(false)}</div>
       <div class="mjx-header-operate-more">
-        <button class="mjx-header-operate" type="button" aria-label="更多" aria-expanded="false" aria-controls="${moreId}" data-dp-toggle>
+        <button class="mjx-header-operate" type="button" aria-label="${labels.more}" aria-expanded="false" aria-controls="${moreId}" data-dp-toggle>
           ${moreIcons}
         </button>
         <div id="${moreId}" class="mjx-header-operate-more-menu">
@@ -93,7 +128,7 @@ export function pagination(context: ThemeContext): string {
     const next = direction === "next";
     const classes = "article-container-footer-nav-item" + (next ? " article-container-footer-nav-item-next" : "");
     const link = item ? `<a class="${classes}"${href(context, item.link)} rel="${direction}">
-        <span class="article-container-footer-nav-item-text">${next ? "下一页" : "上一页"}</span>
+        <span class="article-container-footer-nav-item-text">${next ? ui(context.page).next : ui(context.page).prev}</span>
         <span class="article-container-footer-nav-item-title">${escapeHtml(item.name)}</span>
       </a>` : "";
     return `<div class="article-container-footer-nav-pager">${link}</div>`;

@@ -5,7 +5,7 @@ import type { ThemeContext } from "./index.js";
 export function controlIds({ page }: ThemeContext) {
   const taken = new Set<string>();
   for (const html of [page.content, page.outlineHtml]) {
-    if (!html || !/dp-(?:sidebar|outline|more)|theme-switch|&#/.test(html)) continue;
+    if (!html || !/dp-(?:sidebar|outline|more|nav-)|theme-switch|&#/.test(html)) continue;
     const parser = new SAXParser();
     parser.on("startTag", ({ attrs }) => {
       const id = attrs.find(attr => attr.name === "id");

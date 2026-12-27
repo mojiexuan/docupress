@@ -58,7 +58,7 @@ export function createRoutes(pages: PageFile[], mode: BuildMode, base: string, c
       }
       let target = name;
       if (page) {
-        target = page.link === "/" || cleanUrls ? page.link : "/" + page.file;
+        target = page.link.endsWith("/") || cleanUrls ? page.link : "/" + page.file;
       } else if (path.endsWith("/") && name !== "/") {
         target += "/";
       }

@@ -1,6 +1,7 @@
 import { existsSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { escapeHtml, resolve } from "../theme/html.js";
+import { isHome, ui } from "../theme/i18n.js";
 import type { YamlApp } from "../types/site.js";
 import type { PageFile } from "../utils/file.utils.js";
 import type { ParsedPage } from "./document.js";
@@ -36,7 +37,7 @@ function xml(loc: string, modified?: string) {
 function indexText(app: YamlApp, entries: Entry[]) {
   const lines = ["# " + (label(app.name) || "DocuPress")];
   if (app.description) lines.push("", "> " + label(app.description));
-  lines.push("", "## 文档", "");
+  lines.push("", "## " + ui(app).docs, "");
   for (const entry of entries) {
     if (!entry.markdown) continue;
     const url = entry.markdown.replaceAll("(", "%28").replaceAll(")", "%29");
@@ -61,7 +62,7 @@ export function createDiscovery(app: YamlApp, base: string, publicDir: string) {
       data.markdownUrl = prefix + encodePath(markdownFile(page));
       data.llmsUrl = prefix + "llms.txt";
       // 首页的操作按钮和功能卡片来自 frontmatter，Markdown 正文中没有这些入口。
-      if (page.link === "/") {
+      if (isHome(data)) {
         const links: string[] = [];
         for (const item of [...(data.actions ?? []), ...(data.features ?? [])]) {
           const name = label(item.name);
@@ -79,7 +80,7 @@ export function createDiscovery(app: YamlApp, base: string, publicDir: string) {
     const name = markdownFile(page);
     const path = join(directory, name);
     if (data.markdownUrl) {
-      const attribution = data.canonicalUrl ? "\n\n[原文](<" + data.canonicalUrl + ">)" : "";
+      const attribution = data.canonicalUrl ? "\n\n[" + ui(data).original + "](<" + data.canonicalUrl + ">)" : "";
       writeFileSync(path, (data.readerMarkdown ?? data.markdown) + attribution + "\n", "utf8");
     } else if (entries.get(page.file)?.markdown && owns(name)) {
       // 开发中给页面加上 noindex 后同步移除上一次生成的副本。

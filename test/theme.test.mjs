@@ -42,6 +42,34 @@ test("默认正文完整使用已安装引擎的样式，不重复定义代码�
   assert.doesNotMatch(markdown, /@import/);
   const layout = await readFile(new URL("../dist/theme/article.css", import.meta.url), "utf8");
   assert.doesNotMatch(layout, /\.shiki|\.custom-container|\.apidoc|\.article-content\s+(?:pre|code|p|table)\b/);
+  for (const file of ["base", "home", "article"]) {
+    const css = await readFile(new URL(`../dist/theme/${file}.css`, import.meta.url), "utf8");
+    assert.doesNotMatch(css, /\.(?:markdown-alert|custom-container|dp-container|dp-code|dp-chat|dp-example)\b/);
+    assert.doesNotMatch(css, /--dp-(?:marker|accent|tip|warning|danger|important|text|bg)\s*:/);
+  }
+});
+
+test("桌面和移动导航复用子菜单配置，避开正文 ID 并过滤危险链接", () => {
+  const html = renderTheme(context({
+    title: "Guide",
+    content: '<p id="dp-nav-0">text</p>',
+    operates: [
+      { name: "写作 & 示例", list: [
+        { name: "<安全>", path: "/guide" },
+        { name: "链接", link: "/start", blank: true },
+        { name: "危险", link: "java\nscript:alert(1)" },
+      ] },
+      { name: "lang", list: [{ name: "English", path: "/en/", value: "en" }] },
+    ],
+  }));
+  assert.match(html, /aria-label="写作 &amp; 示例" aria-expanded="false" aria-controls="dp-nav-0-1"/);
+  assert.match(html, /<details class="mjx-subnav/);
+  assert.equal(html.match(/href="\/docs\/guide" aria-current="page">&lt;安全&gt;/g)?.length, 2);
+  assert.equal(html.match(/href="\/docs\/start" target="_blank" rel="noopener noreferrer"/g)?.length, 2);
+  assert.equal(html.match(/hreflang="en"/g)?.length, 2);
+  assert.doesNotMatch(html, /危险|javascript:/i);
+  const ids = Array.from(html.matchAll(/\sid="([^"]+)"/g), m => m[1]);
+  assert.equal(new Set(ids).size, ids.length);
 });
 
 test("主题开关同步更新站点框架和引擎正文，兼容禁用本地存储的页面", async () => {
@@ -150,7 +178,7 @@ test("复制 MD 沿用正文标题和锚点，模板中的原文不会生成标�
     assert.equal(html.match(/<h1\b/g).length, 1);
     assert.match(html, /class="article-outline-link" href="#intro"/);
     assert.match(html, /href="\/docs\/next\.md\?x=1&amp;y=2"/);
-    assert.match(html, /<div class="article-heading" hidden>\s*<button type="button" class="article-copy-md"/);
+    assert.match(html, /<div class="article-heading dp-heading" hidden>\s*<button type="button" class="article-copy-md"/);
     assert.match(html, /<span>复制 MD<\/span>/);
 
     // 逐字核对浏览器解码实体后的纯文本，包括行尾、反引号与关闭标签。
@@ -267,7 +295,8 @@ test("目录指示条跟随阅读位置，支持面板重名、编码标题、�
   const document = {
     documentElement: { dataset: {}, scrollHeight: 1500 },
     querySelectorAll: () => [],
-    querySelector: selector => selector === ".article-content" ? { contains: el => el !== panel } :
+    querySelector: selector => selector === ".article-container-aside" ? null :
+      selector === ".article-content" ? { contains: el => el !== panel } :
       { getAttribute: name => name === "aria-controls" ? "dp-outline-1" : null },
     getElementById: id => id === "dp-outline-1" ? panel : headings.get(id),
     addEventListener() {},

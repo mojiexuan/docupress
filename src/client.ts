@@ -55,8 +55,39 @@
     if (event.key === "Escape") {
       opened?.trigger.focus();
       closeMenu();
+      return;
+    }
+    if (!opened?.panel.classList.contains("mjx-submenu")) return;
+    const links = Array.from(opened.panel.querySelectorAll<HTMLAnchorElement>("a[href]"));
+    const current = links.findIndex(link => link === document.activeElement);
+    const index = event.key === "ArrowDown" ? (current + 1) % links.length
+      : event.key === "ArrowUp" ? (current < 1 ? links.length - 1 : current - 1)
+      : event.key === "Home" ? 0 : event.key === "End" ? links.length - 1 : -1;
+    if (links[index]) {
+      event.preventDefault();
+      links[index].focus();
     }
   });
+  document.addEventListener("focusin", event => {
+    if (opened && event.target instanceof Element && !opened.trigger.contains(event.target) &&
+      !opened.panel.contains(event.target)) closeMenu();
+  });
+
+  // 长侧栏首次显示时将当前文章滚入视野，避免影响正文和锚点位置。
+  const sidebar = document.querySelector<HTMLElement>(".article-container-aside");
+  const active = sidebar?.querySelector('a[aria-current="page"]');
+  if (sidebar && active && typeof ResizeObserver === "function") {
+    const observer = new ResizeObserver(() => {
+      if (!sidebar.clientHeight) return;
+      const row = active.getBoundingClientRect();
+      const box = sidebar.getBoundingClientRect();
+      if (row.bottom > box.bottom || row.top < box.top) {
+        sidebar.scrollTop += row.top - box.top + (row.height - box.height) / 2;
+      }
+      observer.disconnect();
+    });
+    observer.observe(sidebar);
+  }
 
   async function copyMarkdown(text: string) {
     try {
@@ -92,14 +123,15 @@
   if (article && heading && source && button && label) {
     let timer: number | undefined;
     let copying = false;
+    const idle = label.textContent || "复制 MD";
     button.addEventListener("click", async () => {
       if (copying) return;
       copying = true;
       const copied = await copyMarkdown(source.content.textContent ?? "").catch(() => false);
       copying = false;
       window.clearTimeout(timer);
-      label.textContent = copied ? "已复制" : "复制失败";
-      timer = window.setTimeout(() => { label.textContent = "复制 MD"; }, 1800);
+      label.textContent = copied ? button.dataset?.copied || "已复制" : button.dataset?.failed || "复制失败";
+      timer = window.setTimeout(() => { label.textContent = idle; }, 1800);
     });
     const title = article.firstElementChild;
     if (title?.matches("h1")) heading.prepend(title);

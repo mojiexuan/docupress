@@ -63,7 +63,10 @@ test("并发文章的容器、链接改写、正文目录和侧栏目录互相�
   contains(first.content, /<summary class="custom-container-title">自定义 标题<\/summary>/,
     /href="\/Alpha\/guide\.md"/, /src="\/Alpha\/logo\.svg"/,
     /class="article-outline-link" href="#alpha"/, /class="header-anchor" href="#alpha"/,
-    /class="line highlighted"/, /<\/pre>\s*<\/details>/);
+    /class="line highlighted"/, /<\/pre>(?:<\/div><\/div>)?\s*<\/details>/);
+  if (first.content.includes('class="dp-code"')) {
+    contains(first.content, /<div class="dp-code-body"><span class="dp-code-lang">ts<\/span><pre/);
+  }
   contains(first.outline, /href="#alpha"/);
   contains(second.content, /href="#beta"/, /href="\/Beta\/guide\.md"/, /src="\/Beta\/logo\.svg"/);
   contains(second.outline, /href="#beta"/);

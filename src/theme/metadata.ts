@@ -1,6 +1,7 @@
 import type { PageData } from "../types/site.js";
 import { escapeHtml } from "./html.js";
 import type { ThemeContext } from "./index.js";
+import { isHome } from "./i18n.js";
 
 function text(value: unknown) {
   return String(value ?? "").trim() || undefined;
@@ -17,8 +18,8 @@ function publicUrl(value?: string, allowPath = false) {
   if (/^https?:\/\//i.test(value) && URL.canParse(value)) return value;
 }
 
-export function metadata({ page, mode }: ThemeContext): string {
-  const home = page.url === "/";
+export function metadata({ page, mode, resolveUrl }: ThemeContext): string {
+  const home = isHome(page);
   const site = text(page.name);
   const heading = text(page.documentTitle) || text(page.title);
   const title = !home && site && heading && heading !== site ? `${heading} · ${site}` : site || heading || page.url;
@@ -35,6 +36,16 @@ export function metadata({ page, mode }: ThemeContext): string {
   if (canonical) tags.push(`<link rel="canonical" href="${escapeHtml(canonical)}">`);
   if (markdown) tags.push(`<link rel="alternate" type="text/markdown" href="${escapeHtml(markdown)}">`);
   if (llms) tags.push(`<link rel="describedby" type="text/plain" href="${escapeHtml(llms)}">`);
+  // 缺译时语言菜单可以回到首页，但首页不能作为该文章的翻译参与搜索收录。
+  const translations = page.languages?.filter(item => !item.fallback);
+  if (publish && translations && translations.length > 1) {
+    for (const item of translations) {
+      const link = publicUrl(resolveUrl(item.link), true);
+      if (!link) continue;
+      const href = canonical ? new URL(link, canonical).href : link;
+      tags.push(`<link rel="alternate" hreflang="${escapeHtml(item.lang)}" href="${escapeHtml(href)}">`);
+    }
+  }
 
   function meta(key: string, value?: string) {
     if (!value) return;

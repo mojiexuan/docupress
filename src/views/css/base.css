@@ -27,8 +27,6 @@ body {
   --jxt-outline-width: 0px;
   --jxt-brand: #f15a29;
   --jxt-brand-end: #f7941e;
-  scrollbar-color: var(--jxt-scrollbar-thumb-color)
-    var(--jxt-scrollbar-track-color);
   scroll-behavior: smooth;
   --jxt-scrollbar-track-color: #fcfcfc;
   --jxt-scrollbar-thumb-color: #8b8b8b;
@@ -50,7 +48,7 @@ button:where(:not(.dp-markdown *)) {
   border: none;
 }
 
-button:enabled {
+button:enabled:where(:not(.dp-markdown *)) {
   cursor: pointer;
 }
 
@@ -60,7 +58,7 @@ button:enabled {
   }
 }
 
-:where(.mjx-header, .article-container-aside, .article-outline-content, .index-main, .mjx-footer) :where(a, button):focus-visible {
+:where(.mjx-header, .article-container-aside, .article-outline-content, .index-main, .mjx-footer) :where(a, button):focus-visible:where(:not(.dp-markdown *)) {
   outline: 2px solid var(--jxt-main-color);
   outline-offset: 3px;
 }
@@ -127,23 +125,27 @@ html[data-theme="Dark"] {
   --jxt-scrollbar-thumb-hover-color: #d1d1d1;
 }
 
-::-webkit-scrollbar {
+:where(:not(.dp-markdown, .dp-markdown *))::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
+:where(.article-container-aside, .article-outline-content, .mjx-header-operate-more-menu) {
+  scrollbar-color: var(--jxt-scrollbar-thumb-color) var(--jxt-scrollbar-track-color);
+}
+
 /* 滚动条轨道 */
-::-webkit-scrollbar-track {
+:where(:not(.dp-markdown, .dp-markdown *))::-webkit-scrollbar-track {
   background: var(--jxt-scrollbar-track-color);
 }
 
 /* 滚动条滑块 */
-::-webkit-scrollbar-thumb {
+:where(:not(.dp-markdown, .dp-markdown *))::-webkit-scrollbar-thumb {
   background: var(--jxt-scrollbar-thumb-color);
 }
 
 /* 滚动条滑块 鼠标悬停 */
-::-webkit-scrollbar-thumb:hover {
+:where(:not(.dp-markdown, .dp-markdown *))::-webkit-scrollbar-thumb:hover {
   background: var(--jxt-scrollbar-thumb-hover-color);
 }
 

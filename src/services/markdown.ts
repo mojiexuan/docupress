@@ -2,13 +2,14 @@ import type { Token } from "markdown-it-docu-press";
 import { createFullMarkdown } from "markdown-it-docu-press/full";
 import { rewriteHtmlUrls, type ResolveUrl } from "./urls.js";
 
-let engine: ReturnType<typeof createFullMarkdown> | undefined;
+const engines = new Map<string, ReturnType<typeof createFullMarkdown>>();
 
-async function loadEngine() {
+async function loadEngine(language: string) {
   try {
-    return await createFullMarkdown({ markdown: { html: true } });
+    const settings = { language, markdown: { html: true } };
+    return await createFullMarkdown(settings);
   } catch (error) {
-    engine = undefined;
+    engines.delete(language);
     if (error instanceof Error && "code" in error && error.code === "ERR_MODULE_NOT_FOUND") {
       throw new Error("DocuPress 完整渲染需要可选依赖，请在项目中运行 npm install --include=dev --include=optional。"
         + "全局安装请运行 npm install -g create-docu@2 --include=optional。\n"
@@ -42,9 +43,11 @@ function rewriteUrls(tokens: Token[], resolveUrl: ResolveUrl) {
   }
 }
 
-export async function renderMarkdown(source: string, resolveUrl?: ResolveUrl, inspect?: (tokens: Token[]) => void) {
+export async function renderMarkdown(source: string, resolveUrl?: ResolveUrl, inspect?: (tokens: Token[]) => void, lang?: string) {
   // 站点由可信文档构建，允许在正文中直接嵌入 HTML。
-  const md = await (engine ??= loadEngine());
+  const language = !lang || /^zh\b/i.test(lang) ? "zh" : "en";
+  if (!engines.has(language)) engines.set(language, loadEngine(language));
+  const md = await engines.get(language)!;
   return md.renderPage(source, {
     transformTokens(tokens) {
       inspect?.(tokens);

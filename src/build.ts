@@ -8,9 +8,11 @@ import { writeAssets, writeMathAssets } from "./services/assets.js";
 import { createDiscovery } from "./services/discovery.js";
 import { createOfflineImages } from "./services/offline.js";
 import { createRoutes, normalizeBase } from "./services/urls.js";
+import { createLocales } from "./services/locales.js";
+import { isHome } from "./theme/i18n.js";
 import type { Theme } from "./theme/index.js";
 import type { BuildMode } from "./types/site.js";
-import { fileSidebar, publicPath, scanSite, type PageFile } from "./utils/file.utils.js";
+import { publicPath, scanSite, type PageFile } from "./utils/file.utils.js";
 
 export interface BuildOptions {
   /** static 为静态托管，portable 可双击 index.html。 */
@@ -51,9 +53,7 @@ export async function buildSite(root: string, options: BuildOptions, live: boole
   const discovery = mode === "static" ? createDiscovery(config.app, base, publicDir) : undefined;
   const { pages, media } = await scanSite(root, publicDir);
   if (!pages.length) throw new Error(`No Markdown pages found in ${root}`);
-  if (config.app.autoSidebar && config.app.sidebar === undefined) {
-    config.app.sidebar = fileSidebar(pages);
-  }
+  const localizePage = createLocales(config.app, pages);
   const resolver = createRoutes(pages, mode, base, cleanUrls);
 
   // 先在独立目录完成所有页面，渲染失败时已有站点仍可使用。
@@ -65,17 +65,20 @@ export async function buildSite(root: string, options: BuildOptions, live: boole
     let math: string | undefined;
     async function writePage(page: PageFile, directory = output) {
       const resolveUrl = resolver(page);
-      const data = await parse(page.input, page.link, config, resolveUrl, mode === "static" && config.app.geo !== false);
+      const data = await parse(page.input, page.link, config, resolveUrl,
+        mode === "static" && config.app.geo !== false, localizePage);
       discovery?.prepare(page, data, resolveUrl);
-      const styles = [assets.base, page.link === "/" ? assets.home : assets.article];
-      if (page.link !== "/" || data.content) styles.push(assets.markdown);
+      const styles = [assets.base, isHome(data) ? assets.home : assets.article];
+      if (!isHome(data) || data.content) styles.push(assets.markdown);
       if (data.content?.includes('class="katex"')) {
         math ??= writeMathAssets(directory, mode);
         styles.push(math);
       }
       if (assets.custom) styles.push(assets.custom);
       let html = render(data, {
-        mode, resolveUrl, styles: styles.map(resolveUrl), scripts: [resolveUrl(assets.client)],
+        mode, resolveUrl, styles: styles.map(resolveUrl),
+        scripts: [resolveUrl(assets.client),
+          ...(data.content?.includes('class="dp-code"') && assets.codeControls ? [resolveUrl(assets.codeControls)] : [])],
       }, options.theme);
       if (localize) html = await localize(html, page.file, directory, resolveUrl);
       const file = join(directory, page.file);
