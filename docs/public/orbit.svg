@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" fill="none">
+  <title>DocuPress 首页装饰</title>
+  <defs>
+    <path id="spark" d="M0-13Q1-1 13 0Q1 1 0 13Q-1 1-13 0Q-1-1 0-13Z"/>
+  </defs>
+  <g stroke-width="1.4">
+    <ellipse cx="308" cy="214" rx="241" ry="149" transform="rotate(-19 308 214)" stroke="#f7941e" stroke-opacity=".32"/>
+    <ellipse cx="308" cy="214" rx="255" ry="141" transform="rotate(17 308 214)" stroke="#f15a29" stroke-opacity=".42" stroke-dasharray="4 8" stroke-linecap="round"/>
+  </g>
+  <g stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+    <g transform="translate(104 109) rotate(-12)" stroke="#f15a29">
+      <path d="M-5-16-12 16M11-16 4 16M-14-6H17M-17 6H14"/>
+    </g>
+    <g transform="translate(507 87) rotate(9)" stroke="#4f9a00">
+      <path d="m-12-10-11 10 11 10M12-10 23 0 12 10M4-15-4 15"/>
+    </g>
+  </g>
+  <use href="#spark" x="201" y="56" fill="#8dc63f"/>
+  <use href="#spark" x="550" y="269" fill="#f7941e"/>
+  <use href="#spark" x="403" y="363" fill="#f15a29"/>
+  <use href="#spark" x="89" y="286" fill="#f7941e"/>
+  <circle cx="349" cy="54" r="5" fill="#f7941e"/>
+  <circle cx="79" cy="180" r="6" fill="#8dc63f"/>
+  <circle cx="541" cy="182" r="6" fill="#f15a29"/>
+  <circle cx="220" cy="369" r="5" fill="#4f9a00"/>
+</svg>

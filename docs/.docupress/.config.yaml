@@ -1,0 +1,106 @@
+app:
+  name: DocuPress
+  favicon: /favicon.ico
+  description: DocuPress 2.0 官方文档，学习静态站点构建、离线分发、Markdown 扩展、TypeScript 主题和流式渲染。
+  keywords: DocuPress, markdown-it-docu-press, Markdown, 静态站点, API 文档, 流式渲染
+  author: DocuPress
+  base: /
+  cleanUrls: false
+  operates:
+    - name: 使用指南
+      link: /what
+    - name: Markdown 扩展
+      link: /markdown
+    - name: 渲染引擎
+      link: /markdown-it-docu-press
+    - name: 交互体验
+      link: /engine/playground
+    - name: theme
+    - name: github
+      link: https://github.com/mojiexuan/docupress
+      blank: true
+  menu:
+    label: 文档目录
+  outline:
+    label: 本页内容
+  sidebar:
+    - name: 开始使用
+      items:
+        - name: 什么是 DocuPress？
+          link: /what
+        - name: 快速开始
+          link: /started
+        - name: 目录、链接与资源
+          link: /guide/structure
+        - name: 静态部署与离线分发
+          link: /guide/deploy
+    - name: 写作
+      items:
+        - name: Markdown 扩展
+          link: /markdown
+        - name: 代码高亮
+          link: /writing/code
+        - name: 图表、公式与 UML
+          link: /writing/diagrams
+        - name: 接口文档
+          link: /writing/apidoc
+    - name: 定制站点
+      items:
+        - name: YAML 配置
+          link: /yaml
+        - name: 样式与主题
+          link: /guide/theme
+        - name: DocuPress API
+          link: /guide/api
+        - name: 迁移到 DocuPress 2.0
+          link: /guide/migration
+    - name: 渲染引擎
+      items:
+        - name: 引擎介绍
+          link: /markdown-it-docu-press
+        - name: 快速开始
+          link: /engine/quick-start
+        - name: 基础渲染
+          link: /engine/basic
+        - name: 完整渲染
+          link: /engine/full
+        - name: AI 流式渲染
+          link: /engine/stream
+        - name: 逐字淡入
+          link: /engine/typewriter
+        - name: 历史消息
+          link: /engine/history
+    - name: 渲染定制
+      items:
+        - name: 样式与主题
+          link: /engine/styles
+        - name: 自定义组件与规则
+          link: /engine/components
+        - name: 插件扩展
+          link: /engine/plugins
+    - name: 前端接入
+      items:
+        - name: 原生 TypeScript
+          link: /engine/native
+        - name: Vue 3
+          link: /engine/vue
+        - name: React
+          link: /engine/react
+    - name: 对话实战
+      items:
+        - name: Fetch 流式请求
+          link: /engine/fetch
+        - name: SSE 流式请求
+          link: /engine/sse
+        - name: AI 多轮对话
+          link: /engine/chat
+        - name: 交互体验
+          link: /engine/playground
+    - name: 进阶参考
+      items:
+        - name: 引擎 API
+          link: /engine/api
+        - name: 性能与优化
+          link: /engine/performance
+        - name: 从 1.x 迁移
+          link: /engine/migration
