@@ -1,7 +1,9 @@
+export type BuildMode = "static" | "portable";
+
 /**
  * 通用配置
  */
-interface YamlBase {
+export interface YamlBase {
   // 标题
   name?: string;
   // 图标
@@ -21,7 +23,7 @@ interface YamlBase {
 /**
  * 应用级配置
  */
-interface YamlApp extends YamlBase {
+export interface YamlApp extends YamlBase {
   // 主机
   host?: string;
   // 端口
@@ -30,8 +32,11 @@ interface YamlApp extends YamlBase {
   public?: string;
   // 文档，md文件放置目录
   docs?: string;
-  // 输出目录
-  outDir?: string;
+  /** 站点部署前缀，例如 /docs/，便携模式忽略。 */
+  base?: string;
+  mode?: BuildMode;
+  /** 静态托管服务支持隐藏 .html 后缀时使用。 */
+  cleanUrls?: boolean;
   // 右上角操作
   operates?: YamlAppOperations[];
   // 菜单配置
@@ -40,15 +45,17 @@ interface YamlApp extends YamlBase {
   outline?: YamlAppOutline;
   // 侧边菜单栏
   sidebar?: YamlArticleSidebar[];
+  /** 站点未指定 sidebar 时，按 Markdown 文件和所在目录生成导航。 */
+  autoSidebar?: boolean;
 }
-interface Config {
+export interface Config {
   app: YamlApp;
 }
 
 /**
  * 右上角操作
  */
-interface YamlAppOperations {
+export interface YamlAppOperations {
   // 名称
   name?: string;
   // 链接
@@ -62,17 +69,18 @@ interface YamlAppOperations {
 /**
  * 右上角操作的子菜单
  */
-interface YamlAppOperationItem {
+export interface YamlAppOperationItem {
   // 名称
   name?: string;
   // 值
   value?: string;
+  path?: string;
 }
 
 /**
  * 菜单配置
  */
-interface YamlAppMenu {
+export interface YamlAppMenu {
   // 标签名
   label?: string;
 }
@@ -80,7 +88,7 @@ interface YamlAppMenu {
 /**
  * 大纲配置
  */
-interface YamlAppOutline {
+export interface YamlAppOutline {
   // 标签名
   label?: string;
 }
@@ -88,7 +96,7 @@ interface YamlAppOutline {
 /**
  * 首页
  */
-interface YamlIndex extends YamlBase {
+export interface YamlIndex extends YamlBase {
   // 首页动作
   actions?: YamlIndexAction[];
   // 首页特性
@@ -100,7 +108,7 @@ interface YamlIndex extends YamlBase {
 /**
  * 首页动作
  */
-interface YamlIndexAction {
+export interface YamlIndexAction {
   // 名称
   name?: string;
   // 链接
@@ -112,7 +120,7 @@ interface YamlIndexAction {
 /**
  * 首页特性
  */
-interface YamlIndexFeature {
+export interface YamlIndexFeature {
   // emoji
   icon?: string;
   // 名称
@@ -124,19 +132,20 @@ interface YamlIndexFeature {
 /**
  * 首页页脚
  */
-interface YamlIndexFooter {
+export interface YamlIndexFooter {
   // 名称
   name?: string;
   // 链接
   link?: string;
   // 图标
   image?: string;
+  icon?: string;
 }
 
 /**
  * 文章页
  */
-interface YamlArticle extends YamlBase {
+export interface YamlArticle extends YamlBase {
   // 标题
   title?: string;
   // 侧边菜单栏
@@ -146,7 +155,7 @@ interface YamlArticle extends YamlBase {
 /**
  * 侧边菜单栏
  */
-interface YamlArticleSidebar {
+export interface YamlArticleSidebar {
   // 名称
   name?: string;
   // 子菜单
@@ -156,7 +165,7 @@ interface YamlArticleSidebar {
 /**
  * 子菜单
  */
-interface YamlArticleSidebarItem {
+export interface YamlArticleSidebarItem {
   // 名称
   name?: string;
   // 链接
@@ -166,63 +175,15 @@ interface YamlArticleSidebarItem {
 /**
  * 最终数据集
  */
-interface YamlData extends YamlApp, YamlIndex, YamlArticle {}
+export interface YamlData extends YamlApp, YamlIndex, YamlArticle {}
 
-interface ErrorHandlerOptions {
-  // 是否在响应中暴露错误堆栈
-  exposeStack?: boolean;
-  // 是否记录错误日志
-  logErrors?: boolean;
-}
-
-interface MarkdownItContainerTokenType {
-  info: string;
-  nesting: number;
-}
-
-declare module "markdown-it-ins" {
-  const markdownItPlugin: MarkdownIt.PluginSimple;
-  export = markdownItPlugin;
-}
-
-declare module "markdown-it-mark" {
-  const markdownItPlugin: MarkdownIt.PluginSimple;
-  export = markdownItPlugin;
-}
-
-declare module "markdown-it-sub" {
-  const markdownItPlugin: MarkdownIt.PluginSimple;
-  export = markdownItPlugin;
-}
-
-declare module "markdown-it-sup" {
-  const markdownItPlugin: MarkdownIt.PluginSimple;
-  export = markdownItPlugin;
-}
-
-declare module "markdown-it-footnote" {
-  const markdownItPlugin: MarkdownIt.PluginSimple;
-  export = markdownItPlugin;
-}
-
-declare module "markdown-it-deflist" {
-  const markdownItPlugin: MarkdownIt.PluginSimple;
-  export = markdownItPlugin;
-}
-
-declare module "markdown-it-abbr" {
-  const markdownItPlugin: MarkdownIt.PluginSimple;
-  export = markdownItPlugin;
-}
-
-declare module "markdown-it-emoji" {
-  const markdownItPlugin = {
-    full: MarkdownIt.PluginSimple,
+export interface PageData extends YamlData {
+  /** 统一使用源页面路由，首页为 /，不带部署前缀。 */
+  url: string;
+  content?: string;
+  outlineHtml?: string;
+  pagination?: {
+    prev?: YamlArticleSidebarItem;
+    next?: YamlArticleSidebarItem;
   };
-  export = markdownItPlugin;
-}
-
-declare module "markdown-it-container" {
-  const markdownItPlugin: MarkdownIt.PluginSimple;
-  export = markdownItPlugin;
 }

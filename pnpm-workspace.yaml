@@ -1,0 +1,14 @@
+packages:
+  - "."
+
+# 仅以下锁定版本允许当日安装。
+minimumReleaseAgeExclude:
+  - markdown-it-docu-press@2.1.0
+  - katex@0.19.3
+  - markdown-it@15.2.2
+  - markdown-it-anchor@10.1.1
+  - markdown-it-emoji@3.1.1
+
+overrides:
+  # ESLint 的数学扩展仍依赖有安全公告的 KaTeX 0.16，与站点共用更新的渲染器。
+  micromark-extension-math@3.1.0>katex: ^0.19.3

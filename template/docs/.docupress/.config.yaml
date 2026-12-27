@@ -1,0 +1,14 @@
+app:
+  name: DocuPress
+  author: 文档组
+  description: 使用 Markdown 编写和发布项目文档
+  host: 127.0.0.1
+  autoSidebar: true
+  operates:
+    - name: 首页
+      link: /
+    - name: theme
+  menu:
+    label: 文档目录
+  outline:
+    label: 本页内容

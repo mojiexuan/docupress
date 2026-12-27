@@ -1,6 +1,11 @@
 dist/
+*.tgz
+/.release/
+docs/public/playground.js
+docs/.docupress/preview/
+**/.docupress/cache/
+**/.docupress/.build-*/
 package-lock.json
-pnpm-lock.yaml
 
 # Node.js
 node_modules/

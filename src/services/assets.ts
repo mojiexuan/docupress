@@ -1,0 +1,59 @@
+import { createHash } from "node:crypto";
+import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import type { BuildMode } from "../types/site.js";
+
+const themeDir = fileURLToPath(new URL("../../theme/", import.meta.url));
+
+/** 构建时每个站点只写一份公共资源。用户 public 中的文件可以覆盖默认图标。 */
+export function writeAssets(
+  root: string,
+  publicDir: string,
+  out: string,
+  media: string[],
+  css = "",
+) {
+  cpSync(join(themeDir, "public"), out, { recursive: true });
+  if (existsSync(publicDir)) {
+    cpSync(publicDir, out, { recursive: true, filter: path => !lstatSync(path).isSymbolicLink() });
+  }
+  for (const file of media) cpSync(join(root, file), join(out, file));
+
+  const assets = join(out, "assets");
+  mkdirSync(assets, { recursive: true });
+  function emit(name: string, ext: string, source: string) {
+    const hash = createHash("sha256").update(source).digest("hex").slice(0, 10);
+    const file = `${name}.${hash}.${ext}`;
+    writeFileSync(join(assets, file), source);
+    return "/assets/" + file;
+  }
+  const bundled = (file: string) => readFileSync(join(themeDir, file), "utf8");
+  const overrides = join(root, ".docupress", "theme.css");
+  const custom = [existsSync(overrides) ? readFileSync(overrides, "utf8") : "", css].join("\n").trim();
+  return {
+    base: emit("base", "css", bundled("base.css")),
+    home: emit("home", "css", bundled("home.css")),
+    article: emit("article", "css", bundled("article.css")),
+    client: emit("theme", "js", bundled("client.js")),
+    custom: custom ? emit("custom", "css", custom) : undefined,
+  };
+}
+
+/** 仅带数学公式的站点需要 KaTeX 字体和样式。 */
+export function writeMathAssets(out: string, mode: BuildMode) {
+  const src = join(themeDir, "katex");
+  const dest = join(out, "assets", "katex");
+  if (mode === "portable") {
+    // 避免部分浏览器阻止 file:// 页面从另一个文件加载字体。
+    const css = readFileSync(join(src, "katex.min.css"), "utf8")
+      .replace(/url\((fonts\/[\w-]+\.woff2)\)/g, (_, file) =>
+        `url(data:font/woff2;base64,${readFileSync(join(src, file)).toString("base64")})`);
+    mkdirSync(dest, { recursive: true });
+    writeFileSync(join(dest, "katex.min.css"), css);
+    cpSync(join(src, "LICENSE"), join(dest, "LICENSE"));
+  } else {
+    cpSync(src, dest, { recursive: true });
+  }
+  return "/assets/katex/katex.min.css";
+}

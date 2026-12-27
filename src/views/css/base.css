@@ -39,7 +39,6 @@ a[target="_blank"]::after {
 img {
   /* user-drag: none; */
   -webkit-user-drag: none;
-  -moz-user-drag: none;
   margin-top: 10px;
 }
 
@@ -187,10 +186,6 @@ html[data-theme="Dark"] {
   --jxt-scrollbar-track-color: #2c2c2c;
   --jxt-scrollbar-thumb-color: #9f9f9f;
   --jxt-scrollbar-thumb-hover-color: #d1d1d1;
-}
-
-@media (prefers-color-scheme: dark) {
-  
 }
 
 html[data-theme="Dark"] img {

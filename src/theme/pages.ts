@@ -1,0 +1,97 @@
+import type { Theme, ThemeContext } from "./index.js";
+import { controlIds, escapeHtml, href, image, menuPanel } from "./html.js";
+import { arrowIcon, menuIcon } from "./icons.js";
+
+export function home(context: ThemeContext): string {
+  const { page } = context;
+  const actions = (page.actions ?? []).map(item =>
+    `<div class="index-actions-container-action">
+      <a class="index-actions-container-action-link"${href(context, item.link, item.blank)}>${escapeHtml(item.name)}</a>
+    </div>`,
+  );
+  const features = (page.features ?? []).map(item =>
+    `<div class="index-features-container-item-container">
+      <article class="index-features-container-item">
+        ${item.icon ? `<div class="index-features-container-item-icon">${escapeHtml(item.icon)}</div>` : ""}
+        <h2 class="index-features-container-item-name">${escapeHtml(item.name)}</h2>
+        <p class="index-features-container-item-details">${escapeHtml(item.details)}</p>
+      </article>
+    </div>`,
+  );
+  return `<div class="index-main">
+    <div class="index-container">
+      <div class="index-container-main">
+        <h1 class="index-heading">
+          <span class="index-heading-title">${escapeHtml(page.title)}</span>
+          <span>${escapeHtml(page.description)}</span>
+        </h1>
+        <p class="index-tagline">${escapeHtml(page.slogan)}</p>
+        <div class="index-actions-container">${actions.join("")}</div>
+      </div>
+      <div class="index-container-img-container">
+        <img class="index-container-img-container-image"${image(context, page.favicon)} alt="">
+      </div>
+    </div>
+    <div class="index-features-container">${features.join("")}</div>
+    ${page.content ? `<div class="index-content-container">${page.content}</div>` : ""}
+  </div>`;
+}
+
+export function footer(context: ThemeContext): string {
+  const { footer } = context.page;
+  if (!footer?.length) return "";
+  const links = footer.map(item => {
+    const path = item.icon ?? item.image;
+    const name = escapeHtml(item.name);
+    const icon = path ? `<img${image(context, path)} alt="${name}" width="14" height="14">` : "";
+    return `<a${href(context, item.link, true)}>${icon}${name}</a>`;
+  });
+  return `<footer class="mjx-footer">${links.join("")}</footer>`;
+}
+
+export function outline({ page }: ThemeContext): string {
+  // 无标题页面仍会收到渲染引擎生成的空 nav。
+  const html = page.outlineHtml?.trim();
+  const label = escapeHtml(page.outline?.label).trim();
+  if (!label || !html || /^<nav\b[^>]*>\s*<\/nav>$/i.test(html)) return "";
+  return `<div class="article-outline-content" id="dp-outline">
+    <div class="article-outline-title">${label}</div>
+    ${page.outlineHtml}
+  </div>`;
+}
+
+export function article(context: ThemeContext, theme: Theme): string {
+  const { page } = context;
+  const controlId = controlIds(context);
+  const sidebar = menuPanel(theme.sidebar(context, theme), "dp-sidebar", controlId);
+  const outline = menuPanel(theme.outline(context, theme), "dp-outline", controlId);
+  const menuLabel = escapeHtml(page.menu?.label).trim();
+  const outlineLabel = escapeHtml(page.outline?.label).trim();
+  const menuButton = sidebar.id && menuLabel ?
+    `<button type="button" class="article-container-menu-item menu" aria-expanded="false" aria-controls="${sidebar.id}" data-dp-toggle>
+      <span class="article-container-menu-item-icon left">${menuIcon}</span>
+      <span class="article-container-menu-item-text">${menuLabel}</span>
+    </button>` : "";
+  const outlineButton = outline.id && outlineLabel ?
+    `<button type="button" class="article-container-menu-item" aria-expanded="false" aria-controls="${outline.id}" data-dp-toggle>
+      <span class="article-container-menu-item-text">${outlineLabel}</span>
+      <span class="article-container-menu-item-icon right">${arrowIcon}</span>
+    </button>` : "";
+  return `<div class="article-container">
+    ${sidebar.html}
+    ${menuButton || outlineButton ? `<menu class="article-container-menu">${menuButton}${outlineButton}</menu>` : ""}
+    <article class="article-content">
+      ${page.title ? `<h1>${escapeHtml(page.title)}</h1>` : ""}
+      ${page.content ?? ""}
+      <footer class="article-footer"><div class="article-info"></div><nav></nav></footer>
+    </article>
+    ${outline.html}
+    <footer class="article-container-footer">
+      <div class="article-container-footer-info">
+        <p></p>
+        ${page.time ? `<p class="article-container-footer-info-time">最后更新于 <time>${escapeHtml(page.time)}</time></p>` : ""}
+      </div>
+      ${theme.pagination(context, theme)}
+    </footer>
+  </div>`;
+}
