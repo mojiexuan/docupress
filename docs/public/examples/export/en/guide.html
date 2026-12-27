@@ -463,10 +463,27 @@
   border-radius: 0.1rem;
   background: var(--dp-code-bg, var(--dp-surface));
 }
-.dp-markdown :where(.dp-code:hover .dp-code-copy, .dp-code:focus-within .dp-code-copy) { opacity: 1; }
-.dp-markdown :where(.dp-code:is(:hover, :focus-within) .dp-code-lang:has(~ .dp-code-copy)) { visibility: hidden; }
-.dp-markdown :where(.dp-code-copy:hover) { color: var(--dp-accent); }
-.dp-markdown :where(.dp-code-feedback:not(:empty)) {
+.dp-markdown :where(.dp-code:is(:hover, :focus-within) .dp-code-copy, .dp-code-copy[data-copied]) { opacity: 1; }
+.dp-markdown :where(.dp-code:is(:hover, :focus-within) .dp-code-lang:has(~ .dp-code-copy),
+  .dp-code-lang:has(~ .dp-code-copy[data-copied])) { visibility: hidden; }
+.dp-markdown :where(.dp-code-copy:hover, .dp-code-copy[data-copied]) { color: var(--dp-accent); }
+.dp-markdown :where(.dp-code-copy[data-copied])::before {
+  width: 1rem;
+  height: 0.52rem;
+  border-width: 0 0 0.14rem 0.14rem;
+  border-radius: 0 0 0 0.1rem;
+  transform: translateY(-0.1rem) rotate(-45deg);
+}
+.dp-markdown :where(.dp-code-copy[data-copied])::after { content: none; }
+/* Keep the localized success message available to screen readers. */
+.dp-markdown :where(.dp-code-copy[data-copied] + .dp-code-feedback) {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.dp-markdown :where(.dp-code-copy:not([data-copied]) + .dp-code-feedback:not(:empty)) {
   inset-inline-end: 3rem;
   padding: 0.42rem 0.7rem;
   background: var(--dp-heading);
@@ -633,7 +650,7 @@ main.dp-markdown {
 </style>
 </head>
 <body><main class="dp-markdown" data-theme="light"><h1 id="docupress-export-guide" tabindex="-1"><a class="header-anchor" href="#docupress-export-guide"><span>DocuPress export guide</span></a></h1>
-<p><code>markdown-it-docu-press</code> 2.2.0 renders your Markdown once. Use the same document to produce a web page, an editable draft, a printout and an image.</p>
+<p><code>markdown-it-docu-press</code> 2.2.1 renders your Markdown once. Use the same document to produce a web page, an editable draft, a printout and an image.</p>
 <h2 id="start-with-a-web-page" tabindex="-1"><a class="header-anchor" href="#start-with-a-web-page"><span>Start with a web page</span></a></h2>
 <p>Install the engine, save this code as <code>preview.mjs</code> and run <code>node preview.mjs</code>.</p>
 <div class="dp-code" data-tab="preview.mjs" data-icon=""><div class="dp-code-name">preview.mjs</div><div class="dp-code-body"><span class="dp-code-lang">js</span><pre class="shiki shiki-themes min-dark min-light" style="--shiki-dark:#b392f0;--shiki-light:#24292eff;--shiki-dark-bg:#1f1f1f;--shiki-light-bg:#ffffff" tabindex="0"><code><span class="line"><span style="--shiki-dark:#F97583;--shiki-light:#D32F2F">import</span><span class="space"> </span><span style="--shiki-dark:#B392F0;--shiki-light:#24292EFF">{</span><span class="space"> </span><span style="--shiki-dark:#B392F0;--shiki-light:#24292EFF">writeFile</span><span class="space"> </span><span style="--shiki-dark:#B392F0;--shiki-light:#24292EFF">}</span><span class="space"> </span><span style="--shiki-dark:#F97583;--shiki-light:#D32F2F">from</span><span class="space"> </span><span style="--shiki-dark:#FFAB70;--shiki-light:#22863A">"node:fs/promises"</span><span style="--shiki-dark:#B392F0;--shiki-light:#24292EFF">;</span></span>
