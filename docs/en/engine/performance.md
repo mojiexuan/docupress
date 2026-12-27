@@ -92,24 +92,24 @@ console.table([measure(false), measure(true)]);
 
 Feed identical chunks to full-document and incremental rendering in the same order. Set the debounce delay to 0 and sum `parsedLength` across updates. Check that the final HTML from both streams matches `md.render(source)`.
 
-The following results were measured with `markdown-it-docu-press` 2.1.0 on Windows x64 and Node.js 24.22.1. Chunks contained up to 32 UTF-16 code units for the first two inputs and up to 128 for the rest. Times are medians of five runs after warmup.
+The following results were measured with `markdown-it-docu-press` 2.2.0 on Windows x64 and Node.js 24.22.1. Chunks contained up to 32 UTF-16 code units for the first two inputs and up to 128 for the rest. Times are medians of five runs after warmup.
 
 | Input | Chunks | Total parsed, full | Total parsed, incremental | Full / incremental time |
 | --- | ---: | ---: | ---: | ---: |
-| Headings, lists, code and containers | 293 | 1,378,256 | 14,971 | 125.05 / 2.47 ms |
-| Long single-line paragraph | 200 | 643,200 | 7,296 | 4.98 / 0.30 ms |
-| Markdown table | 88 | 501,202 | 13,400 | 151.14 / 4.88 ms |
-| Tight list | 108 | 753,384 | 15,199 | 117.45 / 3.56 ms |
-| Open code fence | 102 | 672,334 | 13,134 | 8.74 / 0.38 ms |
-| Three nested open containers | 98 | 620,896 | 17,256 | 54.45 / 2.78 ms |
-| Mixed content with reference definitions | 102 | 672,383 | 14,977 | 72.59 / 2.42 ms |
-| Document-wide heading counter | 98 | 620,864 | 26,830 | 55.66 / 3.15 ms |
+| Headings, lists, code and containers | 293 | 1,378,256 | 14,971 | 124.58 / 2.37 ms |
+| Long single-line paragraph | 200 | 643,200 | 7,296 | 4.45 / 0.31 ms |
+| Markdown table | 88 | 501,202 | 13,400 | 146.10 / 4.19 ms |
+| Tight list | 108 | 753,384 | 15,199 | 115.86 / 3.27 ms |
+| Open code fence | 102 | 672,334 | 13,134 | 8.21 / 0.38 ms |
+| Three nested open containers | 98 | 620,896 | 17,256 | 56.94 / 2.75 ms |
+| Mixed content with reference definitions | 102 | 672,383 | 14,977 | 68.35 / 2.61 ms |
+| Document-wide heading counter | 98 | 620,864 | 26,830 | 56.64 / 3.11 ms |
 
 The last row compares running the plugin on every update with `deferPlugins`, including the final full render. These numbers exclude network, DOM layout and framework updates. Very long paragraphs still need browser layout. Test on your target devices before tuning the refresh rate.
 
 ## Streaming overhead in full mode
 
-[Full mode](/en/engine/full#stream) uses the lightweight core for incoming text and renders the entire document once at `await stream.end()`. The sample contained a table of contents, 40 headings, 40 tasks, 40 formulas and footnotes, totaling 1,497 UTF-16 code units. With chunks of 16 units and debouncing off, the median total for 94 previews was 1.59 ms. The median final render took 5.89 ms. Each measurement used five runs after warmup and excluded initial dependency loading and DOM layout. For replies with substantial code or charts, measure first load and final paint separately.
+[Full mode](/en/engine/full#stream) uses the lightweight core for incoming text and renders the entire document once at `await stream.end()`. The sample contained a table of contents, 40 headings, 40 tasks, 40 formulas and footnotes, totaling 1,497 UTF-16 code units. With chunks of 16 units and debouncing off, the median total for 94 previews was 1.52 ms. The median final render took 5.49 ms. Each measurement used five runs after warmup and excluded initial dependency loading and DOM layout. For replies with substantial code or charts, measure first load and final paint separately.
 
 ## Check the browser bundle size {#size}
 
@@ -117,16 +117,19 @@ The `markdown-it-docu-press` core includes markdown-it and weighs about 116 KiB 
 
 | Standalone entry | Minified bytes | Gzipped bytes |
 | --- | ---: | ---: |
-| Core with markdown-it | 118,871 | 48,009 |
-| DOM updater | 3,275 | 1,455 |
+| Core with markdown-it | 118,891 | 48,021 |
+| DOM updater | 6,205 | 2,678 |
 | Character fade-in with DOM updater | 9,313 | 4,140 |
 | Message window | 1,016 | 514 |
-| API documentation | 3,695 | 1,842 |
+| API documentation | 3,991 | 1,953 |
 | Charts with JSON5 | 33,843 | 10,838 |
 | Front matter with YAML | 98,212 | 30,738 |
-| Editor with core and YAML | 232,860 | 84,671 |
-| Default CSS (`theme.css`) | 6,632 | 1,795 |
-| Full mode initialization JS with code splitting | 673,369 | 225,837 |
+| Editor with core and YAML | 232,880 | 84,686 |
+| Default CSS (`theme.css`) | 6,534 | 1,782 |
+| Full mode initialization JS with code splitting | 676,487 | 227,465 |
+| Exporter initialization JS with code splitting | 2,717 | 1,462 |
+
+The [exporter](/en/engine/export) row covers importing `/export` and calling `createExporter()`. The first export loads additional modules for rendering and the chosen format. Importing the core alone does not load the exporter.
 
 The full mode row counts the JavaScript required from importing `/full` through `await createFullMarkdown()`, including the lightweight core. CSS, fonts and on-demand modules for Shiki, grammars, ECharts and API example highlighting add to the total. When you use full mode only at build time in Node.js, readers do not download these renderers.
 
