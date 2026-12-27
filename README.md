@@ -25,6 +25,8 @@ npm run build
 
 写作时可以运行 `npm run dev` 实时预览。在新环境安装时请保留开发依赖和可选依赖。若配置了 `omit=optional`，可用 `npm install --include=dev --include=optional` 补全渲染插件。
 
+静态站和便携版都支持在文章右上角点击“复制 MD”。粘贴到文本编辑器即可得到标题和 Markdown 正文，开头的 YAML 配置会被省略。
+
 ## 已有文档项目
 
 项目已有 `docs` 时，可把 `create-docu@2` 安装为开发依赖，在 npm 脚本中使用下面两条构建命令。也可以用 `npm install -g create-docu@2 --include=optional` 安装到全局，直接在 `docs` 的上一级执行命令。下面是一个最小的 `docs/index.md`。
@@ -81,6 +83,8 @@ docs/
 ```yaml
 app:
   name: 我的文档
+  lang: zh-CN
+  siteUrl: https://example.org
   base: /manual/
   cleanUrls: false
   favicon: /logo.svg
@@ -99,6 +103,16 @@ app:
 - 导航和 Markdown 链接可写源路由 `/guide/start` 或文档路径 `./guide/start.md#install`。构建时会解析页面路径，保留查询参数和锚点。站内图片可使用同目录的相对路径或公共资源路径。
 - `public` 目录下的文件会复制到输出根目录，可覆盖内置图标。与 Markdown 放在一起的常见图片、音视频和 PDF 也会复制。请勿把私有文件放进公开目录。
 - `dev` 对普通文章修改只重建变更页。增删文章、修改配置、样式或静态资源时会重新构建站点。修改监听地址或端口后需要重启开发进程。
+
+### SEO 与 GEO
+
+默认主题在首页标签页显示站点名，文章页显示“文章标题 · 站点名”。没有写 Front Matter 时，文章标题取自正文一级标题或文件名，摘要取自首段。每页包含 Open Graph、Twitter Card 和 JSON-LD 元数据。
+
+- 发布前将 `siteUrl` 换成实际的 HTTP 或 HTTPS 网站源地址。上例部署在 `https://example.org/manual/`，静态构建会生成规范网址和 `sitemap.xml`。未确定域名时可省略 `siteUrl`。
+- 静态构建默认还会生成 `llms.txt` 和各页的 Markdown 文件，供阅读工具和 AI 助手使用。设置 `app.geo: false` 可以关闭这些文件及相关链接，仍可复制文章。
+- 在页面 Front Matter 中写 `noindex: true` 可从站点地图和 `llms.txt` 中排除该页，并跳过该页的 `.md` 文件。HTML 仍可访问，请勿用它保护私密内容。
+
+更多示例见 [SEO 与 GEO 指南](docs/guide/seo.md)。
 
 ## 从旧版升级
 

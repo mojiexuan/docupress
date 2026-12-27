@@ -3,7 +3,7 @@ title: YAML 配置
 description: 配置 DocuPress 站点信息、导航、侧栏、首页按钮和文章元数据，了解页面覆盖规则及静态站点与便携模式的路径差异。
 ---
 
-把多篇文档共用的内容放在 `docs/.docupress/.config.yaml` 的 `app` 下，把单页标题和描述写在 Markdown 文件开头。两处配置都可以省略。建议每篇文章都写一个能区分页面的 `title`。
+把多篇文档共用的内容放在 `docs/.docupress/.config.yaml` 的 `app` 下，把单页标题和描述写在 Markdown 文件开头。两处配置都可以省略。已有文章以 `# 标题` 开头时，可以直接保留该标题。
 
 ## 先配置一个站点 {#全局配置}
 
@@ -12,6 +12,8 @@ description: 配置 DocuPress 站点信息、导航、侧栏、首页按钮和�
 ```yaml
 app:
   name: DocuPress
+  lang: zh-CN
+  siteUrl: https://docs.example.org
   description: 用 Markdown 编写和发布静态文档
   slogan: 写一次，在线阅读或随身携带
   favicon: /favicon.ico
@@ -48,7 +50,7 @@ app:
           link: /yaml
 ```
 
-在 `docs/started.md` 顶部写入下面的内容。页面上的主标题是“快速开始”，侧栏自动选中当前文章。文章底部的上一篇指向 `/what`，下一篇跨组指向 `/yaml`。
+发布时把 `siteUrl` 换成实际网站地址，尚未确定域名时可省略。将下面的内容写入 `docs/started.md`。页面上的主标题是“快速开始”，侧栏自动选中当前文章。文章底部的上一篇指向 `/what`，下一篇跨组指向 `/yaml`。
 
 ```markdown
 ---
@@ -68,7 +70,9 @@ time: "2026-06-18"
 
 | 内容 | 取值顺序，从高到低 |
 | --- | --- |
-| 页面标题、描述、导航等展示数据 | 当前页面的 Front Matter → 站点 `app` → 内置默认值 |
+| 文章标题 | 页面 `title` → 正文一级标题 → 文件名 |
+| 文章摘要 | 页面 `description` → 正文首段 → 站点描述 |
+| 作者、导航等共享数据 | 当前页面的 Front Matter → 站点 `app` → 内置默认值 |
 | 构建模式、部署前缀、链接后缀 | 调用时传入的选项 → 站点 `app` → 内置默认值 |
 | 文档根目录 | 命令中的目录参数或程序调用的第一个参数 |
 
@@ -85,14 +89,16 @@ time: "2026-06-18"
 | 字段 | 类型 | 默认值或作用 |
 | --- | --- | --- |
 | `name` | 字符串 | 默认 `DocuPress`。用于页头、`application-name` 元数据和浏览器标签页标题 |
+| `lang` | 字符串 | 默认 `zh-CN`。指定 HTML 文档和结构化数据的语言，例如 `en-US` |
 | `favicon` | 字符串 | 默认 `/favicon.ico`。用于浏览器图标、页头标志和首页主图 |
 | `description` | 字符串 | 写入 `description` 元数据，也显示在首页标题下方 |
 | `slogan` | 字符串 | 首页标语，位于介绍文字和按钮之间 |
 | `keywords` | 字符串 | 写入 `keywords` 元数据。多个关键词用一个字符串表示 |
 | `author` | 字符串 | 写入 `author` 元数据，可在自定义主题中读取 |
-| `time` | 字符串 | 默认使用读取配置时的本地日期。写入 `revised` 元数据和文章底部的更新时间 |
+| `time` | 字符串 | 写入 `revised` 元数据和文章底部的更新时间，默认使用读取配置时的本地日期。只有页面显式填写的有效日期才用于 `lastmod` 和 `dateModified` |
+| `noindex` | 布尔值 | 默认 `false`。设为 `true` 时标记页面不参与索引，从站点地图和 `llms.txt` 中排除，并跳过对应的 `.md` 文件。HTML 仍可访问，正文仍可复制 |
 
-`title` 是页面字段。首页把它放在主视觉区域，文章页用它生成一级标题。正文通常从二级标题开始。默认主题的 `<title>` 优先采用 `name`，缺少 `name` 才使用 `title`。要让每个标签页显示“文章标题 · 站点名”，可在[主题组件](/guide/theme)中定制 `head`。
+`title` 是页面字段。首页把它放在主视觉区域，文章页用它生成一级标题。填了 `title` 后，正文通常从二级标题开始。默认主题的 `<title>` 在首页显示站点名，在文章页显示“文章标题 · 站点名”。例如上面的文章在浏览器标签页中显示“快速开始 · DocuPress”。如果文章标题与站点名相同，只显示一次。
 
 ## 构建、路径与本地服务
 
@@ -101,8 +107,10 @@ time: "2026-06-18"
 | 字段 | 类型 | 默认值 | 用途 |
 | --- | --- | --- | --- |
 | `mode` | 字符串 | `static` | 可取 `static` 或 `portable`，供未显式指定模式的程序调用使用 |
+| `siteUrl` | 字符串 | 未设置 | 网站源地址，如 `https://docs.example.org`，只接受 HTTP 或 HTTPS。静态模式下用于生成规范网址和 `sitemap.xml` |
 | `base` | 字符串 | `/` | 静态站点的部署前缀，例如 `/manual/`。不要填写域名、查询参数或锚点 |
 | `cleanUrls` | 布尔值 | `false` | 开启后静态站点的页面链接省略 `.html`。文件仍以 `.html` 输出 |
+| `geo` | 布尔值 | `true` | 静态模式自动生成 `llms.txt`、各页的 `.md` 和 HTML 中指向它们的链接。关闭后仍可在文章页复制 Markdown |
 | `public` | 字符串 | `/public` | 相对于文档根目录的公共资源目录，内容复制到输出根目录 |
 | `autoSidebar` | 布尔值 | 未开启 | 脚手架模板设为 `true`，按相对目录和文件名生成侧栏。手写 `sidebar` 优先，`sidebar: []` 隐藏侧栏 |
 | `host` | 字符串 | `0.0.0.0` | 开发和预览服务器的监听地址。只供本机使用时可设为 `127.0.0.1` |
@@ -130,6 +138,8 @@ docupress build docs --mode portable
 | 便携模式 | `../started.html#build` |
 
 便携模式忽略 `base` 和 `cleanUrls`。静态模式下，仅当托管服务可以把无后缀请求映射到 HTML 文件时才开启 `cleanUrls`。内部链接推荐统一写源路由，让 DocuPress 处理前缀和后缀。部署细节见[构建与部署](/guide/deploy)。
+
+`host` 与 `port` 只控制本地服务。公开网址由 `siteUrl`、`base` 和 `cleanUrls` 一起确定。站点地图、`robots.txt` 和 Markdown 文件的配置示例见 [SEO 与 GEO](/guide/seo)。
 
 例如，把图标放在 `docs/public/brand/logo.svg`，配置中写 `favicon: /brand/logo.svg`。也可以用 `docs/public/favicon.ico` 覆盖内置图标。公共目录必须位于文档根目录内，不能指向文档根目录本身或 `.docupress`。更多示例见[目录结构](/guide/structure)。
 

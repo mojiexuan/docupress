@@ -4,6 +4,8 @@ app:
   description: DocuPress 2.0 官方文档，学习静态站点构建、离线分发、Markdown 扩展、TypeScript 主题和流式渲染。
   keywords: DocuPress, markdown-it-docu-press, Markdown, 静态站点, API 文档, 流式渲染
   author: DocuPress
+  lang: zh-CN
+  siteUrl: https://doc.chenjiabao.com
   base: /
   cleanUrls: false
   operates:
@@ -34,6 +36,8 @@ app:
           link: /guide/structure
         - name: 静态部署与离线分发
           link: /guide/deploy
+        - name: SEO 与 GEO
+          link: /guide/seo
     - name: 写作
       items:
         - name: Markdown 扩展

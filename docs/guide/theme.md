@@ -57,6 +57,7 @@ html[data-theme="Dark"] {
 | 行内代码 | `--jxt-code-color`、`--jxt-code-bg`、`--jxt-code-font-size` |
 | 页头和首页标语 | `.mjx-header`、`.index-tagline` |
 | 阅读区和侧栏当前项 | `.article-content`、`.article-container-aside [aria-current="page"]` |
+| 文章右上角的“复制 MD”按钮 | `.article-copy-md` |
 | 文章标题目录 | `.article-outline-content`、`.article-outline-link`，当前章节可用 `.article-outline-link[aria-current="location"]` 选中 |
 
 ### 加载顺序与图片路径
@@ -77,7 +78,7 @@ DocuPress 先加载基础样式，再加载首页或文章样式。包含公式�
 
 ## 用 TypeScript 替换组件
 
-先在项目中[安装 DocuPress](/guide/api#install)。以下示例假设站点有 `docs/index.md` 和 `docs/started.md`。我们将文章的浏览器标签页标题改为“文章标题 · 站点名”，并在没有配置页脚的文章末尾增加一个入口。
+先在项目中[安装 DocuPress](/guide/api#install)。以下示例假设站点有 `docs/index.md` 和 `docs/started.md`。我们将为浏览器添加主题色，并在没有配置页脚的文章末尾增加一个入口。
 
 把下面的代码保存为项目根目录下的 `build-site.mts`。在项目的 TypeScript 环境中执行这个入口。代码也可以直接保存为 `build-site.mjs`，用 Node.js 执行。
 
@@ -86,12 +87,8 @@ import { build, defaultTheme, defineTheme, escapeHtml } from "create-docu";
 
 const theme = defineTheme({
   head(context, components) {
-    const { name, title, url } = context.page;
-    if (url === "/" || !title) return defaultTheme.head(context, components);
-
-    const label = name ? `${title} · ${name}` : title;
-    const page = { ...context.page, name: label };
-    return defaultTheme.head({ ...context, page }, components);
+    return defaultTheme.head(context, components)
+      + '<meta name="theme-color" content="#bc421b">';
   },
 
   footer(context, components) {
@@ -115,7 +112,7 @@ await build("docs", {
 });
 ```
 
-这里传给 `head` 的是页面副本。默认 `head` 会将副本的 `name` 用在 `<title>` 和 `application-name` 中，页头仍显示原站点名。`footer` 先尝试使用页面已有的页脚，没有内容时才生成新链接。
+默认 `head` 已经为文章生成“文章标题 · 站点名”，首页使用站点名。调用 `defaultTheme.head` 后追加标签，可保留[页面元数据](/guide/seo#metadata)、图标和样式表。`footer` 先尝试使用页面已有的页脚，没有内容时才生成新链接。
 
 ::: tip 选择入口
 命令行会自动读取 `.docupress/theme.css`。要使用代码里的组件和 `css` 选项，请运行自己的脚本，或把同一个 `theme` 传给 `dev("docs", { theme })`。仅把脚本放在文档目录中不会启用它。
@@ -131,7 +128,7 @@ await build("docs", {
 | `head` | 输出标题、元数据、图标和样式表标签 | 添加站点元数据 |
 | `header` | 显示站点标志、导航及主题切换 | 自定义页头 |
 | `home` | 根首页的介绍、按钮、特性及 Markdown 正文 | 产品主页 |
-| `article` | 组合正文、菜单、侧栏、目录、日期及上下篇 | 自定义阅读布局 |
+| `article` | 组合正文、复制按钮、菜单、侧栏、目录、日期及上下篇 | 自定义阅读布局 |
 | `sidebar` | 按 `page.sidebar` 生成分组导航 | 章节树 |
 | `outline` | 包装 `page.outlineHtml` | 可折叠的页内目录 |
 | `pagination` | 根据 `page.pagination` 输出上下篇链接 | 自定义翻页栏 |
@@ -164,6 +161,8 @@ await build("docs", { theme: { pagination } });
 | --- | --- |
 | `context.page` | 合并站点配置和页面配置后的 `PageData`，包含正文、目录及分页信息 |
 | `context.page.url` | 当前源路由，首页为 `/`，例如 `/guide/theme`，不含部署前缀 |
+| `context.page.documentTitle` | 构建时取得的页面标题，未拼接站点名 |
+| `context.page.markdown` | 供复制的 Markdown 文本，包含标题和正文，已去掉 YAML Front Matter |
 | `context.mode` | 本次构建实际使用的 `static` 或 `portable` |
 | `context.resolveUrl(path)` | 把站内页面或资源路径转换为当前页面可用的地址 |
 | `context.styles` | 按加载顺序排列的最终样式表地址 |
@@ -186,7 +185,7 @@ const theme = defineTheme({
     ).join("\n");
 
     return `<!doctype html>
-<html lang="zh-CN" data-theme="Light">
+<html lang="${escapeHtml(context.page.lang || "zh-CN")}" data-theme="Light">
   <head>${components.head(context, components)}</head>
   <body>
     ${components.header(context, components)}
@@ -206,5 +205,6 @@ await build("docs", { theme });
 1. **文字和 HTML 分开处理。** 用 `escapeHtml` 转义标题、作者和双引号属性值。`page.content` 与 `page.outlineHtml` 已经是 HTML，直接插入可信内容。自定义链接还要检查来源和允许的协议，HTML 转义本身不会检查地址。
 2. **确认移动端菜单可用。** 默认按钮通过 `data-dp-toggle` 和 `aria-controls` 找到面板，并切换 `data-open`。单独替换侧栏或目录时，保留相应的 `id="dp-sidebar"` 或 `id="dp-outline"`。主题切换脚本查找 `.mjx-theme-switch input`。
 3. **验证不同目录深度。** 分别检查首页、嵌套文章和返回首页的链接。便携构建完成后移动整个 `dist` 目录并双击首页，确认脚本、图片和样式仍能加载。
+4. **试用文章复制。** 要保留“复制 MD”，可复用 `defaultTheme.article` 并加载 `context.scripts`。复制一篇文章并粘贴到文本编辑器，确认标题和正文完整。自定义组件将 `page.markdown` 写入 HTML 时，先用 `escapeHtml` 转义。
 
 如果已有 Markdown 渲染结果，可以用 [`renderTheme` 直接生成 HTML](/guide/api)，也可以单独定制[引擎中的内容组件](/engine/components)。

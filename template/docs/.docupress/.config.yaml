@@ -2,6 +2,11 @@ app:
   name: DocuPress
   author: 文档组
   description: 使用 Markdown 编写和发布项目文档
+  # 发布时填写网站源地址，子目录单独写在 base 中。
+  # siteUrl: https://example.org
+  # base: /manual/
+  # lang: zh-CN
+  # geo: false  # 关闭静态构建自动生成的 llms.txt 和 Markdown 文件
   host: 127.0.0.1
   autoSidebar: true
   operates:

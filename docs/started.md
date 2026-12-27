@@ -32,6 +32,8 @@ DocuPress 的 npm 包名是 [create-docu](https://www.npmjs.com/package/create-d
 今天发布了第一份 **DocuPress** 手册。
 ~~~
 
+这篇文章没有写 YAML 配置。DocuPress 会用正文一级标题“更新日志”作为文章标题，提取首段作为摘要。省略一级标题时，会使用文件名。
+
 回到项目根目录，运行一条命令。
 
 ~~~bash
@@ -39,6 +41,8 @@ npm run build
 ~~~
 
 站点在 `docs/.docupress/dist/`。里面有 `index.html` 和 `更新日志.html`，点首页的“开始阅读”即可从侧栏找到文章。把输出目录里的所有内容上传到静态托管服务。想双击本地 HTML 查看时，请改用 [便携构建](#build)。
+
+准备正式发布时，在 `docs/.docupress/.config.yaml` 的 `app` 下填写 `siteUrl`，例如 `https://docs.example.org`。重新构建后会生成规范网址和站点地图。默认发布的 `llms.txt` 和各页的 Markdown 文件不依赖域名，详见 [SEO 与 GEO](/guide/seo)。
 
 写作时可用 `npm run dev` 边改边看。下次在新电脑上安装项目依赖时，请保留完整渲染所需的可选依赖。如果曾设置 `omit=optional`，请在项目里运行 `npm install --include=dev --include=optional`。
 
@@ -110,7 +114,9 @@ DocuPress 能把 **Markdown** 构建成 HTML。
 npm run build:portable
 ~~~
 
-打开 `docs/.docupress/dist/index.html`，点击“阅读指南”。浏览器应当跳转到 `guide/intro.html`。再点击“返回首页”，即使地址栏以 `file:///` 开头也可以正常往返。
+打开 `docs/.docupress/dist/index.html`，点击“阅读指南”。浏览器应当跳转到 `guide/intro.html`。点击文章右上角的“复制 MD”，粘贴到文本编辑器里。第一行是 `# 欢迎使用 DocuPress`，后面是 Markdown 正文，开头的 YAML 配置已省略。静态站也支持同样的操作。
+
+点击“返回首页”，即使地址栏以 `file:///` 开头也可以正常往返。
 
 准备把站点部署到 Web 服务器时，使用默认构建。
 

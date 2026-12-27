@@ -27,7 +27,9 @@ DocuPress 在 npm 上的包名是 [create-docu](https://www.npmjs.com/package/cr
 
 打开普通文章时，浏览器收到的 HTML 已包含正文、目录和代码着色。即使禁用脚本，文章仍能阅读，站内链接仍可访问。页面描述、作者和关键词也写进了 HTML，方便搜索引擎读取。
 
-默认主题用一小段脚本管理浅色与深色模式、手机菜单和页面导航。ECharts 在构建阶段生成 SVG，浏览器无需再加载图表库。本站的[交互体验](/engine/playground)和[多轮对话](/engine/chat)在浏览器中运行轻量引擎。
+默认主题用一小段脚本管理浅色与深色模式、手机菜单、页面导航和文章复制。点击本页右上角的“复制 MD”，可以拿到标题和 Markdown 正文，省去开头的 YAML 配置。便携版也支持这项操作。
+
+ECharts 在构建阶段生成 SVG，浏览器无需再加载图表库。本站的[交互体验](/engine/playground)和[多轮对话](/engine/chat)在浏览器中运行轻量引擎。
 
 ## 使用场景
 
@@ -35,6 +37,7 @@ DocuPress 在 npm 上的包名是 [create-docu](https://www.npmjs.com/package/cr
 | --- | --- |
 | 给项目写上手指南或维护知识库 | [整理目录、链接和资源](/guide/structure) |
 | 把博客、档案或产品手册交给离线用户 | [制作便携文档](/guide/deploy#portable) |
+| 生成站点地图或为 AI 助手提供 Markdown 文档 | [配置 SEO 与 GEO](/guide/seo) |
 | 把请求参数、返回值和 JSON 放在同一页 | [渲染接口文档](/writing/apidoc) |
 | 给技术文章配上图表、公式或时序图 | [查看图表与公式](/writing/diagrams) |
 | 让文档站沿用产品的颜色与导航 | [定制主题](/guide/theme) |

@@ -96,6 +96,8 @@ await build("docs", options);
 
 `mode`、`base` 和 `cleanUrls` 优先采用传入的选项，其次读取[站点配置](/yaml)。便携模式忽略 `base` 与 `cleanUrls`。图片下载失败时保留原外链并继续生成站点，构建日志会显示受影响的页面。
 
+`siteUrl`、`lang`、`geo` 和 `noindex` 写在 `.docupress/.config.yaml` 的 `app` 下。上例若配合 `siteUrl: https://example.org`，静态构建会将 `/started` 的规范网址设为 `https://example.org/manual/started.html`。详见 [SEO 与 GEO](/guide/seo)。
+
 全量构建先把页面写入临时目录。若页面渲染失败，`build` 会拒绝返回的 Promise，原有站点仍可读取。若没有找到任何 Markdown 页面，检查传入的目录和[项目结构](/guide/structure)。
 
 ## 开发和预览
@@ -150,7 +152,7 @@ const html = renderTheme({
 console.log(html);
 ```
 
-`renderTheme` 只按传入的数据渲染。这里用了空资源列表和原样返回地址的函数，所以输出中没有主题样式表或交互脚本。需要使用自己的资源时，把浏览器能访问的最终 CSS 地址放入 `styles`，把脚本地址放入 `scripts`。如果还需要扫描文档、解析链接、复制资源和下载图片，直接使用 `build`。
+这段代码生成的 `<title>` 是“更新说明 · DocuPress”。`renderTheme` 只按传入的数据渲染。这里用了空资源列表和原样返回地址的函数，所以输出中没有主题样式表或交互脚本。需要使用自己的资源时，把浏览器能访问的最终 CSS 地址放入 `styles`，把脚本地址放入 `scripts`。如果还需要扫描文档、解析链接、复制资源、下载图片或生成站点地图，直接使用 `build`。
 
 ### 页面数据和组件类型
 
@@ -163,6 +165,16 @@ console.log(html);
 | `Theme`、`ThemeComponent` | 完整主题及单个同步渲染组件 |
 
 `page.url` 是必填的源路由。`/` 选择首页，其他路径选择文章。`page.content` 和 `page.outlineHtml` 应是可信 HTML。提供 `page.pagination.prev` 和 `page.pagination.next` 时，每项使用 `{ name, link }`。手动调用 `renderTheme` 时，这些数据由调用者准备。完整站点构建会自动生成目录和上下篇链接。
+
+整站构建还会为主题准备以下可选的 `PageData` 字段。手动调用 `renderTheme` 时，只在对应文件实际可用时传入链接。
+
+| 字段 | 默认主题如何使用 |
+| --- | --- |
+| `documentTitle` | 页面标题，尚未拼接站点名。缺少时读取 `title` |
+| `markdown` | “复制 MD”使用的纯文本，含文章标题和正文，省去 YAML。复制操作需要主题脚本 |
+| `modified` | 来自页面显式填写的有效 `time`，用于结构化数据中的 `dateModified` |
+| `canonicalUrl` | 页面完整的 HTTP 或 HTTPS 规范网址 |
+| `markdownUrl`、`llmsUrl` | 本页 Markdown 和站点 `llms.txt` 的访问地址 |
 
 ## 复用站点的 Markdown 渲染
 
@@ -205,7 +217,7 @@ npm install markdown-it-docu-press@^2.1.0 yaml@^2.9.1
 下面的例子给 Markdown 表格加一个类名，再用 DocuPress 的主题输出完整 HTML。它依次完成分离页面配置、注册插件、渲染正文和组装页面。
 
 ```js
-import { renderTheme } from "create-docu";
+import { defaultTheme, renderTheme } from "create-docu";
 import { createMarkdown } from "markdown-it-docu-press";
 import { parseYaml } from "markdown-it-docu-press/frontmatter";
 
@@ -244,8 +256,10 @@ const html = renderTheme({
   styles: [],
   scripts: [],
 }, {
-  head: () => `<meta charset="UTF-8"><title>发布记录</title>
-    <style>.report-table td { padding: 0.5rem 1rem; }</style>`,
+  head(context, components) {
+    return defaultTheme.head(context, components)
+      + "<style>.report-table td { padding: 0.5rem 1rem; }</style>";
+  },
 });
 
 console.log(html);

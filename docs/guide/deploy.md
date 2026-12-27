@@ -3,7 +3,7 @@ title: 静态部署与离线分发
 description: 选择 DocuPress 静态或便携模式，配置站点前缀、无后缀网址、离线图片和 PlantUML 缓存。
 ---
 
-两种模式都生成一组完整的 HTML 文件，不需要在生产环境运行 DocuPress。区别主要在资源地址和远程图片的处理方式。
+两种模式都生成一组完整的 HTML 文件，不需要在生产环境运行 DocuPress。读者可以点击文章右上角的“复制 MD”，复制标题和 Markdown 正文，省去开头的 YAML 配置。
 
 | 用途 | 静态模式 | 便携模式 |
 | --- | --- | --- |
@@ -11,6 +11,8 @@ description: 选择 DocuPress 静态或便携模式，配置站点前缀、无�
 | 站内链接 | 从站点部署前缀起算 | 相对当前 HTML 文件 |
 | 远程图片与 PlantUML | 浏览器访问外链 | 构建时尝试下载并改写 |
 | KaTeX 字体 | 本地字体文件 | WOFF2 内嵌在本地 CSS 中 |
+| 规范网址和 `sitemap.xml` | 配置 `app.siteUrl` 后生成 | 不生成 |
+| `llms.txt` 和各页的 `.md` | 默认生成，`app.geo: false` 可关闭 | 不生成 |
 | 交付方式 | 上传输出目录的内容 | 复制整个目录或打包后解压 |
 
 以下命令在 `npm create docu@latest` 创建的项目根目录执行。两种模式共用输出目录，要保留两份结果，请先将第一份复制到项目外。
@@ -23,23 +25,28 @@ npm run build
 
 把 `docs/.docupress/dist/` **里面的全部内容**上传到托管目录。域名根目录部署时，首页对应 `/index.html`。保留 `assets/`、文章子目录和公开资源在输出中的相对位置。
 
+如果发布在 `https://docs.example.org/`，先在站点配置中设置 `app.siteUrl` 为 `https://docs.example.org`，保留默认的 `base: /`。构建器会在 `robots.txt` 中写入站点地图的完整网址。使用自己的 `docs/public/robots.txt` 时，记得在该文件中加入站点地图地址。
+
 ### 部署到子目录
 
 如果网站发布在 `https://example.org/manual/`，修改 `docs/.docupress/.config.yaml` 后重新构建。
 
 ~~~yaml
 app:
+  siteUrl: https://example.org
   base: /manual/
   cleanUrls: false
 ~~~
 
 此时 `/started` 在导航中生成 `/manual/started.html`。把站点内容放到服务器的 `manual/` 目录里。不要把 `manual` 再写进源链接。
 
+子目录构建不会自动生成 `robots.txt`。请在域名根目录的 `robots.txt` 中加入 `Sitemap: https://example.org/manual/sitemap.xml`。发布后检查[站点地图和 Markdown 文件](/guide/seo)，确认托管服务能直接返回 `.xml`、`.txt` 和 `.md` 文件。
+
 ### 沿用无后缀网址
 
 旧官网的文章地址形如 `/what`。要让它继续工作，静态服务器需要把 `/what` 映射到 `/what.html`，并把 `/guide/deploy` 映射到 `/guide/deploy.html`。确认托管服务具备相应规则后，可以启用 `app.cleanUrls: true`。
 
-这个选项改变 HTML 内生成的链接，磁盘上的文件仍带 `.html` 后缀。发布后请直接打开一个深层网址并刷新，确认返回的是该篇文章。只把未知地址重定向到首页会让读者丢失当前章节。
+这个选项同时影响 HTML 中的页面链接、规范网址和站点地图。磁盘上的文件仍带 `.html` 后缀。发布后请直接打开一个深层网址并刷新，确认返回的是该篇文章。只把未知地址重定向到首页会让读者丢失当前章节。
 
 ## 制作便携版 {#portable}
 
