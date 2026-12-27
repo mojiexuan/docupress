@@ -10,12 +10,12 @@ description: 用 render 和 renderInline 输出 HTML，配置渲染实例，检�
 在应用的项目目录中安装 `markdown-it-docu-press`。轻量引擎支持 Node.js 20.19.0 及以上版本，完整引擎需要 Node.js 22.12.0 或更高版本。
 
 ```bash
-npm install markdown-it-docu-press@^2.1.0
+npm install markdown-it-docu-press@^2.2.0
 ```
 
-包内提供 ES 模块、CommonJS 和 TypeScript 类型声明。使用 `/frontmatter` 读取文档头或使用 [`/editor` 构建编辑器预览](/engine/plugins#editor)时，需要[额外安装 `yaml`](/engine/plugins#分离-yaml-和正文)。网页接入示例见[渲染引擎快速开始](/engine/quick-start)。
+包内提供 ES 模块、CommonJS 和 TypeScript 类型声明。默认安装包含 [`/frontmatter` 读取文档头](/engine/plugins#分离-yaml-和正文)和 [`/editor` 构建编辑器预览](/engine/plugins#editor)所需的 `yaml`。网页接入示例见[渲染引擎快速开始](/engine/quick-start)。
 
-默认安装包含完整引擎的依赖。只使用轻量入口且确认项目不需要其他可选依赖时，可以在独立环境运行 `npm install markdown-it-docu-press@^2.1.0 --omit=optional`。这个选项会跳过整个项目的可选依赖。
+只使用轻量入口时，可以在独立环境运行 `npm install markdown-it-docu-press@^2.2.0 --omit=optional`。这个选项会跳过整个项目的可选依赖。需要完整渲染、[文档导出](/engine/export)或 YAML 解析时，请保留默认安装方式。
 
 ## 渲染第一段文字
 

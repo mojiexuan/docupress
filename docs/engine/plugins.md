@@ -9,9 +9,10 @@ description: 按需导入 YAML、编辑器、接口文档和图表插件，处�
 | --- | --- | --- |
 | `markdown-it-docu-press` | `createMarkdown`，创建轻量实例 | 见[安装与使用](/markdown-it-docu-press#使用方式) |
 | `markdown-it-docu-press/full` | `createFullMarkdown`，生成带高亮、公式和图表的正文与目录 | 见[完整渲染](/engine/full) |
+| `markdown-it-docu-press/export` | `createExporter`，生成 HTML、PDF、Word 和 PNG 文件 | 各格式的环境要求见[文档导出](/engine/export) |
 | `markdown-it-docu-press/full.css` | 完整渲染的正文样式 | 添加 `dp-markdown` 容器类 |
-| `markdown-it-docu-press/frontmatter` | `parseYaml`，分离 YAML 和正文 | 安装 `yaml` |
-| `markdown-it-docu-press/editor` | `renderDocument`、`renderWriting`，生成[编辑器预览与原文标记](#editor) | 安装 `yaml` |
+| `markdown-it-docu-press/frontmatter` | `parseYaml`，分离 YAML 和正文 | 默认安装包含 `yaml` |
+| `markdown-it-docu-press/editor` | `renderDocument`、`renderWriting`，生成[编辑器预览与原文标记](#editor) | 默认安装包含 `yaml` |
 | `markdown-it-docu-press/apidoc` | `apiDocPlugin`，解析接口文档指令 | 用 `parser.use` 注册 |
 | `markdown-it-docu-press/chart` | `chartPlugin`，解析 JSON5 图表配置 | 提供同步的 `render` 回调 |
 | `markdown-it-docu-press/dom` | `createDomSink`，将流式更新应用到元素 | 见[流式增量渲染](/engine/stream) |
@@ -24,7 +25,7 @@ description: 按需导入 YAML、编辑器、接口文档和图表插件，处�
 在 Vite 的 TypeScript 项目中，先安装任务列表和数学公式插件。`katex` 提供公式所需的样式和字体。
 
 ```sh
-npm install markdown-it-docu-press@2 @mdit/plugin-tasklist @mdit/plugin-katex katex
+npm install markdown-it-docu-press@^2.2.0 @mdit/plugin-tasklist @mdit/plugin-katex katex
 ```
 
 保留页面里的 `<div id="app"></div>`，将下面的代码放入 `src/main.ts`。
@@ -51,7 +52,7 @@ document.getElementById("app")!.innerHTML = md.render(source);
 
 ## 分离 YAML 和正文
 
-文档顶部由分隔线包围的 YAML 称为 Front Matter。先在应用项目中安装可选依赖。
+文档顶部由分隔线包围的 YAML 称为 Front Matter。默认安装已包含 `yaml`。如果之前跳过了可选依赖，只需要补装 YAML 解析器时，可以运行下面的命令。
 
 ```bash
 npm install yaml@^2.9.1
@@ -78,7 +79,7 @@ console.log(html);  // <p>先安装 <strong>依赖</strong>。</p>
 
 ## 编辑器预览与原文标记 {#editor}
 
-`/editor` 可以在浏览器、Web Worker 或 Node.js 中处理完整文档。它会读取文档头，因此即使正文没有 YAML，也需要先安装[上一节的依赖](#分离-yaml-和正文)。
+`/editor` 可以在浏览器、Web Worker 或 Node.js 中处理完整文档。它会检查文档头，即使正文没有 YAML，也需要[上一节的解析器](#分离-yaml-和正文)。
 
 ```ts
 import {

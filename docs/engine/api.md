@@ -22,6 +22,21 @@ description: 按入口查找方法、参数、TypeScript 类型、流式事件�
 - `FullStreamOptions` 接受 `debounceMs`、`maxWaitMs`、`onUpdate` 和 `onError`。`push(delta)`、`flush()` 和 `dispose()` 都是同步调用，`end(delta?)` 返回 `Promise<string>`。用 `await` 等待最终 HTML 并捕获渲染异常。
 - `onUpdate` 接收下方的 `StreamUpdate`。完整渲染可能替换整段预览。若在完整渲染完成前调用 `dispose()`，本次 `end()` 会返回空字符串，视图不会收到最终更新。
 
+## 文档导出 {#export}
+
+从 `markdown-it-docu-press/export` 导入 `createExporter`。`parse(source)` 同步返回文档对象，第一次请求输出时才渲染。对同一对象调用多个导出方法，可以复用正文和图片解析结果。
+
+| 方法 | 返回值 | 用途 |
+| --- | --- | --- |
+| `createExporter(options?)` | `Exporter` | 配置导出器，默认使用完整引擎 |
+| `exporter.parse(source)` | `ExportDocument` | 接收完整 Markdown 字符串 |
+| `doc.toHTML()` | `Promise<string>` | 生成包含样式的独立 HTML 页面 |
+| `doc.toPDF()` | `Promise<Uint8Array>` | 按纸张大小和页边距分页 |
+| `doc.toDOCX()` | `Promise<Uint8Array>` | 生成可编辑的 Word 文件 |
+| `doc.toPNG()` | `Promise<Uint8Array>` | 按指定宽度和倍率生成长图 |
+
+用 `engine` 复用已有实例，或用 `full` 配置新的完整引擎，两者只能选一个。Node.js 生成 PDF、PNG 时默认使用 Chromium，浏览器中需要通过 `adapter` 提供对应的打印或截图方法。详见[文档导出示例](/engine/export)。
+
 ## 核心方法速查
 
 主入口的 `createMarkdown(options?: MarkdownOptions): MarkdownEngine` 同步创建轻量引擎。
@@ -44,6 +59,7 @@ description: 按入口查找方法、参数、TypeScript 类型、流式事件�
 | 同一主入口，流式更新 | `MarkdownStream`、`StreamOptions`、`StreamUpdate`、`HtmlPatch`、`BlockPatch` |
 | 同一主入口，组件和围栏 | `Component`、`ComponentContext`、`FenceRenderer`、`FenceContext` |
 | `markdown-it-docu-press/full` | `FullMarkdownEngine`、`FullMarkdownOptions`、`RenderPageOptions`、`RenderedPage`、`FullMarkdownStream`、`FullStreamOptions` |
+| `markdown-it-docu-press/export` | `Exporter`、`ExportOptions`、`ExportDocument`、`PageLayout`、`ImageResource`、`BrowserAdapter`、`BrowserRenderOptions` |
 | `markdown-it-docu-press/typewriter` | `Typewriter`、`TypewriterOptions` |
 | `markdown-it-docu-press/history` | `HistoryRenderer`、`HistoryMessage`、`RenderedMessage` |
 

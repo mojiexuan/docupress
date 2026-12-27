@@ -30,22 +30,22 @@ Select **npm** or **pnpm** below to switch between installation commands.
 ~~~~markdown
 ::: code-group
 ```bash [npm] icon=npm
-npm install markdown-it-docu-press
+npm install markdown-it-docu-press@^2.2.0
 ```
 
 ```bash [pnpm] icon=pnpm
-pnpm add markdown-it-docu-press
+pnpm add markdown-it-docu-press@^2.2.0
 ```
 :::
 ~~~~
 
 ::: code-group
 ```bash [npm] icon=npm
-npm install markdown-it-docu-press
+npm install markdown-it-docu-press@^2.2.0
 ```
 
 ```bash [pnpm] icon=pnpm
-pnpm add markdown-it-docu-press
+pnpm add markdown-it-docu-press@^2.2.0
 ```
 :::
 

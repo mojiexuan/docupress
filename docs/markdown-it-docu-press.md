@@ -1,6 +1,6 @@
 ---
 title: markdown-it-docu-press
-description: 用一个 TypeScript 引擎渲染文章、显示 AI 流式回复、加载聊天记录。选择适合你的接入方式。
+description: 用 TypeScript 渲染 Markdown 文章、显示 AI 流式回复、加载聊天记录，或导出 HTML、PDF、Word 和 PNG 长图。
 ---
 
 用 Markdown 写文章、做编辑器预览或显示 AI 回复，都可以复用同一个渲染引擎。核心支持浏览器和 Node.js，页面布局和组件由你的应用控制。
@@ -10,19 +10,21 @@ description: 用一个 TypeScript 引擎渲染文章、显示 AI 流式回复、
 - [已有完整正文](/engine/basic)时，用 `md.render()` 把文章或消息一次转成 HTML。
 - [边接收边显示](/engine/stream)时，用 `md.createStream()` 合并分片，保留已渲染的节点。
 - 要[让文字逐字出现](/engine/typewriter)，用 `createTypewriter()` 平滑播放分批到达的 AI 回复。
+- 要把文章或完整回复[保存为文件](/engine/export)，用 `createExporter()` 生成可下载的文档。
 
 ## 安装与使用 {#使用方式}
 
 在应用目录安装引擎。DocuPress 2.0 建站时直接使用完整引擎，写文章可以跳过安装，直接看[建站快速开始](/started)和 [Markdown 扩展](/markdown)。
 
 ```bash
-npm install markdown-it-docu-press@^2.1.0
+npm install markdown-it-docu-press@^2.2.0
 ```
 
-| 选择入口 | 适用场景 | 获取正文 |
+| 选择入口 | 适用场景 | 调用示例 |
 | --- | --- | --- |
 | [完整渲染](/engine/full) · `/full` | 复用站点的 Shiki 代码高亮、KaTeX 公式、ECharts、PlantUML、接口文档、目录和脚注等扩展 | `await md.render(source)` |
 | [轻量渲染](/engine/basic) · 主入口 | 同步生成 HTML、处理 Token、逐字淡入。内置表格、删除线和五种提示与折叠容器 | `md.render(source)` |
+| [文档导出](/engine/export) · `/export` | 从同一份 Markdown 导出独立 HTML、PDF、可编辑的 Word 或 PNG 长图 | `await createExporter().parse(source).toHTML()` |
 
 例如，用完整引擎同时生成正文和目录，无需再安装写作插件。
 
@@ -66,6 +68,7 @@ await writer.end();
 | 让用户连续追问、停止生成或翻阅旧消息 | [多轮对话](/engine/chat) · [历史消息](/engine/history) |
 | 配置主题、折叠卡片或代码预览 | [样式与主题](/engine/styles) · [自定义组件](/engine/components) |
 | 渲染带目录、公式和图表的文章 | [完整渲染](/engine/full) |
+| 把文章或 AI 回复导出为文件 | [HTML、PDF、Word 和 PNG 示例](/engine/export) |
 | 读取 YAML、制作编辑器预览、自定义图表 | [插件扩展](/engine/plugins) |
 | 查询类型、性能或升级方法 | [API 参考](/engine/api) · [性能与优化](/engine/performance) · [1.x 迁移](/engine/migration) |
 

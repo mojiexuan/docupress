@@ -9,9 +9,10 @@ Use [full rendering](/en/engine/full) for the entire set of DocuPress authoring 
 | --- | --- | --- |
 | `markdown-it-docu-press` | `createMarkdown` creates a lightweight engine | See [installation and usage](/en/markdown-it-docu-press#install) |
 | `markdown-it-docu-press/full` | `createFullMarkdown` renders an article and an outline with highlighting, math, and charts | See [full rendering](/en/engine/full) |
+| `markdown-it-docu-press/export` | `createExporter` generates HTML, PDF, Word, and PNG files | See [document export](/en/engine/export) for per-format requirements |
 | `markdown-it-docu-press/full.css` | Styles for the full engine | Add the `dp-markdown` class to the container |
-| `markdown-it-docu-press/frontmatter` | `parseYaml` separates YAML from the body | Install `yaml` |
-| `markdown-it-docu-press/editor` | `renderDocument` and `renderWriting` generate [previews and source marks](#editor) | Install `yaml` |
+| `markdown-it-docu-press/frontmatter` | `parseYaml` separates YAML from the body | Default installation includes `yaml` |
+| `markdown-it-docu-press/editor` | `renderDocument` and `renderWriting` generate [previews and source marks](#editor) | Default installation includes `yaml` |
 | `markdown-it-docu-press/apidoc` | `apiDocPlugin` parses API documentation directives | Register with `parser.use` |
 | `markdown-it-docu-press/chart` | `chartPlugin` reads JSON5 chart options | Supply a synchronous `render` callback |
 | `markdown-it-docu-press/dom` | `createDomSink` applies stream updates to an element. `mountCodeBlocks` activates tabs and copy controls | See [streaming](/en/engine/stream) and [full rendering](/en/engine/full#browser) |
@@ -24,7 +25,7 @@ Use [full rendering](/en/engine/full) for the entire set of DocuPress authoring 
 In a Vite TypeScript project, install the task list and math plugins. The `katex` package supplies the styles and fonts for equations.
 
 ```sh
-npm install markdown-it-docu-press@2 @mdit/plugin-tasklist @mdit/plugin-katex katex
+npm install markdown-it-docu-press@^2.2.0 @mdit/plugin-tasklist @mdit/plugin-katex katex
 ```
 
 Keep `<div id="app"></div>` in the HTML and put the following code in `src/main.ts`.
@@ -51,7 +52,7 @@ For other features, see the [extension migration table](/en/engine/migration#ext
 
 ## Separate YAML from the body {#yaml}
 
-The YAML section between delimiters at the top of a document is called front matter. Install the optional dependency in your application.
+The YAML section between delimiters at the top of a document is called front matter. The default installation includes `yaml`. If you skipped optional dependencies and only need the YAML parser, install it separately.
 
 ```bash
 npm install yaml@^2.9.1
@@ -78,7 +79,7 @@ console.log(html);  // <p>Install the <strong>dependencies</strong>.</p>
 
 ## Editor previews and source marks {#editor}
 
-The `/editor` entry point processes a complete document in a browser, a Web Worker, or Node.js. It checks for front matter, so install [the YAML dependency](#yaml) even if your documents contain no YAML.
+The `/editor` entry point processes a complete document in a browser, a Web Worker, or Node.js. It checks for front matter and needs [the YAML parser](#yaml) even if your documents contain no YAML.
 
 ```ts
 import {

@@ -77,6 +77,8 @@ app:
           link: /engine/basic
         - name: 完整渲染
           link: /engine/full
+        - name: 导出文档
+          link: /engine/export
         - name: AI 流式渲染
           link: /engine/stream
         - name: 逐字淡入
@@ -185,6 +187,8 @@ app:
               link: /engine/basic
             - name: Full rendering
               link: /engine/full
+            - name: Export documents
+              link: /engine/export
             - name: Streaming AI responses
               link: /engine/stream
             - name: Character fade-in

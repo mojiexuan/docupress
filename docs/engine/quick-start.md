@@ -19,22 +19,22 @@ cd docupress-demo
 ::: code-group
 
 ```bash [npm] icon=npm
-npm install markdown-it-docu-press@^2.1.0
+npm install markdown-it-docu-press@^2.2.0
 npm run dev
 ```
 
 ```bash [pnpm] icon=pnpm
-pnpm add markdown-it-docu-press@^2.1.0
+pnpm add markdown-it-docu-press@^2.2.0
 pnpm dev
 ```
 
 ```bash [yarn] icon=yarn
-yarn add markdown-it-docu-press@^2.1.0
+yarn add markdown-it-docu-press@^2.2.0
 yarn dev
 ```
 
 ```bash [bun] icon=bun
-bun add markdown-it-docu-press@^2.1.0
+bun add markdown-it-docu-press@^2.2.0
 bun run dev
 ```
 
@@ -83,3 +83,4 @@ await writer.end();
 - 响应类型为 `text/event-stream`，使用 [SSE 流式请求](/engine/sse)。
 - 想加入停止、追问和历史记录，查看 [AI 多轮对话](/engine/chat)。
 - 想要分片到达后直接显示，使用[无动画流式渲染](/engine/stream)。
+- 回复结束后，用完整的 Markdown [导出 HTML、PDF、Word 或 PNG](/engine/export)。

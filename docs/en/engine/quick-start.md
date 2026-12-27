@@ -19,22 +19,22 @@ In the project root, install the engine and start the development server. Open t
 ::: code-group
 
 ```bash [npm] icon=npm
-npm install markdown-it-docu-press@^2.1.0
+npm install markdown-it-docu-press@^2.2.0
 npm run dev
 ```
 
 ```bash [pnpm] icon=pnpm
-pnpm add markdown-it-docu-press@^2.1.0
+pnpm add markdown-it-docu-press@^2.2.0
 pnpm dev
 ```
 
 ```bash [yarn] icon=yarn
-yarn add markdown-it-docu-press@^2.1.0
+yarn add markdown-it-docu-press@^2.2.0
 yarn dev
 ```
 
 ```bash [bun] icon=bun
-bun add markdown-it-docu-press@^2.1.0
+bun add markdown-it-docu-press@^2.2.0
 bun run dev
 ```
 
@@ -83,3 +83,4 @@ Pass only **new text** on each call. `end()` waits for the last character to app
 - [Read an SSE stream](/en/engine/sse) if the response uses `text/event-stream`.
 - [Build a multi-turn chat](/en/engine/chat) to stop generation, ask follow-up questions, and keep a message history.
 - [Stream without animation](/en/engine/stream) to show chunks as soon as they arrive.
+- [Export the final Markdown](/en/engine/export) to HTML, PDF, Word, or PNG once the reply is complete.

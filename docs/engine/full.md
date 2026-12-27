@@ -3,14 +3,14 @@ title: 完整渲染
 description: 用 createFullMarkdown 在自己的应用中复用 DocuPress 的代码高亮、公式、图表、接口文档和目录，或在流式预览结束后一次渲染全文。
 ---
 
-DocuPress 2.0 构建文章时直接使用 `markdown-it-docu-press` 2.1 的 `/full` 入口。你也可以在应用中渲染同一篇文章，无需逐个安装、注册写作插件。只需要同步生成基础 HTML 或处理 Token 时，用[轻量入口](/engine/basic)即可。
+DocuPress 2.0 构建文章时直接使用 `markdown-it-docu-press` 2.2.0 的 `/full` 入口。你也可以在应用中渲染同一篇文章，无需逐个安装、注册写作插件。只需要同步生成基础 HTML 或处理 Token 时，用[轻量入口](/engine/basic)即可。
 
 ## 在浏览器显示正文 {#browser}
 
 使用 Node.js 22.12.0 或更高版本，在应用目录安装引擎。默认安装会带上完整渲染所需的依赖，请保留 npm 的可选依赖。已有 DocuPress 站点可以直接使用 [Markdown 扩展](/markdown)，跳过安装和接入步骤。
 
 ```bash
-npm install markdown-it-docu-press@^2.1.0
+npm install markdown-it-docu-press@^2.2.0
 ```
 
 在 [Vite 原生 TypeScript 项目](/engine/quick-start)中保留 `<div id="app"></div>`，用下面的代码替换 `src/main.ts`。
@@ -51,6 +51,8 @@ console.log(outline);
 `content` 是带标题锚点的正文 HTML，`outline` 是单独的目录 HTML。需要在正文里插入目录时，直接在源文档中单独写一行 `[TOC]`。需要正文和侧栏目录时只调用一次 `renderPage()` 即可。
 
 DocuPress 先[分离 YAML 和正文](/engine/plugins#分离-yaml-和正文)，渲染时按部署方式转换站内链接，再把 `content` 和 `outline` 分别交给主题的 `page.content` 和 `page.outlineHtml`。页面布局、导航和资源复制由[站点构建器](/guide/api)负责。
+
+需要把文章保存成文件时，用 `createExporter({ engine: md })` 复用这个实例。参见[导出 HTML、PDF、Word 和 PNG](/engine/export)。
 
 ## 在高亮前修改 Token {#tokens}
 

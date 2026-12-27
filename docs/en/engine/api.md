@@ -22,6 +22,21 @@ Import `createFullMarkdown` from `markdown-it-docu-press/full`. For complete exa
 - `FullStreamOptions` accepts `debounceMs`, `maxWaitMs`, `onUpdate`, and `onError`. The methods `push(delta)`, `flush()`, and `dispose()` are synchronous. `end(delta?)` returns a `Promise<string>`. Use `await` to get the final HTML and catch rendering errors.
 - `onUpdate` receives a `StreamUpdate`, described below. The final render can replace the entire preview. If you call `dispose()` before it completes, `end()` resolves to an empty string and the view skips the final update.
 
+## Document export {#export}
+
+Import `createExporter` from `markdown-it-docu-press/export`. The synchronous `parse(source)` method returns a document. Rendering begins when you request the first output. Call multiple methods on the same document to reuse its rendered content and resolved images.
+
+| Method | Returns | Purpose |
+| --- | --- | --- |
+| `createExporter(options?)` | `Exporter` | Configure an exporter. It uses the full engine by default |
+| `exporter.parse(source)` | `ExportDocument` | Accept the complete Markdown string |
+| `doc.toHTML()` | `Promise<string>` | Generate a standalone HTML page with styles |
+| `doc.toPDF()` | `Promise<Uint8Array>` | Paginate the document using the paper size and margins |
+| `doc.toDOCX()` | `Promise<Uint8Array>` | Generate an editable Word document |
+| `doc.toPNG()` | `Promise<Uint8Array>` | Capture a full-length image at the chosen width and scale |
+
+Pass either `engine` to reuse an existing instance or `full` to configure a new full engine. Node.js uses Chromium by default for PDF and PNG. In a browser, supply the corresponding print or capture method through `adapter`. See the [document export examples](/en/engine/export).
+
 ## Core methods
 
 The main entry point exposes `createMarkdown(options?: MarkdownOptions): MarkdownEngine`, which creates a lightweight engine synchronously.
@@ -44,6 +59,7 @@ The main entry point exposes `createMarkdown(options?: MarkdownOptions): Markdow
 | Main entry point for streaming | `MarkdownStream`, `StreamOptions`, `StreamUpdate`, `HtmlPatch`, `BlockPatch` |
 | Main entry point for components and fences | `Component`, `ComponentContext`, `FenceRenderer`, `FenceContext` |
 | `markdown-it-docu-press/full` | `FullMarkdownEngine`, `FullMarkdownOptions`, `RenderPageOptions`, `RenderedPage`, `FullMarkdownStream`, `FullStreamOptions` |
+| `markdown-it-docu-press/export` | `Exporter`, `ExportOptions`, `ExportDocument`, `PageLayout`, `ImageResource`, `BrowserAdapter`, `BrowserRenderOptions` |
 | `markdown-it-docu-press/dom` | `CodeControlOptions` |
 | `markdown-it-docu-press/typewriter` | `Typewriter`, `TypewriterOptions` |
 | `markdown-it-docu-press/history` | `HistoryRenderer`, `HistoryMessage`, `RenderedMessage` |

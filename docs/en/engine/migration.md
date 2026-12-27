@@ -1,17 +1,19 @@
 ---
-title: Migrate from 1.x to 2.1
+title: Migrate from 1.x to 2.2.0
 description: Replace singleton access, front matter parsing, and template calls while preserving your existing article preview.
 ---
 
 Locate the parts of your project that parse YAML, render the article body, and build the surrounding page. After upgrading, use an independent engine instance for the article and keep the layout in your application.
 
-To keep the site’s writing extensions, use [`createFullMarkdown()`](/en/engine/full). The preview example below also reads YAML front matter. Install just the main package if you only need the article body.
+To keep the site’s writing extensions, use [`createFullMarkdown()`](/en/engine/full). The default installation includes the YAML parser used in the article preview below.
 
 ```bash
-npm install markdown-it-docu-press@^2.1.0 yaml@^2.9.1
+npm install markdown-it-docu-press@^2.2.0
 ```
 
-## Map the old API to 2.1 {#migrate}
+If you already use 2.x, keep your rendering code and import `createExporter` from `markdown-it-docu-press/export` wherever you need to [export a document](/en/engine/export). Pass `{ engine: md }` to reuse your existing rendering rules.
+
+## Map the old API to 2.2.0 {#migrate}
 
 The 1.x API combined singleton state, YAML, Markdown, and template rendering in one object. Look for a sequence like this in your project.
 
@@ -29,10 +31,10 @@ docuPress.renderTemplate("{{ content | safe }}", { ...data, content: body });
 
 In 1.1.1, the second argument controls whether to add the article wrapper. Use `parseMd(content)` for the body alone. In 1.0.6, the second argument was the page configuration, as in `parseMd(content, data)`.
 
-| Old call or behavior | Replacement in 2.1 |
+| Old call or behavior | Replacement in 2.2.0 |
 | --- | --- |
 | `new DocuPress(config)`, `getInstance(config)`, `setConfig(config)` | Create a full engine with `await createFullMarkdown(options)` or a lightweight one with `createMarkdown(options)` |
-| `docuPress.parseYaml(markdown)` | Import `parseYaml` from `/frontmatter` and install `yaml` |
+| `docuPress.parseYaml(markdown)` | Import `parseYaml` from `/frontmatter` |
 | `await docuPress.parseMd(content, false, data)` | Use `await md.render(content)` with the full engine or `md.render(content)` with the lightweight engine |
 | `await docuPress.parseMd(content, true, data)` | Use `await md.renderPage(content)` to generate the body and outline. Supply the title, footer, and layout in the application or site theme |
 | `render(templatePath, data)`, `renderTemplate(templateString, data)` | Render the page in your application or use DocuPress TypeScript theme components |

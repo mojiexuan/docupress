@@ -1,6 +1,6 @@
 ---
 title: markdown-it-docu-press
-description: Choose the right TypeScript API for full articles, streaming AI replies, and message history.
+description: Render articles, stream AI replies, browse message history, and export Markdown to HTML, PDF, Word, or PNG with TypeScript.
 ---
 
 Use one engine to publish articles, preview edits, or stream AI replies. The core runs in browsers and Node.js. Your application controls the layout and components.
@@ -10,19 +10,21 @@ Use one engine to publish articles, preview edits, or stream AI replies. The cor
 - [Render a complete document](/en/engine/basic) with `md.render()`.
 - [Render as chunks arrive](/en/engine/stream) with `md.createStream()`, which batches chunks and reuses existing nodes.
 - [Fade in each character](/en/engine/typewriter) with `createTypewriter()` to smooth out bursts of text from an AI service.
+- [Save an article or a finished reply](/en/engine/export) with `createExporter()`.
 
 ## Installation and usage {#install}
 
 Install the engine in your application directory. DocuPress 2.0 already uses the full engine. If you are writing for a DocuPress site, skip installation and go to [Getting started](/en/started) or [Markdown extensions](/en/markdown).
 
 ```bash
-npm install markdown-it-docu-press@^2.1.0
+npm install markdown-it-docu-press@^2.2.0
 ```
 
-| Entry point | When to use it | Render |
+| Entry point | When to use it | Example |
 | --- | --- | --- |
 | [Full rendering](/en/engine/full) · `/full` | Articles with Shiki, KaTeX, ECharts, PlantUML, API documentation, a table of contents, or footnotes | `await md.render(source)` |
 | [Lightweight rendering](/en/engine/basic) · main entry point | Synchronous HTML, tokens, and character fade-in. Includes tables, strikethrough, and five built-in callout and disclosure containers | `md.render(source)` |
+| [Document export](/en/engine/export) · `/export` | Standalone HTML, PDF, editable Word documents, or full-length PNG images from the same Markdown | `await createExporter().parse(source).toHTML()` |
 
 The full engine generates the article and outline together without installing extra authoring plugins.
 
@@ -66,6 +68,7 @@ For an existing article, use `target.innerHTML = md.render(source)`. For another
 | Ask follow-up questions, stop generation, or browse older messages | [Multi-turn chat](/en/engine/chat) · [Message history](/en/engine/history) |
 | Configure a theme, disclosure panel, or code preview | [Styles and themes](/en/engine/styles) · [Custom components](/en/engine/components) |
 | Render articles with an outline, math, and charts | [Full rendering](/en/engine/full) |
+| Save an article or AI reply as a file | [HTML, PDF, Word, and PNG examples](/en/engine/export) |
 | Read YAML, preview edits, or customize charts | [Plugins](/en/engine/plugins) |
 | Look up types, performance, or migration steps | [API reference](/en/engine/api) · [Performance](/en/engine/performance) · [Migrating from 1.x](/en/engine/migration) |
 

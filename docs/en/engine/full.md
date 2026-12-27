@@ -3,14 +3,14 @@ title: Full rendering
 description: Use createFullMarkdown for highlighted code, math, charts, API documentation, and an outline. Render once at the end of a streaming preview.
 ---
 
-DocuPress 2.0 builds articles with the `/full` entry point of `markdown-it-docu-press` 2.1. Use it in your application to render the same articles without installing and registering each writing plugin separately. For synchronous basic HTML or token processing, use [the lightweight engine](/en/engine/basic).
+DocuPress 2.0 builds articles with the `/full` entry point of `markdown-it-docu-press` 2.2.0. Use it in your application to render the same articles without installing and registering each writing plugin separately. For synchronous basic HTML or token processing, use [the lightweight engine](/en/engine/basic).
 
 ## Render in a browser {#browser}
 
 Use Node.js 22.12.0 or later. Install the engine in your project directory and keep npm’s optional dependencies enabled. The default installation includes the dependencies for full rendering. On an existing DocuPress site you can skip the setup and use [Markdown extensions](/en/markdown) directly.
 
 ```bash
-npm install markdown-it-docu-press@^2.1.0
+npm install markdown-it-docu-press@^2.2.0
 ```
 
 In a [Vite project with plain TypeScript](/en/engine/quick-start), keep `<div id="app"></div>` and replace `src/main.ts` with this example.
@@ -53,6 +53,8 @@ console.log(outline);
 `content` contains the article HTML with heading anchors. `outline` contains a separate HTML table of contents. To insert a table of contents in the article itself, put `[TOC]` alone on a line in the source. A single call to `renderPage()` supplies both the article and the sidebar outline.
 
 DocuPress [separates the YAML front matter from the body](/en/engine/plugins#yaml), rewrites internal links for the deployment mode, and passes `content` and `outline` to the theme as `page.content` and `page.outlineHtml`. The [site builder](/en/guide/api) handles layout, navigation, and asset copying.
+
+To export the article as a file, pass the same instance to `createExporter({ engine: md })`. The [document export guide](/en/engine/export) covers HTML, PDF, Word, and PNG.
 
 ## Edit tokens before highlighting {#tokens}
 
