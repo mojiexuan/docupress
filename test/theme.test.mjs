@@ -1,0 +1,234 @@
+import assert from "node:assert/strict";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { pathToFileURL } from "node:url";
+import { runInNewContext } from "node:vm";
+import { SAXParser } from "parse5-sax-parser";
+import { defaultTheme, defineTheme, renderTheme, escapeHtml, build } from "../dist/esm/index.js";
+import { renderMarkdown } from "../dist/esm/services/markdown.js";
+
+function context(page) {
+  return {
+    page: { url: "/guide", ...page },
+    mode: "static",
+    resolveUrl: url => "/docs" + url,
+    styles: ["/docs/assets/site.css"],
+    scripts: [],
+  };
+}
+
+const navigation = {
+  menu: { label: "菜单" },
+  sidebar: [{ name: "文档", items: [{ name: "指南", link: "/guide" }] }],
+  outline: { label: "目录" },
+  outlineHtml: '<nav><a href="#intro">介绍</a></nav>',
+};
+
+test("交付的文章样式保留行内公式、正文高度和 960px 起的固定侧栏布局", async () => {
+  const css = await readFile(new URL("../dist/theme/article.css", import.meta.url), "utf8");
+  assert.doesNotMatch(css, /\.katex-html[^{]*\{[^}]*display:\s*none/);
+  const container = css.match(/\.article-container\s*\{([^}]+)\}/)[1];
+  assert.doesNotMatch(container, /position:\s*(absolute|fixed)|\bheight:\s*[^;]*vh/);
+  const tablet = css.split("(min-width: 960px)")[1].split("(min-width: 1200px)")[0];
+  assert.match(tablet, /\.article-container-menu\s*\{[^}]*display:\s*none/);
+  const aside = tablet.match(/\.article-container-aside\s*\{([^}]+)\}/)[1];
+  assert.match(aside, /top:\s*var\(--jxt-header-height\)/);
+  assert.match(aside, /bottom:\s*0/);
+  assert.doesNotMatch(aside, /height:\s*100vh/);
+});
+
+test("禁用、无内容或替换为空的导航不留下空面板和无效按钮", async () => {
+  const disabled = renderTheme(context({ ...navigation, operates: [], outline: { label: "" } }));
+  assert.doesNotMatch(disabled, /dp-more|mjx-header-operate|dp-outline|article-outline-content/);
+  assert.match(disabled, /aria-controls="dp-sidebar"/);
+
+  const { outline } = await renderMarkdown("没有标题的文章");
+  const empty = renderTheme(context({ ...navigation, sidebar: [], outlineHtml: outline }));
+  assert.doesNotMatch(empty, /<menu\b|data-dp-toggle|article-container-aside|article-outline-content/);
+  const replaced = renderTheme(context(navigation), { sidebar: () => "", outline: () => "" });
+  assert.doesNotMatch(replaced, /<menu\b|data-dp-toggle/);
+
+  const onlyOutline = renderTheme(context({ ...navigation, menu: { label: " " } }));
+  assert.doesNotMatch(onlyOutline, /aria-controls="dp-sidebar"/);
+  assert.match(onlyOutline, /aria-controls="dp-outline"/);
+});
+
+test("保留同名正文锚点，所有按钮和主题开关都指向各自唯一的控件", async () => {
+  const ids = ["dp-outline", "dp-outline-1", "dp-sidebar", "dp-more", "theme-switch", "theme-switch-mobile"];
+  const { content, outline } = await renderMarkdown(ids.map(id => "## " + id).join("\n\n"));
+  const page = context({
+    ...navigation, content: content + "<p id='dp&#45;more-1'>保留</p>", outlineHtml: outline,
+    operates: [{ name: "theme" }, { name: "theme" }],
+  });
+  const html = renderTheme(page);
+  const tags = [];
+  const parser = new SAXParser();
+  parser.on("startTag", ({ tagName, attrs }) => {
+    tags.push({ tagName, ...Object.fromEntries(attrs.map(({ name, value }) => [name, value])) });
+  });
+  parser.end(html);
+  const withId = tags.filter(tag => tag.id);
+  const byId = new Map(withId.map(tag => [tag.id, tag]));
+  assert.equal(byId.size, withId.length);
+  assert.deepEqual(tags.filter(tag => tag.tagName === "h2" && tag.id).map(tag => tag.id), ids);
+  assert.deepEqual(tags.filter(tag => tag.class === "article-outline-link").map(tag => tag.href), ids.map(id => "#" + id));
+  const buttons = tags.filter(tag => "data-dp-toggle" in tag);
+  assert.deepEqual(buttons.map(tag => byId.get(tag["aria-controls"])?.class),
+    ["mjx-header-operate-more-menu", "article-container-aside", "article-outline-content"]);
+  const labels = tags.filter(tag => tag.class === "mjx-theme-switch");
+  assert.equal(labels.length, 4);
+  assert.deepEqual(labels.map(tag => tag.for), tags.filter(tag => tag.type === "checkbox").map(tag => tag.id));
+  assert.equal(renderTheme(page), html);
+
+  const custom = renderTheme(page, { sidebar: () => "<aside id='dp-sidebar'>自定义</aside>" });
+  const target = custom.match(/<aside id="([^"]+)">自定义/)[1];
+  assert.notEqual(target, "dp-sidebar");
+  assert.ok(custom.includes('aria-controls="' + target + '"'));
+  assert.ok(custom.includes(content));
+});
+
+test("目录指示条跟随阅读位置，支持面板重名、编码标题、隐藏层级和页尾锚点", async () => {
+  // 运行实际交付的经典脚本，只模拟视口、标题与目录行的几何信息。
+  const script = await readFile(new URL("../dist/theme/client.js", import.meta.url), "utf8");
+  const events = {};
+  const viewport = {
+    innerHeight: 500, scrollY: 0,
+    addEventListener(name, handler) { events[name] = handler; },
+  };
+  const location = { hash: "" };
+  let frame, center, lineHeight = 29;
+  const ids = ["%E5%AE%89%E8%A3%85", "dp-outline", "hidden", "build", "end"];
+  const headings = new Map(ids.map((id, i) => [id, {
+    getClientRects: () => [{}],
+    getBoundingClientRect: () => ({ top: [180, 420, 620, 1100, 1260][i] - viewport.scrollY }),
+  }]));
+  const links = ids.map((id, i) => ({
+    hash: "#" + id,
+    getAttribute(name) { return name === "href" ? this.hash : this[name]; },
+    setAttribute(name, value) { this[name] = value; },
+    removeAttribute(name) { delete this[name]; },
+    getClientRects: () => i === 2 ? [] : [{}],
+    getBoundingClientRect() {
+      const top = 120 + (i > 2 ? i - 1 : i) * lineHeight;
+      return { top, bottom: top + lineHeight, height: lineHeight };
+    },
+  }));
+  const nav = {
+    querySelectorAll: () => links,
+    getBoundingClientRect: () => ({ top: 120 }),
+    style: { setProperty(name, value) { if (name === "--dp-outline-center") center = value; } },
+  };
+  const panel = {
+    querySelector: () => nav,
+    getBoundingClientRect: () => ({ top: 72, bottom: 500, height: 428 }),
+  };
+  const document = {
+    documentElement: { dataset: {}, scrollHeight: 1500 },
+    querySelectorAll: () => [],
+    querySelector: selector => selector === ".article-content" ? { contains: el => el !== panel } :
+      { getAttribute: name => name === "aria-controls" ? "dp-outline-1" : null },
+    getElementById: id => id === "dp-outline-1" ? panel : headings.get(id),
+    addEventListener() {},
+  };
+  runInNewContext(script, {
+    window: viewport, document, location, matchMedia: () => ({ matches: true }),
+    getComputedStyle: () => ({ scrollMarginTop: "88px" }),
+    ResizeObserver: class { observe() {} },
+    requestAnimationFrame(callback) { frame = callback; },
+  });
+
+  function check(event, y, expected, position) {
+    viewport.scrollY = y;
+    events[event]();
+    frame();
+    assert.deepEqual(links.filter(a => a["aria-current"] === "location").map(a => a.hash), [expected]);
+    assert.equal(center, position + "px");
+  }
+  check("scroll", 0, "#" + ids[0], 14.5);
+  check("scroll", 332, "#dp-outline", 43.5);
+  check("scroll", 630, "#dp-outline", 43.5);
+  check("scroll", 1000, "#end", 101.5);
+  location.hash = "#build";
+  check("hashchange", 1000, "#build", 72.5);
+  lineHeight = 32;
+  check("resize", 1000, "#build", 80);
+  check("scroll", 0, "#" + ids[0], 16);
+});
+
+test("主题可复用默认布局和文章组件，局部覆盖不影响其他页面", () => {
+  const ctx = context({ ...navigation, title: "指南", content: "<p>正文</p>" });
+  const original = renderTheme(ctx);
+  const custom = defineTheme({
+    header: ({ page }) => "<header>" + escapeHtml(page.title) + "</header>",
+    article: (context, theme) => "<section>" + defaultTheme.article(context, theme) + "</section>",
+    sidebar: () => "<aside>自定义目录</aside>",
+  });
+  const html = renderTheme(ctx, custom);
+  assert.match(html, /<header>指南<\/header>/);
+  assert.match(html, /<section><div class="article-container">\s*<aside>自定义目录<\/aside>/);
+  assert.match(html, /<h1>指南<\/h1>\s*<p>正文<\/p>/);
+  assert.ok(!html.includes("article-container-aside"));
+  assert.ok(!html.includes('aria-controls="dp-sidebar"'));
+  assert.ok(original.includes("article-container-aside"));
+  assert.equal(renderTheme(ctx), original);
+  const home = renderTheme(context({ url: "/" }), { home: () => "<h1>起点</h1>" });
+  assert.match(home, /<main class="mjx-main"><h1>起点<\/h1><\/main>/);
+});
+
+test("页面变量与链接属性经过转义，正文和大纲保留已渲染的 HTML", () => {
+  assert.equal(escapeHtml("<'&\">"), "&lt;&#39;&amp;&quot;&gt;");
+  const html = renderTheme(context({
+    name: "A & B",
+    title: "<图文>",
+    description: '" onload="bad',
+    operates: [
+      { name: "A & B", link: "/a?b=1&c=2", blank: true },
+      { name: "不安全链接", link: "JaVa\nScript:alert(1)" },
+    ],
+    content: "<p>保留 <em>强调</em></p>",
+    outline: { label: "目录" },
+    outlineHtml: '<nav><a href="#a">第一节</a></nav>',
+  }));
+  assert.match(html, /<title>A &amp; B<\/title>/);
+  assert.match(html, /<h1>&lt;图文&gt;<\/h1>/);
+  assert.ok(html.includes('content="&quot; onload=&quot;bad"'));
+  assert.ok(html.includes('href="/docs/a?b=1&amp;c=2"'));
+  assert.ok(html.includes('href="/docs/assets/site.css"'));
+  assert.ok(!html.includes("alert(1)"));
+  assert.ok(html.includes("<p>保留 <em>强调</em></p>"));
+  assert.ok(html.includes('<nav><a href="#a">第一节</a></nav>'));
+});
+
+test("便携构建同时加载主题组件、站点样式文件和程序传入的样式", async t => {
+  const dir = await mkdtemp(join(tmpdir(), "docupress-theme-"));
+  t.after(() => rm(dir, { recursive: true, force: true, maxRetries: 3 }));
+  const config = join(dir, ".docupress");
+  await mkdir(config);
+  await writeFile(join(dir, "index.md"), "---\ntitle: 自定义 & 主题\n---\n");
+  await writeFile(join(config, "theme.css"), ".brand { --from-file: 1; }");
+
+  await build(dir, {
+    mode: "portable",
+    theme: defineTheme({
+      header: ({ mode, page }) => '<header class="brand">' + mode + " · " + escapeHtml(page.title) + "</header>",
+    }),
+    css: ".brand { --from-options: 2; }",
+  });
+
+  const page = join(config, "dist", "index.html");
+  const html = await readFile(page, "utf8");
+  assert.ok(html.includes('<header class="brand">portable · 自定义 &amp; 主题</header>'));
+  assert.ok(!html.includes("--from-file") && !html.includes("--from-options"));
+
+  // 仅读取页面实际引用的外部样式，未引用的构建产物不能使本测试通过。
+  const styles = [];
+  for (const [, href] of html.matchAll(/<link\b[^>]*\bhref="([^"]+\.css)(?:[?#][^"]*)?"/g)) {
+    assert.match(href, /^(?:\.\/)?assets\//);
+    styles.push(await readFile(new URL(href, pathToFileURL(page)), "utf8"));
+  }
+  const css = styles.join("\n");
+  assert.ok(/--from-file:\s*1/.test(css), "缺少 .docupress/theme.css");
+  assert.ok(/--from-options:\s*2/.test(css), "缺少 build 的 css 选项");
+});

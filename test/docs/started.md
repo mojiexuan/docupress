@@ -28,27 +28,14 @@ sidebar:
 ### 安装向导
 
 ```sh
-npm create docu@latest
+npm create docu@latest my-docs
 ```
 
-会询问以下简单几个问题：
+依赖自动安装完成后，将 Markdown 文件放进 `my-docs/docs/`，然后构建。
 
 ```shell
-? 请输入项目名称:
-? 包名 (name):
-? 版本 (version):
-? 描述 (description):
-? 入口文件 (main):
-? 关键字 (keywords):
-? 作者 (author):
-```
-
-创建完成后
-
-```shell
-cd <project-name>
-npm install
-npm run dev
+cd my-docs
+npm run build
 ```
 
 ```python {1-2}

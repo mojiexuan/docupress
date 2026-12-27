@@ -5,8 +5,8 @@ actions:
       link: "/what"
     - name: "快速开始"
       link: "/started"
-    - name: "码界轩"
-      link: "https://chenjiabao.com"
+    - name: "GitHub"
+      link: "https://github.com/mojiexuan/docupress"
       blank: true
 features:
   - icon: "🌐"
