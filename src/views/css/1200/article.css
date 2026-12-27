@@ -10,11 +10,3 @@ body:has(.article-container-aside) {
 .article-container-aside {
   padding-left: 100px;
 }
-
-.chart-pc{
-  display: block;
-}
-
-.chart-mobile{
-  display: none;
-}

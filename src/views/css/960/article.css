@@ -64,11 +64,3 @@ body:has(.article-outline-content) {
   box-sizing: border-box;
   scroll-behavior: smooth;
 }
-
-.chart-pc{
-  display: none;
-}
-
-.chart-mobile{
-  display: block;
-}

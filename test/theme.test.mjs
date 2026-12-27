@@ -26,6 +26,43 @@ const navigation = {
   outlineHtml: '<nav><a href="#intro">介绍</a></nav>',
 };
 
+test("默认正文完整使用已安装引擎的样式，不重复定义代码和容器样式", async t => {
+  const dir = await mkdtemp(join(tmpdir(), "docupress-default-"));
+  t.after(() => rm(dir, { recursive: true, force: true, maxRetries: 3 }));
+  await writeFile(join(dir, "article.md"), "# 测试\n\n正文");
+  await build(dir);
+  const dist = join(dir, ".docupress/dist");
+  const html = await readFile(join(dist, "article.html"), "utf8");
+  const href = html.match(/href="\/(assets\/markdown\.[a-f0-9]+\.css)"/)[1];
+  const theme = await readFile(new URL(import.meta.resolve("markdown-it-docu-press/theme.css")), "utf8");
+  const full = await readFile(new URL(import.meta.resolve("markdown-it-docu-press/full.css")), "utf8");
+  const markdown = await readFile(join(dist, href), "utf8");
+  assert.ok(markdown.startsWith(theme));
+  assert.equal(markdown.slice(theme.length).trim(), full.replace(/^@import .*$/gm, "").trim());
+  assert.doesNotMatch(markdown, /@import/);
+  const layout = await readFile(new URL("../dist/theme/article.css", import.meta.url), "utf8");
+  assert.doesNotMatch(layout, /\.shiki|\.custom-container|\.apidoc|\.article-content\s+(?:pre|code|p|table)\b/);
+});
+
+test("主题开关同步更新站点框架和引擎正文，兼容禁用本地存储的页面", async () => {
+  const script = await readFile(new URL("../dist/theme/client.js", import.meta.url), "utf8");
+  let change;
+  const toggle = { addEventListener(name, callback) { if (name === "change") change = callback; } };
+  const content = { dataset: {} };
+  const document = {
+    documentElement: { dataset: {} },
+    querySelectorAll: selector => selector.includes(".dp-markdown") ? [content] : [toggle],
+    querySelector: () => null, getElementById: () => null, addEventListener() {},
+  };
+  runInNewContext(script, { document, matchMedia: () => ({ matches: false }) });
+  assert.equal(document.documentElement.dataset.theme, "Dark");
+  assert.equal(content.dataset.theme, "dark");
+  toggle.checked = true;
+  change();
+  assert.equal(document.documentElement.dataset.theme, "Light");
+  assert.equal(content.dataset.theme, "light");
+});
+
 test("交付的文章样式保留行内公式、正文高度和 960px 起的固定侧栏布局", async () => {
   const css = await readFile(new URL("../dist/theme/article.css", import.meta.url), "utf8");
   assert.doesNotMatch(css, /\.katex-html[^{]*\{[^}]*display:\s*none/);
@@ -297,7 +334,7 @@ test("便携构建同时加载主题组件、站点样式文件和程序传入�
   t.after(() => rm(dir, { recursive: true, force: true, maxRetries: 3 }));
   const config = join(dir, ".docupress");
   await mkdir(config);
-  await writeFile(join(dir, "index.md"), "---\ntitle: 自定义 & 主题\n---\n");
+  await writeFile(join(dir, "index.md"), "---\ntitle: 自定义 & 主题\n---\n\n首页正文");
   await writeFile(join(config, "theme.css"), ".brand { --from-file: 1; }");
 
   await build(dir, {
@@ -310,6 +347,7 @@ test("便携构建同时加载主题组件、站点样式文件和程序传入�
 
   const page = join(config, "dist", "index.html");
   const html = await readFile(page, "utf8");
+  assert.match(html, /class="index-content-container dp-markdown"><p>首页正文<\/p>/);
   assert.ok(html.includes('<header class="brand">portable · 自定义 &amp; 主题</header>'));
   assert.ok(!html.includes("--from-file") && !html.includes("--from-options"));
 
@@ -320,6 +358,8 @@ test("便携构建同时加载主题组件、站点样式文件和程序传入�
     styles.push(await readFile(new URL(href, pathToFileURL(page)), "utf8"));
   }
   const css = styles.join("\n");
+  assert.ok(css.includes(".dp-markdown"));
+  assert.ok(css.indexOf("--dp-heading") >= 0 && css.indexOf("--dp-heading") < css.indexOf("--from-file"));
   assert.ok(/--from-file:\s*1/.test(css), "缺少 .docupress/theme.css");
   assert.ok(/--from-options:\s*2/.test(css), "缺少 build 的 css 选项");
 });

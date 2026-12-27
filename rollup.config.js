@@ -10,7 +10,7 @@ const dependencies = Object.keys(pkg.dependencies);
 const external = id => isBuiltin(id) ||
   dependencies.some(name => id === name || id.startsWith(name + "/"));
 
-// 两种模块格式共用一份静态资源。打包时按旧模板的层叠顺序合并响应式样式。
+// 两种模块格式共用一份静态资源。
 function buildTheme(client) {
   const dir = "dist/theme";
   rmSync(dir, { recursive: true, force: true });
@@ -23,9 +23,10 @@ function buildTheme(client) {
   }
   writeFileSync(dir + "/base.css", css("base") + "\n" + css("header", 640));
   writeFileSync(dir + "/home.css", css("index", 640, 960));
-  writeFileSync(dir + "/article.css", [css("article", 640, 960, 1200), css("code"), css("apidoc")].join("\n"));
+  writeFileSync(dir + "/article.css", css("article", 640, 960, 1200));
   writeFileSync(dir + "/client.js", client.replace(/^\/\/# sourceMappingURL=.*$/m, ""));
   cpSync("src/public", dir + "/public", { recursive: true });
+  cpSync("node_modules/markdown-it-docu-press/LICENSE", dir + "/public/licenses/markdown-it-docu-press.txt");
   // 只打包当前浏览器使用的 WOFF2 字体，同时保留 KaTeX 的许可文件。
   mkdirSync(dir + "/katex/fonts", { recursive: true });
   const math = readFileSync("node_modules/katex/dist/katex.min.css", "utf8")

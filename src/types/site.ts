@@ -129,6 +129,9 @@ export interface YamlIndexAction {
  * 首页特性
  */
 export interface YamlIndexFeature {
+  /** 可选的整张卡片链接，支持站点路由及外部地址。 */
+  link?: string;
+  blank?: boolean;
   // emoji
   icon?: string;
   // 名称

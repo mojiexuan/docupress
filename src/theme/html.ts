@@ -59,7 +59,7 @@ function safeUrl(value?: string): string {
   return scheme && !/^(https?|mailto|tel)$/i.test(scheme) ? "" : url;
 }
 
-export function resolve(context: ThemeContext, path?: string): string {
+export function resolve(context: Pick<ThemeContext, "resolveUrl">, path?: string): string {
   const url = safeUrl(path);
   return url ? safeUrl(context.resolveUrl(url)) : "";
 }

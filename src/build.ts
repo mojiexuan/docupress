@@ -68,6 +68,7 @@ export async function buildSite(root: string, options: BuildOptions, live: boole
       const data = await parse(page.input, page.link, config, resolveUrl, mode === "static" && config.app.geo !== false);
       discovery?.prepare(page, data, resolveUrl);
       const styles = [assets.base, page.link === "/" ? assets.home : assets.article];
+      if (page.link !== "/" || data.content) styles.push(assets.markdown);
       if (data.content?.includes('class="katex"')) {
         math ??= writeMathAssets(directory, mode);
         styles.push(math);

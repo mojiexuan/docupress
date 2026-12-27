@@ -126,6 +126,11 @@
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
+.mjx-theme-switch:has(input:focus-visible) {
+  outline: 2px solid var(--jxt-main-color);
+  outline-offset: 3px;
+}
+
 .mjx-theme-switch input {
   opacity: 0;
   width: 0;

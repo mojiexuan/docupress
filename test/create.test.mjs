@@ -54,6 +54,7 @@ test("初始化拒绝覆盖已有文件、非空目录和错误参数，帮助�
 test("模板和新增的普通 Markdown 可直接构建，侧栏、首页、分页与便携路径同步", async t => {
   const root = await sandbox(t);
   const docs = join(scaffold(join(root, "demo")), "docs");
+  assert.ok(!(await readdir(join(docs, ".docupress"))).includes("theme.css"));
   const page = name => readFile(join(docs, ".docupress/dist", name + ".html"), "utf8");
   await mkdir(join(docs, "笔记"));
   await writeFile(join(docs, "笔记/第10篇.md"), "# 第十篇");
@@ -62,6 +63,9 @@ test("模板和新增的普通 Markdown 可直接构建，侧栏、首页、分�
   await build(docs);
   assert.match(await page("index"), /开始阅读/);
   const article = await page("开始写作");
+  assert.match(article, /<article class="article-content dp-markdown">/);
+  assert.match(article, /href="\/assets\/markdown\.[a-f0-9]+\.css"/);
+  assert.doesNotMatch(article, /\/assets\/custom\./);
   assert.match(article, /第2篇[\s\S]+第10篇/);
   assert.ok(article.includes('href="/' + encodeURIComponent("笔记") + "/" + encodeURIComponent("第2篇") + '.html"'));
   assert.match(await page("语法示例"), /class="katex-html"/);

@@ -1,10 +1,22 @@
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { BuildMode } from "../types/site.js";
 
 const themeDir = fileURLToPath(new URL("../../theme/", import.meta.url));
+
+/** 每次建站读取实际参与渲染的引擎样式。KaTeX 由 writeMathAssets 按需处理离线字体。 */
+function markdownStyles() {
+  const require = createRequire(import.meta.url);
+  const css = (file: string) => readFileSync(require.resolve("markdown-it-docu-press/" + file), "utf8");
+  const styles = css("full.css")
+    .replace(/@import\s+["']\.\/theme\.css["'];/, () => css("theme.css"))
+    .replace(/@import\s+["']katex\/dist\/katex\.min\.css["'];/, "");
+  if (/^\s*@import\b/m.test(styles)) throw new Error("无法解析 markdown-it-docu-press/full.css 中的样式导入");
+  return styles;
+}
 
 /** 构建时每个站点只写一份公共资源。用户 public 中的文件可以覆盖默认图标。 */
 export function writeAssets(
@@ -35,6 +47,7 @@ export function writeAssets(
     base: emit("base", "css", bundled("base.css")),
     home: emit("home", "css", bundled("home.css")),
     article: emit("article", "css", bundled("article.css")),
+    markdown: emit("markdown", "css", markdownStyles()),
     client: emit("theme", "js", bundled("client.js")),
     custom: custom ? emit("custom", "css", custom) : undefined,
   };

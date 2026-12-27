@@ -1,7 +1,7 @@
 import { existsSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { escapeHtml } from "../theme/html.js";
-import type { PageData, YamlApp } from "../types/site.js";
+import { escapeHtml, resolve } from "../theme/html.js";
+import type { YamlApp } from "../types/site.js";
 import type { PageFile } from "../utils/file.utils.js";
 import type { ParsedPage } from "./document.js";
 import { encodePath, type ResolveUrl } from "./urls.js";
@@ -54,12 +54,24 @@ export function createDiscovery(app: YamlApp, base: string, publicDir: string) {
   const prefix = origin ? new URL(base, origin).href : new URL(base, "https://localhost").pathname;
   const markdownFile = (page: PageFile) => page.file.slice(0, -5) + ".md";
 
-  function prepare(page: PageFile, data: PageData, resolveUrl: ResolveUrl) {
+  function prepare(page: PageFile, data: ParsedPage, resolveUrl: ResolveUrl) {
     if (data.noindex) return;
     if (origin) data.canonicalUrl = new URL(resolveUrl(page.link), origin).href;
     if (app.geo !== false && owns(markdownFile(page))) {
       data.markdownUrl = prefix + encodePath(markdownFile(page));
       data.llmsUrl = prefix + "llms.txt";
+      // 首页的操作按钮和功能卡片来自 frontmatter，Markdown 正文中没有这些入口。
+      if (page.link === "/") {
+        const links: string[] = [];
+        for (const item of [...(data.actions ?? []), ...(data.features ?? [])]) {
+          const name = label(item.name);
+          const url = resolve({ resolveUrl }, item.link);
+          if (!name || !url) continue;
+          const details = "details" in item && typeof item.details === "string" && label(item.details);
+          links.push("- [" + name + "](<" + url.replaceAll(">", "%3E") + ">)" + (details ? " " + details : ""));
+        }
+        if (links.length) data.readerMarkdown = [data.readerMarkdown ?? data.markdown, links.join("\n")].filter(Boolean).join("\n\n");
+      }
     }
   }
 

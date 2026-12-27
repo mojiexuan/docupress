@@ -1,6 +1,7 @@
-*,
-::before,
-::after {
+/* 只重置站点框架，正文内部交给 markdown-it-docu-press 的原生样式。 */
+:where(:not(.dp-markdown, .dp-markdown *)),
+:where(:not(.dp-markdown, .dp-markdown *))::before,
+:where(:not(.dp-markdown, .dp-markdown *))::after {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
@@ -8,6 +9,7 @@
 }
 
 body {
+  font-family: system-ui, sans-serif;
   line-height: 24px;
   font-size: 16px;
   font-weight: 400;
@@ -26,74 +28,23 @@ body {
   --jxt-scrollbar-thumb-hover-color: #636363;
 }
 
-a {
+a:where(:not(.dp-markdown *)) {
   text-decoration: none;
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
-a[target="_blank"]::after {
+a[target="_blank"]:where(:not(.dp-markdown *, .index-features-container-item-container))::after {
   content: " ↗";
   color: var(--jxt-text-color-blank);
 }
 
-img {
-  /* user-drag: none; */
-  -webkit-user-drag: none;
-  margin-top: 10px;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-li,
-p {
-  overflow-wrap: break-word;
-}
-
-button {
-  padding: 0;
-  background-color: transparent;
-  background-image: none;
+button:where(:not(.dp-markdown *)) {
+  background: transparent;
   border: none;
 }
 
 button:enabled {
   cursor: pointer;
-}
-
-input,
-textarea,
-select {
-  outline: none;
-}
-
-table {
-  border-collapse: collapse;
-}
-
-dl {
-  display: block;
-  margin-block-start: 1em;
-  margin-block-end: 1em;
-  unicode-bidi: isolate;
-}
-
-dt {
-  display: block;
-  unicode-bidi: isolate;
-}
-
-dd {
-  display: block;
-  margin-inline-start: 40px;
-  unicode-bidi: isolate;
-}
-
-figure {
-  text-align: center;
 }
 
 .mjx-header,
@@ -125,19 +76,7 @@ html[data-theme="Light"] {
   --jxt-box-shadow-1: 0 12px 32px #0000001a, 0 2px 6px #00000014;
   --jxt-black: #1b1b1f;
   --jxt-white: #ffffff;
-  --jxt-code-bg: #8e96aa24;
-  --jxt-code-font-size: 0.875em;
-  --jxt-code-color: #f47643;
-  --jxt-code-line-diff-add:#10b98124;
-  --jxt-code-line-diff-remove-left-icon:#b8272c;
-  --jxt-code-line-diff-add-left-icon:#18794e;
-  --jxt-checkbox-disabled-bg: #F3F4F6;
-  --jxt-custom-block-info-bg: #8e96aa24;
-  --jxt-custom-block-tip-bg: #ebfef7;
-  --jxt-custom-block-important-bg: #f1ecfc;
-  --jxt-custom-block-warning-bg: #eab30824;
-  --jxt-custom-block-danger-bg: #f43f5e24;
-  --jxt-custom-block-details-bg: var(--jxt-custom-block-info-bg);
+
   --jxt-header-height: 64px;
   --jxt-sidebar-width: 0px;
   --jxt-scrollbar-track-color: #fcfcfc;
@@ -152,7 +91,7 @@ html[data-theme="Dark"] {
   --jxt-box-shadow-card: 0 4px 30px 0 rgba(66, 66, 66, 0.5);
   --jxt-border-card-color: rgba(61, 64, 69, 0.48);
   --jxt-border-divider-color: #2e2e32;
-  --jxt-bg-color-card: #1b1b1f;
+  --jxt-bg-color-card: #171b24;
   --jxt-black-bg-white: #ffffff;
   --jxt-footer-a-color: #fafafacc;
   --jxt-tagline-color: #98989f;
@@ -168,36 +107,12 @@ html[data-theme="Dark"] {
   --jxt-box-shadow-1: 0 12px 32px #0000001a, 0 2px 6px #00000014;
   --jxt-black: #1b1b1f;
   --jxt-white: #ffffff;
-  --jxt-code-bg: #65758529;
-  --jxt-code-font-size: 0.875em;
-  --jxt-code-color: #f47643;
-  --jxt-code-line-diff-add:#10b98129;
-  --jxt-code-line-diff-remove-left-icon:#f66f81;
-  --jxt-code-line-diff-add-left-icon:#3dd68c;
-  --jxt-checkbox-disabled-bg: #24262B;
-  --jxt-custom-block-info-bg: #65758529;
-  --jxt-custom-block-tip-bg: #002f29;
-  --jxt-custom-block-important-bg: #312b40;
-  --jxt-custom-block-warning-bg: #eab30829;
-  --jxt-custom-block-danger-bg: #f43f5e29;
-  --jxt-custom-block-details-bg: var(--jxt-custom-block-info-bg);
+
   --jxt-header-height: 64px;
   --jxt-sidebar-width: 0px;
   --jxt-scrollbar-track-color: #2c2c2c;
   --jxt-scrollbar-thumb-color: #9f9f9f;
   --jxt-scrollbar-thumb-hover-color: #d1d1d1;
-}
-
-html[data-theme="Dark"] img {
-    filter: brightness(.8) contrast(1.2);
-}
-
-html[data-theme="Dark"] .shiki-light {
-  display: none;
-}
-
-html[data-theme="Light"] .shiki-dark {
-  display: none;
 }
 
 ::-webkit-scrollbar {

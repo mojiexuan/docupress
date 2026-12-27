@@ -27,6 +27,22 @@ async function site(t, config = "") {
   return { read, missing, put, generate: options => build(root, options) };
 }
 
+test("首页卡片在站点和 Markdown 副本中共用发布路径，仅输出有效链接", async t => {
+  const { generate, read, put } = await site(t, "  base: /docs/\n");
+  await put("index.md", [
+    "---", "title: 使用指南", "features:", "  - name: 详情", "    link: /intro", "    blank: true",
+    "    details: 了解更多", "  - name: 普通卡片", "    link: javascript:invalid", "---",
+  ].join("\n"));
+  await put("intro.md", "# 概览");
+  await generate();
+  const html = await read("index.html");
+  assert.match(html, /<a class="index-features-container-item-container" href="\/docs\/intro\.html" target="_blank" rel="noopener noreferrer">/);
+  assert.match(html, /<div class="index-features-container-item-container">/);
+  const markdown = await read("index.md");
+  assert.ok(markdown.includes("- [详情](</docs/intro.html>) 了解更多"));
+  assert.doesNotMatch(html + markdown, /javascript:invalid/);
+});
+
 test("静态站统一规范网址、站点地图与 Markdown 索引，使用原文而非 HTML 或 YAML", async t => {
   const { generate, read, missing, put } = await site(t, "  siteUrl: https://example.org/\n");
   await put("intro.md", "---\ntitle: '安装 [工具]'\ntime: '2025-02-29'\n---\n## 第一步\n\n详细说明。");

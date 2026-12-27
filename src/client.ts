@@ -2,8 +2,10 @@
 (() => {
   const root = document.documentElement;
   const switches = document.querySelectorAll<HTMLInputElement>(".mjx-theme-switch input");
+  const markdown = document.querySelectorAll<HTMLElement>(".article-content.dp-markdown, .index-content-container.dp-markdown");
   function applyTheme(light: boolean) {
     root.dataset.theme = light ? "Light" : "Dark";
+    for (const content of markdown) content.dataset.theme = light ? "light" : "dark";
     for (const toggle of switches) toggle.checked = light;
   }
 

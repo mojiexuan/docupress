@@ -57,7 +57,6 @@
     "template/README.md",
     "template/docs/*.md",
     "template/docs/.docupress/.config.yaml",
-    "template/docs/.docupress/theme.css",
     "CHANGELOG.md"
   ],
   "packageManager": "pnpm@12.31.0",

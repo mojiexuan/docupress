@@ -9,15 +9,17 @@ export function home(context: ThemeContext): string {
       <a class="index-actions-container-action-link"${href(context, item.link, item.blank)}>${escapeHtml(item.name)}</a>
     </div>`,
   );
-  const features = (page.features ?? []).map(item =>
-    `<div class="index-features-container-item-container">
+  const features = (page.features ?? []).map(item => {
+    const link = href(context, item.link, item.blank);
+    const tag = link ? "a" : "div";
+    return `<${tag} class="index-features-container-item-container"${link}>
       <article class="index-features-container-item">
         ${item.icon ? `<div class="index-features-container-item-icon">${escapeHtml(item.icon)}</div>` : ""}
         <h2 class="index-features-container-item-name">${escapeHtml(item.name)}</h2>
         <p class="index-features-container-item-details">${escapeHtml(item.details)}</p>
       </article>
-    </div>`,
-  );
+    </${tag}>`;
+  });
   return `<div class="index-main">
     <div class="index-container">
       <div class="index-container-main">
@@ -33,7 +35,7 @@ export function home(context: ThemeContext): string {
       </div>
     </div>
     <div class="index-features-container">${features.join("")}</div>
-    ${page.content ? `<div class="index-content-container">${page.content}</div>` : ""}
+    ${page.content ? `<div class="index-content-container dp-markdown">${page.content}</div>` : ""}
   </div>`;
 }
 
@@ -93,10 +95,9 @@ export function article(context: ThemeContext, theme: Theme): string {
   return `<div class="article-container">
     ${sidebar.html}
     ${menuButton || outlineButton ? `<menu class="article-container-menu">${menuButton}${outlineButton}</menu>` : ""}
-    <article class="article-content">
+    <article class="article-content dp-markdown">
       ${title}
       ${content}
-      <footer class="article-footer"><div class="article-info"></div><nav></nav></footer>
     </article>
     ${copyMarkdown}
     ${outline.html}

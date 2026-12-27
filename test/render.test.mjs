@@ -40,7 +40,7 @@ test("文章保留标题、当前侧栏、上下篇链接和页内导航", async
   assert.equal(data.pagination.prev.link, "/what");
   assert.equal(data.pagination.next.link, "/publish-maven-central-repo");
   contains(html,
-    /<article class="article-content">\s*<h1>快速开始<\/h1>/,
+    /<article class="article-content dp-markdown">\s*<h1>快速开始<\/h1>/,
     /<a [^>]*article-container-sidebar-nav-item-text-active[^>]*href="\/started"/,
     /<a [^>]*footer-nav-item[^>]*href="\/what"/,
     /<a [^>]*footer-nav-item[^>]*href="\/publish-maven-central-repo"/,
