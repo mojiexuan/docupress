@@ -7,7 +7,7 @@ import css from "@eslint/css";
 import { defineConfig } from "eslint/config";
 
 export default defineConfig([
-  { ignores: ["dist/**", "test/docs/.docupress/dist/**", "docs/.docupress/{dist,cache,preview}/**", "docs/public/playground.js"] },
+  { ignores: ["dist/**", "test/docs/.docupress/dist/**", "docs/.docupress/{dist,cache,preview,.build-*}/**", "docs/public/playground.js"] },
   { files: ["**/*.{js,mjs,cjs,ts}"], plugins: { js }, extends: ["js/recommended"] },
   { files: ["**/*.{js,mjs,cjs,ts}"], ignores: ["src/client.ts", "docs/.docupress/playground.js"], languageOptions: { globals: globals.node } },
   { files: ["src/client.ts", "docs/.docupress/playground.js"], languageOptions: { globals: globals.browser } },
@@ -34,10 +34,5 @@ export default defineConfig([
         allowPropertyValues: { "background-clip": ["text"] },
       }],
     },
-  },
-  {
-    files: ["src/views/css/{article,code}.css"],
-    // 文章主题需要覆盖图表和语法高亮生成的行内样式。
-    rules: { "css/no-important": "off" },
   },
 ]);

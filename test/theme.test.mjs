@@ -76,6 +76,18 @@ test("交付的文章样式保留行内公式、正文高度和 960px 起的固�
   assert.doesNotMatch(aside, /height:\s*100vh/);
 });
 
+test("首页和文章共用页头边距，正文限宽，中屏按需展开大纲", async () => {
+  const css = name => readFile(new URL("../dist/theme/" + name + ".css", import.meta.url), "utf8");
+  const [base, home, article] = await Promise.all(["base", "home", "article"].map(css));
+  assert.match(base, /\.mjx-header\s*\{[^}]*padding-inline:\s*var\(--jxt-header-gutter\)/);
+  assert.doesNotMatch(home + article, /\.mjx-header\s*\{[^}]*padding/);
+  assert.match(home, /var\(--jxt-home-width\)/);
+  assert.match(article, /max-width:\s*var\(--jxt-article-width\)/);
+  const [compact, wide] = article.split("(min-width: 1200px)");
+  assert.match(compact, /\.article-outline-content\[data-open\]\s*\{[^}]*display:\s*block/);
+  assert.match(wide, /\.article-outline-content\s*\{[^}]*position:\s*fixed/);
+});
+
 test("禁用、无内容或替换为空的导航不留下空面板和无效按钮", async () => {
   const disabled = renderTheme(context({ ...navigation, operates: [], outline: { label: "" } }));
   assert.doesNotMatch(disabled, /dp-more|mjx-header-operate|dp-outline|article-outline-content/);

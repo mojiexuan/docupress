@@ -9,7 +9,6 @@
   max-height: calc(100vh - var(--jxt-header-height));
   border-radius: 12px;
   padding: 12px 0;
-  transition: background-color 0.5s;
   overflow-y: auto;
   background-color: var(--jxt-menu-bg);
 }
@@ -24,8 +23,6 @@
     min-width: 176px;
     align-items: center;
     padding: 0 12px;
-    display: flex;
-    align-items: center;
 }
 
 .mjx-header-operate-more-menu-container-item.theme{

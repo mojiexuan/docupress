@@ -1,12 +1,11 @@
-body:has(.article-container-aside) {
-  --jxt-sidebar-width: 308px;
+body:has(.article-outline-content) {
+  --jxt-outline-width: calc(var(--jxt-header-gutter) + 200px);
 }
 
-.article-container,
-.mjx-footer {
-  padding-inline: calc(var(--jxt-sidebar-width) + 50px) calc(var(--jxt-outline-width, 0px) + 50px);
-}
-
-.article-container-aside {
-  padding-left: 100px;
+.article-outline-content {
+  position: fixed;
+  inset: var(--jxt-header-height) 0 0 auto;
+  display: block;
+  width: var(--jxt-outline-width);
+  padding: 48px var(--jxt-header-gutter) 32px 0;
 }

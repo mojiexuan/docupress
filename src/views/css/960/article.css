@@ -1,66 +1,44 @@
-.mjx-header {
-  padding: 0 50px;
-  justify-content: space-between;
-}
-
-.mjx-header-operate-container {
-  display: flex;
-}
-
-.mjx-header-operate-more {
-  display: none;
-}
-
 body:has(.article-container-aside) {
-  --jxt-sidebar-width: 258px;
+  --jxt-sidebar-width: calc(var(--jxt-header-gutter) + 240px);
 }
 
-body:has(.article-outline-content) {
-  --jxt-outline-width: 224px;
+.article-container,
+.article-container:has(.article-container-menu) {
+  padding-top: 48px;
 }
 
 .article-container,
 .mjx-footer {
-  padding-inline: calc(var(--jxt-sidebar-width) + 25px) calc(var(--jxt-outline-width, 0px) + 25px);
-}
-
-.article-container {
-  padding-top: 48px;
+  padding-inline: calc(var(--jxt-sidebar-width) + 48px) calc(var(--jxt-outline-width) + 48px);
 }
 
 .article-container-aside {
   position: fixed;
   top: var(--jxt-header-height);
   left: 0;
-  display: block;
+  bottom: 0;
   width: var(--jxt-sidebar-width);
-  max-width: var(--jxt-sidebar-width);
-  bottom: 0;
-  padding: 0 25px 0 50px;
-  background-color: var(--jxt-feature-card-bg);
-  overflow-y: auto;
-  overflow-x: hidden;
+  display: block;
+  padding: 32px 32px 48px var(--jxt-header-gutter);
 }
 
-.article-container-menu {
-  display: none;
-}
+.article-container-menu { display: none; }
+.article-content [id] { scroll-margin-top: calc(var(--jxt-header-height) + 20px); }
 
-.article-content [id] {
-  scroll-margin-top: calc(var(--jxt-header-height) + 16px);
-}
-
-.article-outline-content {
-  position: fixed;
-  top: var(--jxt-header-height);
-  right: 0;
-  display: flex;
-  flex-direction: column;
-  width: var(--jxt-outline-width);
-  overflow-x: hidden;
-  overflow-y: auto;
-  bottom: 0;
-  padding: 48px 0 0 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+/* 中屏保留章节侧栏，本页目录按需展开。 */
+@media (max-width: 1199px) {
+  .article-container:has(.article-outline-content) { padding-top: 80px; }
+  .article-container-menu:has(.article-container-menu-item:not(.menu)) {
+    display: flex;
+    left: var(--jxt-sidebar-width);
+    padding-right: 48px;
+  }
+  .article-container-menu-item.menu { display: none; }
+  .article-outline-content[data-open] {
+    left: var(--jxt-sidebar-width);
+    padding-inline: 48px;
+  }
+  .article-container:has(.article-outline-content) .article-content [id] {
+    scroll-margin-top: calc(var(--jxt-header-height) + 64px);
+  }
 }

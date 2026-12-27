@@ -1,30 +1,5 @@
-.mjx-header {
-  padding: 0 50px;
-  justify-content: space-between;
-}
-
-.mjx-header-right {
-  display: flex;
-  align-items: center;
-}
-
-.mjx-header-operate-container {
-  display: none;
-}
-
-.article-container {
-  padding: var(--jxt-header-height) 50px 0 50px;
-  box-sizing: border-box;
-}
-
-.article-container-menu{
-  padding-left: calc(var(--jxt-sidebar-width) + 50px);
-  padding-right: 50px;
-}
-
 .article-container-footer-nav {
-  display: grid;
   grid-column-gap: 16px;
-  grid-template-columns: repeat(2, 1fr);
-  padding-bottom: 128px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-bottom: 96px;
 }
