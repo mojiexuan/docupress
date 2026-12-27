@@ -5,16 +5,11 @@ description: 用一个 TypeScript 引擎渲染文章、显示 AI 流式回复、
 
 用 Markdown 写文章、做编辑器预览或显示 AI 回复，都可以复用同一个渲染引擎。核心支持浏览器和 Node.js，页面布局和组件由你的应用控制。
 
-<div class="engine-actions">
-  <a href="/engine/quick-start">快速开始 <span aria-hidden="true">→</span></a>
-  <a href="/engine/playground#demo">体验逐字淡入</a>
-</div>
+[快速开始](/engine/quick-start) · [体验逐字淡入](/engine/playground#demo)
 
-<nav class="engine-paths" aria-label="选择渲染方式">
-  <a href="/engine/basic"><strong>已有完整正文</strong><span>把文章或消息一次转成 HTML。</span><code>md.render()</code></a>
-  <a href="/engine/stream"><strong>边接收边显示</strong><span>合并分片，保留已渲染的节点。</span><code>md.createStream()</code></a>
-  <a href="/engine/typewriter"><strong>让文字逐字出现</strong><span>平滑播放分批到达的 AI 回复。</span><code>createTypewriter()</code></a>
-</nav>
+- [已有完整正文](/engine/basic)时，用 `md.render()` 把文章或消息一次转成 HTML。
+- [边接收边显示](/engine/stream)时，用 `md.createStream()` 合并分片，保留已渲染的节点。
+- 要[让文字逐字出现](/engine/typewriter)，用 `createTypewriter()` 平滑播放分批到达的 AI 回复。
 
 ## 安装与使用 {#使用方式}
 

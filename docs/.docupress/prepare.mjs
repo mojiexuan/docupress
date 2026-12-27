@@ -8,7 +8,7 @@ import ts from "typescript";
 
 const file = path => fileURLToPath(new URL(path, import.meta.url));
 
-// 与教程共用同一段 TypeScript。正文样式由官网主题提供，两个体验页共享引擎。
+// 与教程共用同一段 TypeScript。页面已加载引擎默认样式，两个体验页共享引擎。
 function chatModule() {
   const source = readFileSync(file("../engine/chat.md"), "utf8");
   const example = createMarkdown().parse(source).find(t => t.type === "fence" && t.info === "ts");

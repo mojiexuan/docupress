@@ -1,0 +1,142 @@
+/* 仅用于示例按钮和交互控件。预览与回复沿用正文的引擎样式。 */
+.engine-copy,
+.lab .lab-tools button,
+.chat-demo :is(input, button) {
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--dp-text);
+  background: var(--dp-bg);
+  border: 1px solid var(--dp-border);
+  border-radius: var(--dp-radius);
+  padding: 0.3em 0.75em;
+}
+
+.engine-copy {
+  display: block;
+  margin-inline-start: auto;
+  color: var(--dp-muted);
+}
+
+.engine-copy:hover,
+.lab .lab-tools button:enabled:hover,
+.chat-demo button:enabled:hover {
+  border-color: var(--dp-accent);
+}
+
+.lab #play,
+.chat-demo #send {
+  color: var(--dp-bg);
+  background: var(--dp-accent);
+}
+
+.lab .lab-tools button:disabled,
+.chat-demo button:disabled,
+.chat-demo:has(#send:disabled) .chat-prompts {
+  opacity: 0.55;
+}
+
+.lab,
+.chat-demo {
+  margin-block: 1em;
+  background: var(--dp-surface);
+  border: 1px solid var(--dp-border);
+  border-radius: var(--dp-radius);
+}
+
+.lab .lab-tools,
+.lab .lab-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75em;
+  padding: 0.75em 1em;
+  font-size: 0.875rem;
+  color: var(--dp-muted);
+}
+
+.lab .lab-tools label {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.lab .lab-panes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1px;
+  border-block: 1px solid var(--dp-border);
+  background: var(--dp-border);
+}
+
+.lab .lab-panes > * {
+  min-width: 0;
+  background: var(--dp-bg);
+}
+
+.lab .lab-panes > * > span {
+  display: block;
+  padding: 0.75em 1em 0;
+  color: var(--dp-muted);
+  font-size: 0.875rem;
+}
+
+.lab #source,
+.lab #preview {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 20rem;
+  padding: 0.75rem 1rem;
+  overflow: auto;
+}
+
+.lab #source {
+  font: 0.875rem/1.65 var(--dp-mono);
+  color: var(--dp-text);
+  background: transparent;
+  border: 0;
+  max-width: 100%;
+  outline-offset: -2px;
+}
+
+.lab .lab-stats { font-variant-numeric: tabular-nums; }
+.lab #status { margin-inline-end: auto; color: var(--dp-accent); }
+
+.chat-demo { padding: 1em; }
+.chat-demo:has(#app:empty) { display: none; }
+
+.chat-demo .chat-history {
+  height: 16rem;
+  overflow-y: auto;
+  border-radius: var(--dp-radius);
+  border: 1px solid var(--dp-border);
+  background: var(--dp-bg);
+}
+
+.chat-demo #messages { padding: 0.75em; }
+.chat-demo #messages:empty::before {
+  content: "选择下方问题，试试连续追问。";
+  color: var(--dp-muted);
+}
+
+.chat-demo form,
+.chat-demo .chat-prompts {
+  display: flex;
+  gap: 0.5em;
+  margin-top: 0.75em;
+}
+
+.chat-demo #question { min-width: 0; flex: 1; font-size: 1rem; }
+.chat-demo .chat-prompts { flex-wrap: wrap; }
+.chat-demo:has(#send:disabled) .chat-prompts { pointer-events: none; }
+
+@media (max-width: 640px) {
+  .lab #source { height: 12rem; }
+  .lab #preview { height: 16rem; }
+  .lab #status { flex-basis: 100%; }
+  .chat-demo { padding: 0.625em; }
+}
+
+@media print {
+  .engine-copy { display: none; }
+}

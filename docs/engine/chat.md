@@ -70,7 +70,7 @@ document.querySelector("form")!.onsubmit = async event => {
   const prompt = document.createElement("p");
   prompt.textContent = "你：" + question;
   const output = document.createElement("article");
-  output.className = "dp-markdown";
+  if (!messages.closest(".dp-markdown")) output.className = "dp-markdown";
   messages.append(prompt, output);
   input.value = "";
   send.disabled = true;
